@@ -25,6 +25,12 @@ PyYAML>=6.0                     # ta_bot/config.yaml (teacher-only TA bot)
 numpy>=1.26,<3.0                # vectorised signal computation
 pandas>=2.0,<3.0                # OHLCV data wrangling in advanced strategies
 
+# ── Machine learning (HW 8: team/ml_trader.py, homework/week8) ───────────────
+scikit-learn>=1.5               # the signal model and its walk-forward evaluation
+joblib>=1.3                     # the versioned model artifact (models/signal_v1.joblib)
+pyarrow>=14                     # Parquet: the week-8 history and the HW 8 dataset
+matplotlib>=3.7                 # equity-curve plots (HW 8, Phase 2)
+
 # ── Testing ───────────────────────────────────────────────────────────────────
 pytest>=7.0,<11.0               # test runner
 pytest-asyncio>=0.23            # async test support (needed for WebSocket tests)

@@ -15,3 +15,5 @@ tmp/
 # Kill switch trip files (team/risk.py KillSwitch)
 KILL
 KILL_*
+# Homework scratch data (rebuilt by each homework's scripts)
+homework/*/build/

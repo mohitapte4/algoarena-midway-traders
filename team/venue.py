@@ -383,9 +383,18 @@ class TeamBot(_AdaptedTraderBot):
                 on_book = getattr(self._owner, "on_book", None)
                 if on_book is not None:
                     on_book(msg.symbol, msg.mid_price)
+                # The whole snapshot, for a seat whose features need the
+                # touch sizes too (team.ml_trader).
+                on_snapshot = getattr(self._owner, "on_snapshot", None)
+                if on_snapshot is not None:
+                    on_snapshot(msg)
                 if msg.asset_type != "equity":
                     # e.g. the index future, listed before it may be traded
                     self._owner.untradeable.add(msg.symbol)
+            elif isinstance(msg, TradeExecution):
+                on_print = getattr(self._owner, "on_print", None)
+                if on_print is not None:
+                    on_print(msg.symbol, msg.quantity)      # every print, not only ours
         except Exception:
             logger.exception("Trader could not take %s", type(msg).__name__)
 
