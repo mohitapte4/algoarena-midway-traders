@@ -1,0 +1,6 @@
+rung,mean_auc,verdict
+logistic,0.611632894051284,kept (first rung)
+tree,0.6210194489863629,kept: beats logistic in 6/6 folds
+random_forest,0.6343873472920688,kept: beats tree in 6/6 folds
+hist_gb,0.6499159596924634,kept: beats random_forest in 6/6 folds
+mlp,0.6368792228555862,dropped: ahead of hist_gb in 0/6 folds

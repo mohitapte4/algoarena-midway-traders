@@ -1,0 +1,11 @@
+time,model,params_sha,mean_auc,note
+2026-11-27T20:37:06,always_up,01bada1524,0.50000,baseline
+2026-11-27T20:37:06,momentum,01bada1524,0.51410,baseline
+2026-11-27T20:37:10,logistic,b4e88adbce,0.61163,ladder
+2026-11-27T20:37:19,tree,c9b702644e,0.62102,ladder
+2026-11-27T20:38:40,random_forest,7526d0fafb,0.63439,ladder
+2026-11-27T20:39:14,hist_gb,dd108188f9,0.64992,ladder
+2026-11-27T20:40:34,mlp,95344b4e17,0.63688,ladder
+2026-11-27T20:40:41,logistic,5c7e12a4dd,0.61185,leakage gap
+2026-11-27T20:41:28,hist_gb,5c7e12a4dd,0.65328,leakage gap
+2026-11-27T20:43:11,hist_gb,076571a05d,0.50031,control

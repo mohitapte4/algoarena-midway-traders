@@ -1,0 +1,32 @@
+X.std(0) before training:
+ret_1          0.000361893
+ret_10         0.000887714
+ret_60          0.00614074
+sma_gap        0.000941126
+ema_gap        0.000916971
+rsi                25.0503
+macd_hist_bp       1.60866
+boll_z             1.56835
+rvol_bp            3.16153
+spread_bp          13.5771
+imbalance         0.130197
+micro_gap_bp       2.93974
+ref_gap_bp         14.4766
+vol_10             1.43814
+tod               0.266927
+link           0.000911785
+
+370,000 rows, 1000 sessions, embargo 370 rows (one session), 6 walk-forward folds
+  always_up      AUC 0.5000  hit 0.499  P&L -650,053 bp
+  momentum       AUC 0.5141  hit 0.524  P&L -527,985 bp
+  logistic       AUC 0.6116 ± 0.0015  log-loss 1.0512  hit 0.641  P&L +14,601 bp  4 s  -> kept (first rung)
+  tree           AUC 0.6210 ± 0.0010  log-loss 1.0437  hit 0.640  P&L -23,136 bp  8 s  -> kept: beats logistic in 6/6 folds
+  random_forest  AUC 0.6344 ± 0.0022  log-loss 1.0365  hit 0.652  P&L +11,393 bp  82 s  -> kept: beats tree in 6/6 folds
+  hist_gb        AUC 0.6499 ± 0.0040  log-loss 1.0177  hit 0.639  P&L -10,180 bp  34 s  -> kept: beats random_forest in 6/6 folds
+  mlp            AUC 0.6369 ± 0.0091  log-loss 1.0296  hit 0.649  P&L +7,694 bp  80 s  -> dropped: ahead of hist_gb in 0/6 folds
+  leakage gap logistic: shuffled 0.6118 - walk-forward 0.6116 = +0.0002
+  leakage gap hist_gb: shuffled 0.6533 - walk-forward 0.6499 = +0.0034
+  dense overlapping labels, fully grown tree: shuffled K-fold accuracy 0.618, walk-forward 0.372, majority class 0.401
+  shuffled-label control (hist_gb): AUC 0.5003, accuracy 0.399
+
+saved signal_v1.joblib (hist_gb, 2.2 MB): one prediction p50 3197 us, p99 5832 us; total 382 s

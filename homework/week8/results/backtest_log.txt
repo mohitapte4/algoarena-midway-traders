@@ -1,0 +1,14 @@
+  100/858 sessions, 10 s
+  200/858 sessions, 15 s
+  300/858 sessions, 20 s
+  400/858 sessions, 27 s
+  500/858 sessions, 32 s
+  600/858 sessions, 36 s
+  700/858 sessions, 41 s
+  800/858 sessions, 47 s
+ strategy  sessions     total_pnl  mean_per_session  sd_per_session  sharpe_per_session  t_stat  max_drawdown  fills_per_session  fees_per_session
+always_up       858   -101,574.53           -118.39          765.76               -0.15   -4.53    112,758.98              20.21             37.80
+ momentum       858 -1,448,682.49         -1,688.44          460.12               -3.67 -107.49  1,448,682.49             191.41            661.31
+ logistic       858   -468,361.63           -545.88          204.61               -2.67  -78.15    468,361.63             105.58            236.22
+  hist_gb       858   -568,234.41           -662.28          377.80               -1.75  -51.35    568,234.41             157.34            331.83
+wrote results/equity_oos.png (50 s)
