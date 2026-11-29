@@ -213,11 +213,13 @@ def test_one_resting_quote_per_symbol_until_the_touch_moves():
 # ── risk limits inside the trader ───────────────────────────────────────────
 
 def test_concentration_blocks_buy():
-    # 160 shares bought at ~$102 is ~$16.3k, above 5% of $300k
-    t, m, p, _ = filled_trader({"AAA": flat(), "UP": trend()},
+    # 160 shares bought at ~$104.6 is ~$16.7k, above 5% of $300k. Bought at
+    # today's price, so no profit exit is due and the trend still says buy.
+    t, m, p, c = filled_trader({"AAA": flat(), "UP": trend()},
                                FakePortfolio(positions={"UP": 160}))
-    t.on_fill("buy", "UP", 160, 102.0)
+    t.on_fill("buy", "UP", 160, 104.6)
     assert t.on_tick(m, p) is None
+    assert t._quote("UP", "buy", 5, c.t, "test", p.nw) is None   # the limit, by itself
 
 
 def test_a_starting_grant_does_not_count_toward_the_limits():
@@ -272,3 +274,69 @@ def test_sell_never_exceeds_holdings(held):
         assert s is None
     else:
         assert s.side == "sell" and s.quantity == min(5, held)
+
+
+# ── profit booking for crossover positions ──────────────────────────────────
+
+def own(books, symbol, qty, entry):
+    """A trader carrying `qty` shares of `symbol` it traded at `entry`
+    (negative for a short), at a 6 bp taker fee: buffer 0.3%, so take profit
+    at 0.6%, trail after 0.3% and give back at most 0.3%."""
+    from team import momentum_trader as mt
+    t, m, p, c = filled_trader({"AAA": flat(), **books},
+                               FakePortfolio(positions={symbol: qty}))
+    t.on_event("FEE_SCHEDULE", "fees", {"taker": 0.0006, "rebate": 0.0})
+    t.on_fill("buy" if qty > 0 else "sell", symbol, abs(qty), entry)
+    c.t += 2                                  # the venue's positions have caught up
+    assert mt.TAKE_PROFIT_X == 2.0 and mt.TRAIL_X == 1.0
+    return t, m, p, c
+
+
+def test_take_profit_books_a_winner():
+    t, m, p, c = own({"UP": trend()}, "UP", 10, 100.0)       # mid now ~104.5
+    s = t.on_tick(m, p)
+    assert (s.symbol, s.side, s.quantity) == ("UP", "sell", 10)
+    assert s.price == round(m.best_ask("UP"), 2)             # maker, at the touch
+
+
+def test_trailing_stop_locks_in_a_gain_that_is_fading():
+    from team.momentum_trader import MAX_POSITION
+    rise = trend(px=100.55 / 1.001 ** 44)                     # ends at mid 100.55
+    t, m, p, c = own({"UP": rise}, "UP", MAX_POSITION, 100.0)  # at the cap: no adding
+    first = t.on_tick(m, p)
+    assert first is None or first.symbol != "UP"              # +0.5%: hold
+    m.books["UP"] = rise + [100.24]                           # bid 100.19: 0.31% off 100.50
+    c.t += 1
+    s = t.on_tick(m, p)
+    assert (s.symbol, s.side, s.quantity) == ("UP", "sell", MAX_POSITION)
+    assert s.price == round(m.best_bid("UP"), 2)              # taker: protect the gain
+
+
+def test_a_faded_trend_books_the_gain_without_waiting_for_a_reversal():
+    t, m, p, c = own({"FLAT": flat(px=100.25)}, "FLAT", 10, 100.0)   # bid 100.20: +0.2%
+    s = t.on_tick(m, p)
+    assert (s.symbol, s.side) == ("FLAT", "sell")
+
+
+def test_a_position_is_closed_after_the_holding_limit():
+    from team.momentum_trader import MAX_HOLD_SEC, MAX_POSITION
+    t, m, p, c = own({"UP": trend()}, "UP", MAX_POSITION, 104.6)   # trending, no gain yet
+    first = t.on_tick(m, p)
+    assert first is None or first.symbol != "UP"
+    c.t += MAX_HOLD_SEC + 1
+    s = t.on_tick(m, p)
+    assert (s.symbol, s.side, s.quantity) == ("UP", "sell", MAX_POSITION)
+
+
+def test_the_crossover_stops_adding_at_its_position_cap():
+    from team.momentum_trader import MAX_POSITION
+    t, m, p, c = own({"UP": trend()}, "UP", MAX_POSITION, 104.6)
+    s = t.on_tick(m, p)
+    assert s is None or s.symbol != "UP"
+
+
+def test_a_short_takes_its_profit_by_buying_back():
+    t, m, p, c = own({"DN": trend(step=-0.001)}, "DN", -10, 105.0)   # mid now ~95.7
+    s = t.on_tick(m, p)
+    assert (s.symbol, s.side, s.quantity) == ("DN", "buy", 10)
+
