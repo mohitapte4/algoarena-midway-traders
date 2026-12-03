@@ -1,0 +1,117 @@
+{
+ "session7_flashes": [
+  {
+   "tape": "15:41:53",
+   "symbol": "META",
+   "pct": 0.022404,
+   "broker": "sell 10 @ 602.04 after 59 ms",
+   "trader_1": "sell 10 @ 602.04 after 3 ms",
+   "trader_2": "sell 10 @ 602.04 after 1 ms",
+   "live trader_1": "0 ms",
+   "live trader_2": "0 ms"
+  },
+  {
+   "tape": "15:48:26",
+   "symbol": "NFLX",
+   "pct": 0.020533,
+   "broker": "sell 10 @ 767.17: refused by its risk gate (exposure)",
+   "trader_1": "no order",
+   "trader_2": "sell 6 @ 767.17 after 1 ms",
+   "live trader_1": "0 ms",
+   "live trader_2": "0 ms"
+  },
+  {
+   "tape": "15:57:23",
+   "symbol": "GOOGL",
+   "pct": 0.020076,
+   "broker": "sell 10 @ 176.46 after 65 ms",
+   "trader_1": "sell 10 @ 176.46 after 0 ms",
+   "trader_2": "sell 10 @ 176.46 after 1 ms",
+   "live trader_1": "0 ms",
+   "live trader_2": "0 ms"
+  },
+  {
+   "tape": "16:05:48",
+   "symbol": "NFLX",
+   "pct": 0.016765,
+   "broker": "sell 10 @ 685.08: refused by its risk gate (exposure)",
+   "trader_1": "no order",
+   "trader_2": "sell 6 @ 685.08 after 1 ms",
+   "live trader_1": "no order",
+   "live trader_2": "0 ms"
+  },
+  {
+   "tape": "16:10:58",
+   "symbol": "AMZN",
+   "pct": 0.01801,
+   "broker": "sell 10 @ 201.25: refused by its risk gate (exposure)",
+   "trader_1": "sell 10 @ 201.25 after 2 ms",
+   "trader_2": "sell 10 @ 201.25 after 1 ms",
+   "live trader_1": "0 ms",
+   "live trader_2": "0 ms"
+  },
+  {
+   "tape": "16:15:24",
+   "symbol": "NFLX",
+   "pct": -0.024987,
+   "broker": "buy 5 @ 641.89: refused by its risk gate (exposure)",
+   "trader_1": "buy 10 @ 641.89 after 1 ms",
+   "trader_2": "buy 10 @ 641.89 after 1 ms",
+   "live trader_1": "0 ms",
+   "live trader_2": "0 ms"
+  },
+  {
+   "tape": "16:21:46",
+   "symbol": "ORCA",
+   "pct": -0.016543,
+   "broker": "no room (exposure limit): quotes pulled",
+   "trader_1": "buy 10 @ 27.03 after 1 ms",
+   "trader_2": "buy 10 @ 27.03 after 1 ms",
+   "live trader_1": "0 ms",
+   "live trader_2": "0 ms"
+  },
+  {
+   "tape": "16:25:12",
+   "symbol": "GOOGL",
+   "pct": -0.017957,
+   "broker": "no room (exposure limit): quotes pulled",
+   "trader_1": "buy 10 @ 169.73 after 1 ms",
+   "trader_2": "buy 10 @ 169.73 after 2 ms",
+   "live trader_1": "not connected",
+   "live trader_2": "not connected"
+  },
+  {
+   "tape": "16:28:27",
+   "symbol": "AMD",
+   "pct": -0.020963,
+   "broker": "no room (exposure limit): quotes pulled",
+   "trader_1": "buy 10 @ 133.22 after 1 ms",
+   "trader_2": "buy 10 @ 133.22 after 1 ms",
+   "live trader_1": "not connected",
+   "live trader_2": "not connected"
+  }
+ ],
+ "session7_acted": {
+  "broker": 2,
+  "trader_1": 7,
+  "trader_2": 9
+ },
+ "session8_luna": {
+  "trader_1": "20:57:33  INFO    IPO    LUNA: indicate 200 of 3000 shares up to $52.00 (range $45.00-52.00). Expected pop +15% (venue: offer x exp(N(12%, 18%))); top of range costs nothing if the book is cold; team stays at 400 of 800 shares",
+  "trader_2": "20:57:33  INFO    IPO    LUNA: indicate 200 of 3000 shares up to $52.00 (range $45.00-52.00). Expected pop +15% (venue: offer x exp(N(12%, 18%))); top of range costs nothing if the book is cold; team stays at 400 of 800 shares"
+ },
+ "session8_links": {
+  "trader_1": {
+   "link_orders": 55,
+   "judged": 54,
+   "right": 42,
+   "share": 0.7777777777777778
+  },
+  "trader_2": {
+   "link_orders": 55,
+   "judged": 54,
+   "right": 42,
+   "share": 0.7777777777777778
+  }
+ }
+}

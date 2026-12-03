@@ -1,0 +1,14 @@
+  19191 messages, 50.0 min, speed x1, ws://127.0.0.1:8801, waiting for ['midway_traders_broker', 'midway_traders_trader_1', 'midway_traders_trader_2']
+  midway_traders_trader_1 connected (1/3)
+  midway_traders_trader_2 connected (2/3)
+  midway_traders_broker connected (3/3)
+  replayed 2000/19191
+  replayed 4000/19191
+  replayed 6000/19191
+  replayed 8000/19191
+  replayed 10000/19191
+  replayed 12000/19191
+  replayed 14000/19191
+  replayed 16000/19191
+  replayed 18000/19191
+  replay finished

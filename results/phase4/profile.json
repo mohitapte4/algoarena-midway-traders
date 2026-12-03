@@ -1,0 +1,128 @@
+[
+ {
+  "seat": "meanrev",
+  "variant": "before",
+  "code": "24bc10f",
+  "repeats": 3,
+  "mean_us_all_runs": [
+   723.5,
+   670.8,
+   537.6
+  ],
+  "ticks": 29977,
+  "mean_us": 670.7959769156353,
+  "p50_us": 629.8,
+  "p90_us": 1122.1,
+  "p99_us": 2028.7,
+  "max_us": 4029.3,
+  "total_s": 20.108451,
+  "on_book_calls": 0,
+  "on_book_mean_us": 0.0,
+  "snapshots": 17310
+ },
+ {
+  "seat": "meanrev",
+  "variant": "rescan",
+  "code": "HEAD",
+  "repeats": 3,
+  "mean_us_all_runs": [
+   220.6,
+   233.9,
+   236.0
+  ],
+  "ticks": 29977,
+  "mean_us": 233.93231811055142,
+  "p50_us": 150.6,
+  "p90_us": 411.9,
+  "p99_us": 822.4,
+  "max_us": 4243.9,
+  "total_s": 7.0125891,
+  "on_book_calls": 0,
+  "on_book_mean_us": 0.0,
+  "snapshots": 17310
+ },
+ {
+  "seat": "meanrev",
+  "variant": "after",
+  "code": "HEAD",
+  "repeats": 3,
+  "mean_us_all_runs": [
+   50.7,
+   51.0,
+   51.0
+  ],
+  "ticks": 29977,
+  "mean_us": 50.96971678286687,
+  "p50_us": 43.9,
+  "p90_us": 73.3,
+  "p99_us": 128.3,
+  "max_us": 1857.9,
+  "total_s": 1.5279192,
+  "on_book_calls": 17310,
+  "on_book_mean_us": 1.3129867128827268,
+  "snapshots": 17310
+ },
+ {
+  "seat": "momentum",
+  "variant": "before",
+  "code": "24bc10f",
+  "repeats": 3,
+  "mean_us_all_runs": [
+   46.5,
+   43.9,
+   44.8
+  ],
+  "ticks": 29977,
+  "mean_us": 44.78008139573673,
+  "p50_us": 43.0,
+  "p90_us": 57.4,
+  "p99_us": 90.8,
+  "max_us": 3156.0,
+  "total_s": 1.3423725,
+  "on_book_calls": 0,
+  "on_book_mean_us": 0.0,
+  "snapshots": 17310
+ },
+ {
+  "seat": "momentum",
+  "variant": "rescan",
+  "code": "HEAD",
+  "repeats": 3,
+  "mean_us_all_runs": [
+   502.5,
+   497.7,
+   488.3
+  ],
+  "ticks": 29977,
+  "mean_us": 497.6825866497648,
+  "p50_us": 545.8,
+  "p90_us": 798.6,
+  "p99_us": 1486.5,
+  "max_us": 5439.2,
+  "total_s": 14.9190309,
+  "on_book_calls": 0,
+  "on_book_mean_us": 0.0,
+  "snapshots": 17310
+ },
+ {
+  "seat": "momentum",
+  "variant": "after",
+  "code": "HEAD",
+  "repeats": 3,
+  "mean_us_all_runs": [
+   51.8,
+   51.7,
+   53.9
+  ],
+  "ticks": 29977,
+  "mean_us": 51.76764185875838,
+  "p50_us": 44.0,
+  "p90_us": 76.6,
+  "p99_us": 130.7,
+  "max_us": 2133.6,
+  "total_s": 1.5518386,
+  "on_book_calls": 17310,
+  "on_book_mean_us": 1.6216464471403813,
+  "snapshots": 17310
+ }
+]

@@ -1,0 +1,1261 @@
+20:54:11  INFO    Logging to C:\Users\mohit\Desktop\UChicago\Autumn Quarter 2026\Systematic Trading Technologies\algoarena-midway-traders\logs\midway_traders_trader_2_20261201_205411.log
+20:54:11  INFO    JOURNAL C:\Users\mohit\Desktop\UChicago\Autumn Quarter 2026\Systematic Trading Technologies\algoarena-midway-traders\logs\midway_traders_trader_2_20261201_205411.jsonl
+20:54:11  INFO    Connecting to ws://127.0.0.1:8801 (EXCHANGE_URLS from the shell)
+20:54:11  INFO    Connected to ws://127.0.0.1:8801 as midway_traders_trader_2 (trader)
+20:54:15  DEBUG   Portfolio: net_worth=454648.89
+20:54:15  INFO    BOOKS  seeded from venue (portfolio update): cash 350305.62, positions AAPL 40, AMD 54, AMZN 54, GOOGL 32, INTC 52, META 54, MSFT 43, NFLX 6, NVDA 54, ORCA 173, TSLA 6, VLTA 6
+20:54:15  INFO    Session event: CALENDAR — No scheduled events this session
+20:54:15  INFO    EVENT  CALENDAR       No scheduled events this session
+20:54:15  INFO    Session event: SESSION_OPEN — Trading session is now OPEN. Bots activate!
+20:54:15  INFO    EVENT  SESSION_OPEN   Trading session is now OPEN. Bots activate!
+20:54:15  INFO    Session event: AUCTION_RESULT — Opening auction complete — continuous trading begins
+20:54:15  INFO    EVENT  AUCTION_RESULT Opening auction complete — continuous trading begins
+20:54:15  INFO    RISK   session reference net worth 454648.89
+20:54:15  INFO    ORDER  buy  5 INTC @ 24.01 take (notional 120.05) — starter 1/3
+20:54:15  DEBUG   Placed: buy 5 INTC @ 24.0100
+20:54:17  INFO    LINK   AMD moved +19.8 bp: buy GOOGL, echo +7.1 bp due in 6 ticks
+20:54:18  INFO    ORDER  buy  2 GOOGL @ 176.08 rest (notional 352.16) — link: AMD +19.8 bp, echo due in 5.9 s
+20:54:18  DEBUG   Placed: buy 2 GOOGL @ 176.0800
+20:54:22  INFO    LINK   AMD moved +19.8 bp: buy GOOGL, echo +7.1 bp due in 6 ticks
+20:54:22  INFO    ORDER  buy  2 GOOGL @ 176.08 rest (notional 352.16) — link: AMD +19.8 bp, echo due in 5.9 s
+20:54:22  DEBUG   Placed: buy 2 GOOGL @ 176.0800
+20:54:23  INFO    LINK   AMD moved +20.1 bp: buy GOOGL, echo +7.2 bp due in 6 ticks
+20:54:23  INFO    ORDER  buy  2 GOOGL @ 176.08 rest (notional 352.16) — link: AMD +20.1 bp, echo due in 6.0 s
+20:54:23  DEBUG   Placed: buy 2 GOOGL @ 176.0800
+20:54:24  INFO    LINK   MSFT moved -6.2 bp: buy TSLA, echo +2.2 bp due in 4 ticks
+20:54:24  INFO    ORDER  buy  2 TSLA @ 302.06 rest (notional 604.12) — link: MSFT -6.2 bp, echo due in 3.9 s
+20:54:24  DEBUG   Placed: buy 2 TSLA @ 302.0600
+20:54:26  INFO    LINK   NFLX moved -25.0 bp: buy AMZN, echo +7.5 bp due in 8 ticks
+20:54:26  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -25.0 bp, echo due in 8.0 s
+20:54:26  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:28  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+20:54:28  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -20.0 bp, echo due in 8.0 s
+20:54:28  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:28  INFO    LINK   AMD moved -20.2 bp: sell GOOGL, echo -7.3 bp due in 6 ticks
+20:54:28  INFO    ORDER  sell 2 GOOGL @ 176.19 rest (notional 352.38) — link: AMD -20.2 bp, echo due in 6.0 s
+20:54:28  DEBUG   Placed: sell 2 GOOGL @ 176.1900
+20:54:30  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+20:54:30  INFO    LINK   AMD moved -20.0 bp: sell GOOGL, echo -7.2 bp due in 6 ticks
+20:54:30  INFO    ORDER  sell 2 GOOGL @ 176.19 rest (notional 352.38) — link: AMD -20.0 bp, echo due in 6.0 s
+20:54:30  DEBUG   Placed: sell 2 GOOGL @ 176.1900
+20:54:30  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -20.0 bp, echo due in 7.9 s
+20:54:30  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:32  INFO    LINK   NFLX moved -16.7 bp: buy AMZN, echo +5.0 bp due in 8 ticks
+20:54:32  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -16.7 bp, echo due in 8.0 s
+20:54:32  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:38  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+20:54:38  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -20.0 bp, echo due in 7.9 s
+20:54:38  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:43  INFO    LINK   NFLX moved -15.6 bp: buy AMZN, echo +4.7 bp due in 8 ticks
+20:54:43  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -15.6 bp, echo due in 8.0 s
+20:54:43  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:44  INFO    LINK   MSFT moved -4.9 bp: buy TSLA, echo +1.7 bp due in 4 ticks
+20:54:44  INFO    ORDER  buy  2 TSLA @ 302.22 rest (notional 604.44) — link: MSFT -4.9 bp, echo due in 3.9 s
+20:54:44  DEBUG   Placed: buy 2 TSLA @ 302.2200
+20:54:45  INFO    ORDER  buy  5 AAPL @ 232.64 take (notional 1163.20) — starter 2/3
+20:54:45  DEBUG   Placed: buy 5 AAPL @ 232.6400
+20:54:45  INFO    LINK   NFLX moved -11.2 bp: buy AMZN, echo +3.4 bp due in 8 ticks
+20:54:46  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -11.2 bp, echo due in 7.9 s
+20:54:46  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:49  INFO    LINK   NFLX moved -4.2 bp: buy AMZN, echo +1.3 bp due in 8 ticks
+20:54:49  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -4.2 bp, echo due in 7.9 s
+20:54:49  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:51  INFO    LINK   NFLX moved -10.5 bp: buy AMZN, echo +3.1 bp due in 8 ticks
+20:54:51  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -10.5 bp, echo due in 8.0 s
+20:54:51  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:56  INFO    LINK   NFLX moved -10.2 bp: buy AMZN, echo +3.1 bp due in 8 ticks
+20:54:56  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -10.2 bp, echo due in 7.9 s
+20:54:56  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:54:58  INFO    LINK   NFLX moved -8.0 bp: buy AMZN, echo +2.4 bp due in 8 ticks
+20:54:58  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -8.0 bp, echo due in 7.9 s
+20:54:58  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:55:00  INFO    LINK   NFLX moved -4.8 bp: buy AMZN, echo +1.4 bp due in 8 ticks
+20:55:00  INFO    ORDER  buy  2 AMZN @ 203.41 rest (notional 406.82) — link: NFLX -4.8 bp, echo due in 7.9 s
+20:55:00  DEBUG   Placed: buy 2 AMZN @ 203.4100
+20:55:15  INFO    ORDER  buy  5 AAPL @ 232.66 take (notional 1163.30) — starter 3/3
+20:55:15  INFO    HOTPATH on_tick: 554 calls, mean 527 us, p50 356 us, p99 2486 us, max 16865 us
+20:55:15  INFO    HOTPATH time between ticks: 553 calls, mean 108605 us, p50 108078 us, p99 122634 us, max 133517 us
+20:55:15  INFO    HOTPATH message handling: 667 calls, mean 194 us, p50 177 us, p99 783 us, max 1982 us
+20:55:15  INFO    MSGS   21 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+20:55:15  INFO    FLASH  0 flashes seen, no orders sent on them
+20:55:15  INFO    LINK   home: 19 leader moves, 19 follower orders, 0 filled
+20:55:15  DEBUG   Placed: buy 5 AAPL @ 232.6600
+20:55:26  INFO    LINK   NFLX moved -4.1 bp: buy AMZN, echo +1.2 bp due in 8 ticks
+20:55:26  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -4.1 bp, echo due in 7.9 s
+20:55:26  DEBUG   Placed: buy 2 AMZN @ 203.3700
+20:55:40  INFO    Session event: FLASH — Flash: META +2.24%, reverting over 2 ticks
+20:55:40  INFO    EVENT  FLASH          Flash: META +2.24%, reverting over 2 ticks
+20:55:40  INFO    FLASH  META +2.24% (reverts in 2 ticks): pre-flash mid 595.37, sell into it; strategy and stop-loss out of the name for 10s
+20:55:40  INFO    ORDER  sell 10 META @ 602.04 rest (notional 6020.40) — flash +2.24% entry, pre-flash mid 595.37
+20:55:40  INFO    FLASH  META order 1 ms after the event
+20:55:40  DEBUG   Placed: sell 10 META @ 602.0400
+20:55:45  INFO    FLASH  META done: entry sent, 0 filled, 0 closed at the pre-flash mid
+20:56:15  INFO    HOTPATH on_tick: 1104 calls, mean 565 us, p50 401 us, p99 2486 us, max 16865 us
+20:56:15  INFO    HOTPATH time between ticks: 1103 calls, mean 108867 us, p50 108284 us, p99 122076 us, max 133517 us
+20:56:15  INFO    HOTPATH message handling: 1102 calls, mean 194 us, p50 180 us, p99 699 us, max 1982 us
+20:56:15  INFO    MSGS   24 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+20:56:15  INFO    FLASH  1 flashes seen, an order on 1 (1 within 5 s, graded: at least a quarter); reaction median 1 ms, slowest 1 ms
+20:56:15  INFO    LINK   home: 20 leader moves, 20 follower orders, 0 filled
+20:56:25  INFO    LINK   NFLX moved +4.8 bp: sell AMZN, echo -1.5 bp due in 8 ticks
+20:56:25  INFO    ORDER  sell 2 AMZN @ 203.84 rest (notional 407.68) — link: NFLX +4.8 bp, echo due in 7.9 s
+20:56:25  DEBUG   Placed: sell 2 AMZN @ 203.8400
+20:57:15  INFO    HOTPATH on_tick: 1655 calls, mean 562 us, p50 403 us, p99 2459 us, max 16865 us
+20:57:15  INFO    HOTPATH time between ticks: 1654 calls, mean 108921 us, p50 108357 us, p99 120540 us, max 133517 us
+20:57:15  INFO    HOTPATH message handling: 1795 calls, mean 190 us, p50 176 us, p99 689 us, max 9519 us
+20:57:15  INFO    MSGS   25 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+20:57:15  INFO    FLASH  1 flashes seen, an order on 1 (1 within 5 s, graded: at least a quarter); reaction median 1 ms, slowest 1 ms
+20:57:15  INFO    LINK   home: 21 leader moves, 21 follower orders, 0 filled
+20:57:56  INFO    LINK   AMD moved -18.6 bp: sell GOOGL, echo -6.7 bp due in 6 ticks
+20:57:56  INFO    ORDER  sell 2 GOOGL @ 176.20 rest (notional 352.40) — link: AMD -18.6 bp, echo due in 6.0 s
+20:57:56  DEBUG   Placed: sell 2 GOOGL @ 176.2000
+20:58:02  INFO    LINK   AMD moved -18.0 bp: sell GOOGL, echo -6.5 bp due in 6 ticks
+20:58:02  INFO    ORDER  sell 2 GOOGL @ 176.20 rest (notional 352.40) — link: AMD -18.0 bp, echo due in 5.9 s
+20:58:02  DEBUG   Placed: sell 2 GOOGL @ 176.2000
+20:58:12  INFO    LINK   AMD moved -16.9 bp: sell GOOGL, echo -6.1 bp due in 6 ticks
+20:58:12  INFO    ORDER  sell 2 GOOGL @ 176.20 rest (notional 352.40) — link: AMD -16.9 bp, echo due in 6.0 s
+20:58:12  DEBUG   Placed: sell 2 GOOGL @ 176.2000
+20:58:15  INFO    HOTPATH on_tick: 2205 calls, mean 574 us, p50 411 us, p99 2459 us, max 16865 us
+20:58:15  INFO    HOTPATH time between ticks: 2204 calls, mean 108990 us, p50 108404 us, p99 120783 us, max 133517 us
+20:58:15  INFO    HOTPATH message handling: 2091 calls, mean 190 us, p50 178 us, p99 689 us, max 9519 us
+20:58:15  INFO    MSGS   28 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+20:58:15  INFO    FLASH  1 flashes seen, an order on 1 (1 within 5 s, graded: at least a quarter); reaction median 1 ms, slowest 1 ms
+20:58:15  INFO    LINK   home: 24 leader moves, 24 follower orders, 0 filled
+20:58:19  INFO    LINK   AMD moved -14.4 bp: sell GOOGL, echo -5.2 bp due in 6 ticks
+20:58:19  INFO    ORDER  sell 2 GOOGL @ 176.20 rest (notional 352.40) — link: AMD -14.4 bp, echo due in 5.9 s
+20:58:19  DEBUG   Placed: sell 2 GOOGL @ 176.2000
+20:58:20  INFO    Session event: UPGRADE_PURCHASED — STT_11 bought Securities lending desk for $175,000 — +2,000 shares/symbol of private short locate
+20:58:20  INFO    EVENT  UPGRADE_PURCHASED STT_11 bought Securities lending desk for $175,000 — +2,000 shares/symbol of private short locate
+20:58:20  INFO    Session event: UPGRADE_PURCHASED — STT_11 bought Message quota increase for $150,000 — order/cancel rate limit doubled
+20:58:20  INFO    EVENT  UPGRADE_PURCHASED STT_11 bought Message quota increase for $150,000 — order/cancel rate limit doubled
+20:58:25  INFO    ORDER  buy  5 MSFT @ 430.67 rest (notional 2153.35) — mid 433.17 / mean 435.53, z -4.36
+20:58:25  DEBUG   Placed: buy 5 MSFT @ 430.6700
+20:58:27  INFO    LINK   MSFT moved -5.0 bp: buy TSLA, echo +1.7 bp due in 4 ticks
+20:58:27  INFO    ORDER  buy  2 TSLA @ 303.62 rest (notional 607.24) — link: MSFT -5.0 bp, echo due in 3.9 s
+20:58:27  DEBUG   Placed: buy 2 TSLA @ 303.6200
+20:58:30  INFO    LINK   MSFT moved +13.5 bp: sell TSLA, echo -4.7 bp due in 4 ticks
+20:58:30  INFO    ORDER  sell 2 TSLA @ 303.76 rest (notional 607.52) — link: MSFT +13.5 bp, echo due in 4.0 s
+20:58:30  DEBUG   Placed: sell 2 TSLA @ 303.7600
+20:59:15  INFO    HOTPATH on_tick: 2755 calls, mean 575 us, p50 419 us, p99 2386 us, max 16865 us
+20:59:15  INFO    HOTPATH time between ticks: 2754 calls, mean 109022 us, p50 108514 us, p99 120136 us, max 137311 us
+20:59:15  INFO    HOTPATH message handling: 2375 calls, mean 188 us, p50 176 us, p99 682 us, max 9519 us
+20:59:15  INFO    MSGS   32 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+20:59:15  INFO    FLASH  1 flashes seen, an order on 1 (1 within 5 s, graded: at least a quarter); reaction median 1 ms, slowest 1 ms
+20:59:15  INFO    LINK   home: 27 leader moves, 27 follower orders, 0 filled
+21:00:03  INFO    LINK   NFLX moved +4.6 bp: sell AMZN, echo -1.4 bp due in 8 ticks
+21:00:03  INFO    ORDER  sell 2 AMZN @ 203.45 rest (notional 406.90) — link: NFLX +4.6 bp, echo due in 7.9 s
+21:00:03  DEBUG   Placed: sell 2 AMZN @ 203.4500
+21:00:15  INFO    HOTPATH on_tick: 3308 calls, mean 568 us, p50 418 us, p99 2208 us, max 16865 us
+21:00:15  INFO    HOTPATH time between ticks: 3307 calls, mean 108953 us, p50 108489 us, p99 120106 us, max 137311 us
+21:00:15  INFO    HOTPATH message handling: 2998 calls, mean 183 us, p50 173 us, p99 660 us, max 9519 us
+21:00:15  INFO    MSGS   33 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:00:15  INFO    FLASH  1 flashes seen, an order on 1 (1 within 5 s, graded: at least a quarter); reaction median 1 ms, slowest 1 ms
+21:00:15  INFO    LINK   home: 28 leader moves, 28 follower orders, 0 filled
+21:00:37  INFO    LINK   AMD moved +20.2 bp: buy GOOGL, echo +7.3 bp due in 6 ticks
+21:00:37  INFO    ORDER  buy  2 GOOGL @ 176.23 rest (notional 352.46) — link: AMD +20.2 bp, echo due in 5.9 s
+21:00:37  DEBUG   Placed: buy 2 GOOGL @ 176.2300
+21:01:16  INFO    HOTPATH on_tick: 3860 calls, mean 568 us, p50 420 us, p99 2174 us, max 16865 us
+21:01:16  INFO    HOTPATH time between ticks: 3859 calls, mean 108944 us, p50 108521 us, p99 119750 us, max 137311 us
+21:01:16  INFO    HOTPATH message handling: 3163 calls, mean 185 us, p50 174 us, p99 682 us, max 9519 us
+21:01:16  INFO    MSGS   34 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:01:16  INFO    FLASH  1 flashes seen, an order on 1 (1 within 5 s, graded: at least a quarter); reaction median 1 ms, slowest 1 ms
+21:01:16  INFO    LINK   home: 29 leader moves, 29 follower orders, 0 filled
+21:02:14  INFO    Session event: FLASH — Flash: NFLX +2.05%, reverting over 2 ticks
+21:02:14  INFO    EVENT  FLASH          Flash: NFLX +2.05%, reverting over 2 ticks
+21:02:14  INFO    FLASH  NFLX +2.05% (reverts in 2 ticks): pre-flash mid 759.37, sell into it; strategy and stop-loss out of the name for 10s
+21:02:14  INFO    ORDER  sell 6 NFLX @ 767.17 rest (notional 4603.02) — flash +2.05% entry, pre-flash mid 759.37
+21:02:14  INFO    FLASH  NFLX order 0 ms after the event
+21:02:14  DEBUG   Placed: sell 6 NFLX @ 767.1700
+21:02:16  INFO    HOTPATH on_tick: 4410 calls, mean 568 us, p50 425 us, p99 2371 us, max 16865 us
+21:02:16  INFO    HOTPATH time between ticks: 4409 calls, mean 108983 us, p50 108633 us, p99 119599 us, max 137311 us
+21:02:16  INFO    HOTPATH message handling: 3547 calls, mean 183 us, p50 173 us, p99 658 us, max 9519 us
+21:02:16  INFO    MSGS   35 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:02:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:02:16  INFO    LINK   home: 29 leader moves, 29 follower orders, 0 filled
+21:02:19  INFO    FLASH  NFLX done: entry sent, 0 filled, 0 closed at the pre-flash mid
+21:02:20  INFO    LINK   NFLX moved -100.4 bp: buy AMZN, echo +30.1 bp due in 8 ticks
+21:02:20  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -100.4 bp, echo due in 8.0 s
+21:02:20  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:21  INFO    LINK   NFLX moved -101.8 bp: buy AMZN, echo +30.5 bp due in 8 ticks
+21:02:21  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -101.8 bp, echo due in 8.0 s
+21:02:21  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:26  INFO    Session event: CALENDAR — Upcoming: earnings TSLA @ t400
+21:02:26  INFO    EVENT  CALENDAR       Upcoming: earnings TSLA @ t400
+21:02:26  INFO    EVENT  window TSLA: earnings expected in 120s — quotes pulled, no new strategy orders until 175s from now
+21:02:26  INFO    LINK   NFLX moved -20.1 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:02:27  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -20.1 bp, echo due in 7.9 s
+21:02:27  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:31  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:02:31  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -20.0 bp, echo due in 8.0 s
+21:02:31  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:33  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:02:33  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:02:33  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:35  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:02:35  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -20.0 bp, echo due in 8.0 s
+21:02:35  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:37  INFO    LINK   NFLX moved -20.1 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:02:37  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -20.1 bp, echo due in 7.9 s
+21:02:37  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:38  INFO    ORDER  buy  5 NFLX @ 743.69 rest (notional 3718.45) — mid 745.20 / mean 752.64, z -2.10
+21:02:38  DEBUG   Placed: buy 5 NFLX @ 743.6900
+21:02:38  INFO    LINK   NFLX moved -20.1 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:02:38  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -20.1 bp, echo due in 8.0 s
+21:02:38  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:40  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:02:40  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:02:40  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:02:51  INFO    LINK   NFLX moved -11.6 bp: buy AMZN, echo +3.5 bp due in 8 ticks
+21:02:51  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -11.6 bp, echo due in 8.0 s
+21:02:51  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:03:00  INFO    LINK   NFLX moved -6.3 bp: buy AMZN, echo +1.9 bp due in 8 ticks
+21:03:00  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -6.3 bp, echo due in 8.0 s
+21:03:00  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:03:02  INFO    LINK   NFLX moved -24.7 bp: buy AMZN, echo +7.4 bp due in 8 ticks
+21:03:02  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -24.7 bp, echo due in 7.9 s
+21:03:02  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:03:07  INFO    LINK   NFLX moved -18.8 bp: buy AMZN, echo +5.6 bp due in 8 ticks
+21:03:07  INFO    ORDER  buy  2 AMZN @ 203.37 rest (notional 406.74) — link: NFLX -18.8 bp, echo due in 7.9 s
+21:03:07  DEBUG   Placed: buy 2 AMZN @ 203.3700
+21:03:16  INFO    HOTPATH on_tick: 4962 calls, mean 570 us, p50 425 us, p99 2258 us, max 16865 us
+21:03:16  INFO    HOTPATH time between ticks: 4961 calls, mean 108958 us, p50 108686 us, p99 119432 us, max 137311 us
+21:03:16  INFO    HOTPATH message handling: 3905 calls, mean 185 us, p50 174 us, p99 689 us, max 9519 us
+21:03:16  INFO    MSGS   49 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:03:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:03:16  INFO    LINK   home: 42 leader moves, 42 follower orders, 0 filled
+21:03:25  INFO    LINK   NFLX moved +7.8 bp: sell AMZN, echo -2.3 bp due in 8 ticks
+21:03:25  INFO    ORDER  sell 2 AMZN @ 203.31 rest (notional 406.62) — link: NFLX +7.8 bp, echo due in 7.9 s
+21:03:25  DEBUG   Placed: sell 2 AMZN @ 203.3100
+21:04:16  INFO    HOTPATH on_tick: 5511 calls, mean 574 us, p50 436 us, p99 2208 us, max 16865 us
+21:04:16  INFO    HOTPATH time between ticks: 5510 calls, mean 109000 us, p50 108708 us, p99 119482 us, max 137311 us
+21:04:16  INFO    HOTPATH message handling: 4102 calls, mean 185 us, p50 175 us, p99 682 us, max 9519 us
+21:04:16  INFO    MSGS   50 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:04:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:04:16  INFO    LINK   home: 43 leader moves, 43 follower orders, 0 filled
+21:05:16  INFO    HOTPATH on_tick: 6060 calls, mean 576 us, p50 448 us, p99 2231 us, max 16865 us
+21:05:16  INFO    HOTPATH time between ticks: 6059 calls, mean 109032 us, p50 108778 us, p99 119432 us, max 137311 us
+21:05:16  INFO    HOTPATH message handling: 4449 calls, mean 185 us, p50 175 us, p99 617 us, max 9519 us
+21:05:16  INFO    MSGS   50 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:05:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:05:16  INFO    LINK   home: 43 leader moves, 43 follower orders, 0 filled
+21:06:05  INFO    Session event: CALENDAR_EVENT — Earnings: TSLA moving -9.1%
+21:06:05  INFO    EVENT  CALENDAR_EVENT Earnings: TSLA moving -9.1%
+21:06:05  INFO    EVENT  TSLA reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 278.35 in 15s
+21:06:05  INFO    EVENT  TSLA fade-extra leg edge 2.74% — not traded
+21:06:05  INFO    EVENT  TSLA -9.12%: fade edge 7.30% vs round trip 0.80% — FADE 6 shares: sell down to 292.33, buy back after 15s at no more than 278.35
+21:06:05  INFO    ORDER  sell 6 TSLA @ 292.33 take (notional 1753.98) — fade sell
+21:06:05  DEBUG   Placed: sell 6 TSLA @ 292.3300
+21:06:15  INFO    Session event: TRADING_HALT — Trading halted on TSLA: TSLA velocity halt: 5.5% move in 60s (threshold 5.0%)
+21:06:15  INFO    EVENT  TRADING_HALT   Trading halted on TSLA: TSLA velocity halt: 5.5% move in 60s (threshold 5.0%)
+21:06:16  INFO    HOTPATH on_tick: 6610 calls, mean 583 us, p50 458 us, p99 2282 us, max 16865 us
+21:06:16  INFO    HOTPATH time between ticks: 6609 calls, mean 109042 us, p50 108785 us, p99 119218 us, max 137311 us
+21:06:16  INFO    HOTPATH message handling: 4656 calls, mean 186 us, p50 175 us, p99 597 us, max 9519 us
+21:06:16  INFO    MSGS   51 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:06:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:06:16  INFO    LINK   home: 43 leader moves, 43 follower orders, 0 filled
+21:06:20  INFO    EVENT  FADE TSLA done: bought 0, sold 0, gross P&L +0.00
+21:06:21  INFO    LINK   NFLX moved -5.8 bp: buy AMZN, echo +1.7 bp due in 8 ticks
+21:06:21  INFO    ORDER  buy  2 AMZN @ 203.22 rest (notional 406.44) — link: NFLX -5.8 bp, echo due in 7.9 s
+21:06:21  DEBUG   Placed: buy 2 AMZN @ 203.2200
+21:06:25  INFO    Session event: SSR_ON — TSLA is now under the short-sale rule — shorts must add liquidity above the bid
+21:06:25  INFO    EVENT  SSR_ON         TSLA is now under the short-sale rule — shorts must add liquidity above the bid
+21:07:16  INFO    HOTPATH on_tick: 7160 calls, mean 586 us, p50 472 us, p99 2318 us, max 16865 us
+21:07:16  INFO    HOTPATH time between ticks: 7159 calls, mean 109058 us, p50 108784 us, p99 119474 us, max 137311 us
+21:07:16  INFO    HOTPATH message handling: 4928 calls, mean 186 us, p50 177 us, p99 607 us, max 9519 us
+21:07:16  INFO    MSGS   52 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:07:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:07:16  INFO    LINK   home: 44 leader moves, 44 follower orders, 0 filled
+21:07:41  INFO    LINK   MSFT moved -3.0 bp: buy TSLA, echo +1.1 bp due in 4 ticks
+21:08:12  INFO    LINK   MSFT moved +3.8 bp: sell TSLA, echo -1.3 bp due in 4 ticks
+21:08:16  INFO    HOTPATH on_tick: 7709 calls, mean 591 us, p50 484 us, p99 2317 us, max 16865 us
+21:08:16  INFO    HOTPATH time between ticks: 7708 calls, mean 109086 us, p50 108844 us, p99 120240 us, max 137311 us
+21:08:16  INFO    HOTPATH message handling: 5313 calls, mean 187 us, p50 177 us, p99 607 us, max 9519 us
+21:08:16  INFO    MSGS   52 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:08:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:08:16  INFO    LINK   home: 46 leader moves, 44 follower orders, 0 filled
+21:09:16  INFO    HOTPATH on_tick: 8260 calls, mean 593 us, p50 493 us, p99 2349 us, max 16865 us
+21:09:16  INFO    HOTPATH time between ticks: 8259 calls, mean 109083 us, p50 108853 us, p99 120895 us, max 137311 us
+21:09:16  INFO    HOTPATH message handling: 5501 calls, mean 188 us, p50 178 us, p99 594 us, max 9519 us
+21:09:16  INFO    MSGS   52 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:09:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:09:16  INFO    LINK   home: 46 leader moves, 44 follower orders, 0 filled
+21:09:26  INFO    LINK   NFLX moved -11.1 bp: buy AMZN, echo +3.3 bp due in 8 ticks
+21:09:26  INFO    ORDER  buy  2 AMZN @ 203.22 rest (notional 406.44) — link: NFLX -11.1 bp, echo due in 7.9 s
+21:09:26  DEBUG   Placed: buy 2 AMZN @ 203.2200
+21:10:00  INFO    Session event: CALENDAR — Upcoming: econ_print MARKET @ t650
+21:10:00  INFO    EVENT  CALENDAR       Upcoming: econ_print MARKET @ t650
+21:10:00  INFO    EVENT  window *: econ_print expected in 120s — quotes pulled, no new strategy orders until 175s from now
+21:10:05  INFO    LINK   MSFT moved -3.1 bp: buy TSLA, echo +1.1 bp due in 4 ticks
+21:10:16  INFO    HOTPATH on_tick: 8811 calls, mean 590 us, p50 497 us, p99 2276 us, max 16865 us
+21:10:16  INFO    HOTPATH time between ticks: 8810 calls, mean 109074 us, p50 108801 us, p99 121495 us, max 137311 us
+21:10:16  INFO    HOTPATH message handling: 6080 calls, mean 187 us, p50 178 us, p99 607 us, max 9519 us
+21:10:16  INFO    MSGS   53 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:10:16  INFO    FLASH  2 flashes seen, an order on 2 (2 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:10:16  INFO    LINK   home: 48 leader moves, 45 follower orders, 0 filled
+21:10:23  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:10:23  INFO    ORDER  buy  2 AMZN @ 203.12 rest (notional 406.24) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:10:23  DEBUG   Placed: buy 2 AMZN @ 203.1200
+21:10:56  INFO    LINK   AMD moved +10.5 bp: buy GOOGL, echo +3.8 bp due in 6 ticks
+21:10:56  INFO    ORDER  buy  2 GOOGL @ 174.65 rest (notional 349.30) — link: AMD +10.5 bp, echo due in 5.9 s
+21:10:56  DEBUG   Placed: buy 2 GOOGL @ 174.6500
+21:11:03  INFO    LINK   AMD moved +20.2 bp: buy GOOGL, echo +7.3 bp due in 6 ticks
+21:11:03  INFO    ORDER  buy  2 GOOGL @ 174.65 rest (notional 349.30) — link: AMD +20.2 bp, echo due in 5.9 s
+21:11:03  DEBUG   Placed: buy 2 GOOGL @ 174.6500
+21:11:10  INFO    Session event: FLASH — Flash: GOOGL +2.01%, reverting over 2 ticks
+21:11:10  INFO    EVENT  FLASH          Flash: GOOGL +2.01%, reverting over 2 ticks
+21:11:10  INFO    FLASH  GOOGL +2.01% (reverts in 2 ticks): pre-flash mid 174.70, sell into it; strategy and stop-loss out of the name for 10s
+21:11:10  INFO    ORDER  sell 10 GOOGL @ 176.46 rest (notional 1764.60) — flash +2.01% entry, pre-flash mid 174.70
+21:11:10  INFO    FLASH  GOOGL order 0 ms after the event
+21:11:10  DEBUG   Placed: sell 10 GOOGL @ 176.4600
+21:11:15  INFO    FLASH  GOOGL done: entry sent, 0 filled, 0 closed at the pre-flash mid
+21:11:16  INFO    Session event: TRADING_RESUMED — Trading resumed on TSLA
+21:11:16  INFO    EVENT  TRADING_RESUMED Trading resumed on TSLA
+21:11:16  INFO    HOTPATH on_tick: 9361 calls, mean 577 us, p50 482 us, p99 2298 us, max 16865 us
+21:11:16  INFO    HOTPATH time between ticks: 9360 calls, mean 109080 us, p50 108833 us, p99 121567 us, max 137311 us
+21:11:16  INFO    HOTPATH message handling: 6423 calls, mean 186 us, p50 178 us, p99 624 us, max 9519 us
+21:11:16  INFO    MSGS   57 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:11:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:11:16  INFO    LINK   home: 51 leader moves, 48 follower orders, 0 filled
+21:11:45  INFO    LINK   AMD moved +20.3 bp: buy GOOGL, echo +7.3 bp due in 6 ticks
+21:11:45  INFO    ORDER  buy  2 GOOGL @ 175.22 rest (notional 350.44) — link: AMD +20.3 bp, echo due in 6.0 s
+21:11:45  DEBUG   Placed: buy 2 GOOGL @ 175.2200
+21:12:16  INFO    HOTPATH on_tick: 9911 calls, mean 565 us, p50 457 us, p99 2291 us, max 16865 us
+21:12:16  INFO    HOTPATH time between ticks: 9910 calls, mean 109090 us, p50 108812 us, p99 121848 us, max 144094 us
+21:12:16  INFO    HOTPATH message handling: 6854 calls, mean 185 us, p50 180 us, p99 592 us, max 9519 us
+21:12:16  INFO    MSGS   58 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:12:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:12:16  INFO    LINK   home: 52 leader moves, 49 follower orders, 0 filled
+21:13:16  INFO    HOTPATH on_tick: 10460 calls, mean 560 us, p50 430 us, p99 2166 us, max 16865 us
+21:13:16  INFO    HOTPATH time between ticks: 10459 calls, mean 109103 us, p50 108727 us, p99 121848 us, max 145456 us
+21:13:16  INFO    HOTPATH message handling: 7063 calls, mean 186 us, p50 183 us, p99 583 us, max 9519 us
+21:13:16  INFO    MSGS   58 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:13:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:13:16  INFO    LINK   home: 52 leader moves, 49 follower orders, 0 filled
+21:13:17  INFO    LINK   NFLX moved +5.4 bp: sell AMZN, echo -1.6 bp due in 8 ticks
+21:13:17  INFO    ORDER  sell 2 AMZN @ 202.97 rest (notional 405.94) — link: NFLX +5.4 bp, echo due in 7.9 s
+21:13:17  DEBUG   Placed: sell 2 AMZN @ 202.9700
+21:13:19  INFO    LINK   NFLX moved +8.5 bp: sell AMZN, echo -2.6 bp due in 8 ticks
+21:13:19  INFO    ORDER  sell 2 AMZN @ 202.97 rest (notional 405.94) — link: NFLX +8.5 bp, echo due in 7.9 s
+21:13:19  DEBUG   Placed: sell 2 AMZN @ 202.9700
+21:14:01  INFO    Session event: CALENDAR_EVENT — Econ Print: market-wide moving -2.2%
+21:14:01  INFO    EVENT  CALENDAR_EVENT Econ Print: market-wide moving -2.2%
+21:14:01  INFO    EVENT  AAPL reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 230.33 in 15s
+21:14:01  INFO    EVENT  MSFT reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 422.50 in 15s
+21:14:01  INFO    EVENT  NVDA reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 128.35 in 15s
+21:14:01  INFO    EVENT  TSLA reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 277.66 in 15s
+21:14:01  INFO    EVENT  AMZN reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 198.51 in 15s
+21:14:01  INFO    EVENT  GOOGL reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 172.67 in 15s
+21:14:01  INFO    EVENT  META reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 578.87 in 15s
+21:14:01  INFO    EVENT  NFLX reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 703.23 in 15s
+21:14:01  INFO    EVENT  AMD reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 134.33 in 15s
+21:14:01  INFO    EVENT  INTC reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 23.12 in 15s
+21:14:01  INFO    EVENT  ORCA reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 27.05 in 15s
+21:14:01  INFO    EVENT  VLTA reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 29.99 in 15s
+21:14:01  INFO    EVENT  AAPL fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  AAPL -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 40 shares: sell down to 232.91, buy back after 15s at no more than 230.33
+21:14:01  INFO    EVENT  MSFT fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  MSFT -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 43 shares: sell down to 427.24, buy back after 15s at no more than 422.50
+21:14:01  INFO    EVENT  NVDA fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  NVDA -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 54 shares: sell down to 129.79, buy back after 15s at no more than 128.35
+21:14:01  INFO    EVENT  TSLA fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  TSLA -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 6 shares: sell down to 280.78, buy back after 15s at no more than 277.66
+21:14:01  INFO    EVENT  AMZN fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  AMZN -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 54 shares: sell down to 200.74, buy back after 15s at no more than 198.51
+21:14:01  INFO    EVENT  GOOGL fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  GOOGL -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 32 shares: sell down to 174.61, buy back after 15s at no more than 172.67
+21:14:01  INFO    EVENT  META fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  META -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 54 shares: sell down to 585.37, buy back after 15s at no more than 578.87
+21:14:01  INFO    EVENT  NFLX fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  NFLX -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 6 shares: sell down to 711.13, buy back after 15s at no more than 703.23
+21:14:01  INFO    EVENT  AMD fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  AMD -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 54 shares: sell down to 135.84, buy back after 15s at no more than 134.33
+21:14:01  INFO    EVENT  INTC fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  INTC -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 52 shares: sell down to 23.38, buy back after 15s at no more than 23.12
+21:14:01  INFO    EVENT  ORCA fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  ORCA -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 173 shares: sell down to 27.35, buy back after 15s at no more than 27.05
+21:14:01  INFO    EVENT  VLTA fade-extra leg edge 0.66% — not traded
+21:14:01  INFO    EVENT  VLTA -2.20%: fade edge 1.76% vs round trip 0.80% — FADE 6 shares: sell down to 30.33, buy back after 15s at no more than 29.99
+21:14:01  INFO    ORDER  sell 60 ORCA @ 27.36 take (notional 1641.60) — fade sell
+21:14:01  DEBUG   Placed: sell 60 ORCA @ 27.3600
+21:14:01  INFO    ORDER  sell 54 NVDA @ 129.79 take (notional 7008.66) — fade sell
+21:14:01  DEBUG   Placed: sell 54 NVDA @ 129.7900
+21:14:01  INFO    ORDER  sell 54 AMZN @ 200.74 take (notional 10839.96) — fade sell
+21:14:01  DEBUG   Placed: sell 54 AMZN @ 200.7400
+21:14:02  INFO    ORDER  sell 54 META @ 585.37 take (notional 31609.98) — fade sell
+21:14:02  DEBUG   Placed: sell 54 META @ 585.3700
+21:14:03  INFO    ORDER  sell 54 AMD @ 135.85 take (notional 7335.90) — fade sell
+21:14:03  DEBUG   Placed: sell 54 AMD @ 135.8500
+21:14:03  INFO    ORDER  sell 52 INTC @ 23.38 take (notional 1215.76) — fade sell
+21:14:03  DEBUG   Placed: sell 52 INTC @ 23.3800
+21:14:04  INFO    ORDER  sell 43 MSFT @ 427.25 take (notional 18371.75) — fade sell
+21:14:04  DEBUG   Placed: sell 43 MSFT @ 427.2500
+21:14:05  INFO    ORDER  sell 40 AAPL @ 232.92 take (notional 9316.80) — fade sell
+21:14:05  DEBUG   Placed: sell 40 AAPL @ 232.9200
+21:14:05  INFO    ORDER  sell 32 GOOGL @ 174.61 take (notional 5587.52) — fade sell
+21:14:05  DEBUG   Placed: sell 32 GOOGL @ 174.6100
+21:14:06  INFO    ORDER  sell 6 TSLA @ 280.78 take (notional 1684.68) — fade sell
+21:14:06  DEBUG   Placed: sell 6 TSLA @ 280.7800
+21:14:07  INFO    ORDER  sell 60 ORCA @ 27.36 take (notional 1641.60) — fade sell
+21:14:07  DEBUG   Placed: sell 60 ORCA @ 27.3600
+21:14:07  INFO    ORDER  sell 54 NVDA @ 129.79 take (notional 7008.66) — fade sell
+21:14:07  DEBUG   Placed: sell 54 NVDA @ 129.7900
+21:14:08  INFO    ORDER  sell 54 AMZN @ 200.74 take (notional 10839.96) — fade sell
+21:14:08  DEBUG   Placed: sell 54 AMZN @ 200.7400
+21:14:08  INFO    LINK   NFLX moved -19.2 bp: buy AMZN, echo +5.8 bp due in 8 ticks
+21:14:09  INFO    ORDER  sell 54 META @ 585.37 take (notional 31609.98) — fade sell
+21:14:09  DEBUG   Placed: sell 54 META @ 585.3700
+21:14:09  INFO    ORDER  sell 54 AMD @ 135.85 take (notional 7335.90) — fade sell
+21:14:09  DEBUG   Placed: sell 54 AMD @ 135.8500
+21:14:10  INFO    ORDER  sell 52 INTC @ 23.38 take (notional 1215.76) — fade sell
+21:14:10  DEBUG   Placed: sell 52 INTC @ 23.3800
+21:14:11  INFO    ORDER  sell 43 MSFT @ 427.25 take (notional 18371.75) — fade sell
+21:14:11  DEBUG   Placed: sell 43 MSFT @ 427.2500
+21:14:11  INFO    ORDER  sell 40 AAPL @ 232.92 take (notional 9316.80) — fade sell
+21:14:11  DEBUG   Placed: sell 40 AAPL @ 232.9200
+21:14:12  INFO    ORDER  sell 60 ORCA @ 27.36 take (notional 1641.60) — fade sell
+21:14:12  DEBUG   Placed: sell 60 ORCA @ 27.3600
+21:14:12  INFO    Session event: SSR_ON — NFLX is now under the short-sale rule — shorts must add liquidity above the bid
+21:14:12  INFO    EVENT  SSR_ON         NFLX is now under the short-sale rule — shorts must add liquidity above the bid
+21:14:13  INFO    ORDER  sell 54 NVDA @ 129.79 take (notional 7008.66) — fade sell
+21:14:13  DEBUG   Placed: sell 54 NVDA @ 129.7900
+21:14:13  INFO    ORDER  sell 54 AMZN @ 200.74 take (notional 10839.96) — fade sell
+21:14:13  DEBUG   Placed: sell 54 AMZN @ 200.7400
+21:14:14  INFO    ORDER  sell 54 META @ 585.37 take (notional 31609.98) — fade sell
+21:14:14  DEBUG   Placed: sell 54 META @ 585.3700
+21:14:15  INFO    ORDER  sell 54 AMD @ 135.85 take (notional 7335.90) — fade sell
+21:14:15  DEBUG   Placed: sell 54 AMD @ 135.8500
+21:14:15  INFO    ORDER  sell 52 INTC @ 23.38 take (notional 1215.76) — fade sell
+21:14:15  DEBUG   Placed: sell 52 INTC @ 23.3800
+21:14:16  INFO    ORDER  sell 6 TSLA @ 280.78 take (notional 1684.68) — fade sell
+21:14:16  DEBUG   Placed: sell 6 TSLA @ 280.7800
+21:14:16  INFO    EVENT  FADE MSFT done: bought 0, sold 0, gross P&L +0.00
+21:14:16  INFO    EVENT  FADE GOOGL done: bought 0, sold 0, gross P&L +0.00
+21:14:16  INFO    EVENT  FADE NFLX done: bought 0, sold 0, gross P&L +0.00
+21:14:16  INFO    EVENT  FADE VLTA done: bought 0, sold 0, gross P&L +0.00
+21:14:16  INFO    HOTPATH on_tick: 11006 calls, mean 574 us, p50 451 us, p99 2291 us, max 16865 us
+21:14:16  INFO    HOTPATH time between ticks: 11005 calls, mean 109143 us, p50 108824 us, p99 121985 us, max 145456 us
+21:14:16  INFO    HOTPATH message handling: 7310 calls, mean 187 us, p50 182 us, p99 597 us, max 9519 us
+21:14:16  INFO    MSGS   85 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:14:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:14:16  INFO    LINK   home: 55 leader moves, 51 follower orders, 0 filled
+21:14:16  INFO    EVENT  FADE AAPL done: bought 0, sold 0, gross P&L +0.00
+21:14:17  INFO    ORDER  buy  5 NFLX @ 703.23 rest (notional 3516.15) — event reaction
+21:14:17  INFO    EVENT  NFLX reaction: bid 5 @ 703.23 (settle 703.23)
+21:14:17  DEBUG   Placed: buy 5 NFLX @ 703.2300
+21:14:17  INFO    EVENT  FADE ORCA done: bought 0, sold 0, gross P&L +0.00
+21:14:17  INFO    ORDER  buy  5 VLTA @ 29.99 rest (notional 149.95) — event reaction
+21:14:17  INFO    EVENT  VLTA reaction: bid 5 @ 29.99 (settle 29.99)
+21:14:17  DEBUG   Placed: buy 5 VLTA @ 29.9900
+21:14:18  INFO    EVENT  FADE NVDA done: bought 0, sold 0, gross P&L +0.00
+21:14:18  INFO    ORDER  buy  5 GOOGL @ 172.70 rest (notional 863.50) — mid 174.54 / mean 175.88, z -2.22
+21:14:18  DEBUG   Placed: buy 5 GOOGL @ 172.7000
+21:14:18  INFO    EVENT  FADE AMZN done: bought 0, sold 0, gross P&L +0.00
+21:14:19  INFO    ORDER  buy  5 MSFT @ 424.43 rest (notional 2122.15) — mid 427.11 / mean 431.56, z -3.00
+21:14:19  DEBUG   Placed: buy 5 MSFT @ 424.4300
+21:14:19  INFO    EVENT  FADE META done: bought 0, sold 0, gross P&L +0.00
+21:14:19  INFO    ORDER  buy  5 AAPL @ 233.40 rest (notional 1167.00) — mid 233.61 / mean 235.09, z -2.70
+21:14:19  DEBUG   Placed: buy 5 AAPL @ 233.4000
+21:14:20  INFO    EVENT  FADE AMD done: bought 0, sold 0, gross P&L +0.00
+21:14:20  INFO    EVENT  FADE INTC done: bought 0, sold 0, gross P&L +0.00
+21:14:21  INFO    EVENT  FADE TSLA done: bought 0, sold 0, gross P&L +0.00
+21:14:21  INFO    ORDER  buy  5 NVDA @ 129.00 rest (notional 645.00) — mid 129.71 / mean 131.04, z -3.66
+21:14:21  DEBUG   Placed: buy 5 NVDA @ 129.0000
+21:14:24  INFO    ORDER  buy  5 MSFT @ 424.43 rest (notional 2122.15) — mid 427.11 / mean 431.56, z -3.00
+21:14:24  DEBUG   Placed: buy 5 MSFT @ 424.4300
+21:14:24  INFO    ORDER  buy  5 AAPL @ 233.40 rest (notional 1167.00) — mid 233.61 / mean 235.09, z -2.70
+21:14:24  DEBUG   Placed: buy 5 AAPL @ 233.4000
+21:14:26  INFO    ORDER  buy  5 NVDA @ 129.00 rest (notional 645.00) — mid 129.71 / mean 130.96, z -2.72
+21:14:26  DEBUG   Placed: buy 5 NVDA @ 129.0000
+21:14:28  INFO    ORDER  buy  5 GOOGL @ 172.70 rest (notional 863.50) — mid 173.97 / mean 175.69, z -2.10
+21:14:28  DEBUG   Placed: buy 5 GOOGL @ 172.7000
+21:14:29  INFO    ORDER  buy  5 MSFT @ 424.43 rest (notional 2122.15) — mid 427.11 / mean 431.56, z -3.00
+21:14:29  DEBUG   Placed: buy 5 MSFT @ 424.4300
+21:14:29  INFO    ORDER  buy  5 AAPL @ 233.40 rest (notional 1167.00) — mid 233.61 / mean 235.09, z -2.70
+21:14:29  DEBUG   Placed: buy 5 AAPL @ 233.4000
+21:14:32  INFO    ORDER  buy  5 NVDA @ 129.00 rest (notional 645.00) — mid 129.71 / mean 130.96, z -2.72
+21:14:32  DEBUG   Placed: buy 5 NVDA @ 129.0000
+21:14:34  INFO    ORDER  buy  5 MSFT @ 422.85 rest (notional 2114.25) — mid 425.48 / mean 431.23, z -2.90
+21:14:34  DEBUG   Placed: buy 5 MSFT @ 422.8500
+21:14:34  INFO    ORDER  buy  5 AAPL @ 233.40 rest (notional 1167.00) — mid 233.61 / mean 235.09, z -2.70
+21:14:34  DEBUG   Placed: buy 5 AAPL @ 233.4000
+21:14:35  INFO    ORDER  buy  5 NFLX @ 703.23 rest (notional 3516.15) — mid 709.30 / mean 718.14, z -4.01
+21:14:35  DEBUG   Placed: buy 5 NFLX @ 703.2300
+21:14:35  INFO    ORDER  buy  5 VLTA @ 30.02 rest (notional 150.10) — mid 30.32 / mean 30.67, z -4.06
+21:14:35  DEBUG   Placed: buy 5 VLTA @ 30.0200
+21:14:37  INFO    ORDER  buy  5 NVDA @ 129.00 rest (notional 645.00) — mid 129.71 / mean 130.96, z -2.72
+21:14:37  DEBUG   Placed: buy 5 NVDA @ 129.0000
+21:14:37  INFO    ORDER  buy  5 INTC @ 23.11 rest (notional 115.55) — mid 23.36 / mean 23.62, z -4.36
+21:14:37  DEBUG   Placed: buy 5 INTC @ 23.1100
+21:14:39  INFO    ORDER  buy  5 MSFT @ 422.85 rest (notional 2114.25) — mid 425.48 / mean 431.23, z -2.90
+21:14:39  DEBUG   Placed: buy 5 MSFT @ 422.8500
+21:14:39  INFO    ORDER  buy  5 AAPL @ 233.40 rest (notional 1167.00) — mid 233.61 / mean 235.09, z -2.70
+21:14:39  DEBUG   Placed: buy 5 AAPL @ 233.4000
+21:14:40  INFO    ORDER  buy  5 NFLX @ 703.23 rest (notional 3516.15) — mid 709.30 / mean 717.72, z -2.87
+21:14:40  DEBUG   Placed: buy 5 NFLX @ 703.2300
+21:14:40  INFO    ORDER  buy  5 TSLA @ 280.74 rest (notional 1403.70) — mid 281.75 / mean 283.73, z -4.35
+21:14:40  DEBUG   Placed: buy 5 TSLA @ 280.7400
+21:14:40  INFO    ORDER  buy  5 VLTA @ 30.02 rest (notional 150.10) — mid 30.32 / mean 30.65, z -2.90
+21:14:40  DEBUG   Placed: buy 5 VLTA @ 30.0200
+21:14:42  INFO    ORDER  buy  5 NVDA @ 129.00 rest (notional 645.00) — mid 129.71 / mean 130.96, z -2.72
+21:14:42  DEBUG   Placed: buy 5 NVDA @ 129.0000
+21:14:42  INFO    ORDER  buy  5 INTC @ 23.11 rest (notional 115.55) — mid 23.36 / mean 23.62, z -4.36
+21:14:42  DEBUG   Placed: buy 5 INTC @ 23.1100
+21:14:44  INFO    ORDER  buy  5 MSFT @ 425.67 rest (notional 2128.35) — mid 426.27 / mean 430.93, z -2.08
+21:14:44  DEBUG   Placed: buy 5 MSFT @ 425.6700
+21:14:44  INFO    ORDER  buy  5 ORCA @ 27.49 rest (notional 137.45) — mid 27.50 / mean 27.64, z -3.79
+21:14:44  DEBUG   Placed: buy 5 ORCA @ 27.4900
+21:14:45  INFO    ORDER  buy  5 NFLX @ 703.23 rest (notional 3516.15) — mid 709.30 / mean 717.27, z -2.31
+21:14:45  DEBUG   Placed: buy 5 NFLX @ 703.2300
+21:14:45  INFO    ORDER  buy  5 TSLA @ 279.83 rest (notional 1399.15) — mid 281.29 / mean 283.61, z -3.31
+21:14:45  DEBUG   Placed: buy 5 TSLA @ 279.8300
+21:14:45  INFO    ORDER  buy  5 VLTA @ 30.02 rest (notional 150.10) — mid 30.32 / mean 30.63, z -2.34
+21:14:45  DEBUG   Placed: buy 5 VLTA @ 30.0200
+21:14:47  INFO    ORDER  buy  5 META @ 578.86 rest (notional 2894.30) — mid 585.43 / mean 591.19, z -3.89
+21:14:47  DEBUG   Placed: buy 5 META @ 578.8600
+21:14:47  INFO    ORDER  buy  5 NVDA @ 128.42 rest (notional 642.10) — mid 129.06 / mean 130.85, z -2.92
+21:14:47  DEBUG   Placed: buy 5 NVDA @ 128.4200
+21:14:47  INFO    ORDER  buy  5 INTC @ 23.11 rest (notional 115.55) — mid 23.36 / mean 23.62, z -4.36
+21:14:47  DEBUG   Placed: buy 5 INTC @ 23.1100
+21:14:49  INFO    ORDER  buy  5 MSFT @ 422.49 rest (notional 2112.45) — mid 422.75 / mean 430.47, z -2.71
+21:14:49  DEBUG   Placed: buy 5 MSFT @ 422.4900
+21:14:49  INFO    LINK   MSFT moved +9.6 bp: sell TSLA, echo -3.4 bp due in 4 ticks
+21:14:49  INFO    ORDER  sell 2 TSLA @ 280.75 rest (notional 561.50) — link: MSFT +9.6 bp, echo due in 3.9 s
+21:14:49  DEBUG   Placed: sell 2 TSLA @ 280.7500
+21:14:49  INFO    ORDER  buy  5 GOOGL @ 172.66 rest (notional 863.30) — mid 172.83 / mean 175.46, z -2.43
+21:14:49  DEBUG   Placed: buy 5 GOOGL @ 172.6600
+21:14:50  INFO    ORDER  buy  5 NFLX @ 703.23 rest (notional 3516.15) — mid 709.30 / mean 717.27, z -2.31
+21:14:50  DEBUG   Placed: buy 5 NFLX @ 703.2300
+21:14:50  INFO    ORDER  buy  5 ORCA @ 27.21 rest (notional 136.05) — mid 27.26 / mean 27.62, z -3.98
+21:14:51  DEBUG   Placed: buy 5 ORCA @ 27.2100
+21:14:51  INFO    ORDER  buy  5 TSLA @ 279.89 rest (notional 1399.45) — mid 280.32 / mean 283.31, z -2.72
+21:14:51  DEBUG   Placed: buy 5 TSLA @ 279.8900
+21:14:52  INFO    ORDER  buy  5 META @ 578.86 rest (notional 2894.30) — mid 579.23 / mean 590.57, z -3.79
+21:14:52  DEBUG   Placed: buy 5 META @ 578.8600
+21:14:52  INFO    LINK   MSFT moved +9.7 bp: sell TSLA, echo -3.4 bp due in 4 ticks
+21:14:52  INFO    ORDER  sell 2 TSLA @ 280.75 rest (notional 561.50) — link: MSFT +9.7 bp, echo due in 3.6 s
+21:14:52  DEBUG   Placed: sell 2 TSLA @ 280.7500
+21:14:53  INFO    ORDER  buy  5 INTC @ 23.11 rest (notional 115.55) — mid 23.36 / mean 23.62, z -4.36
+21:14:53  DEBUG   Placed: buy 5 INTC @ 23.1100
+21:14:54  INFO    ORDER  buy  5 NVDA @ 128.37 rest (notional 641.85) — mid 128.70 / mean 130.72, z -2.65
+21:14:54  DEBUG   Placed: buy 5 NVDA @ 128.3700
+21:14:54  INFO    ORDER  buy  5 AAPL @ 231.94 rest (notional 1159.70) — mid 232.68 / mean 234.78, z -2.51
+21:14:54  DEBUG   Placed: buy 5 AAPL @ 231.9400
+21:14:55  INFO    ORDER  buy  5 AMZN @ 199.60 rest (notional 998.00) — mid 199.93 / mean 202.63, z -3.86
+21:14:55  DEBUG   Placed: buy 5 AMZN @ 199.6000
+21:14:56  INFO    ORDER  buy  5 GOOGL @ 172.66 rest (notional 863.30) — mid 172.83 / mean 175.46, z -2.43
+21:14:56  DEBUG   Placed: buy 5 GOOGL @ 172.6600
+21:14:57  INFO    ORDER  buy  5 MSFT @ 420.70 rest (notional 2103.50) — mid 421.86 / mean 429.45, z -2.01
+21:14:57  DEBUG   Placed: buy 5 MSFT @ 420.7000
+21:14:57  INFO    ORDER  buy  5 META @ 577.84 rest (notional 2889.20) — mid 578.72 / mean 589.29, z -2.29
+21:14:57  DEBUG   Placed: buy 5 META @ 577.8400
+21:14:58  INFO    ORDER  buy  5 NFLX @ 704.23 rest (notional 3521.15) — mid 705.30 / mean 716.62, z -2.62
+21:14:58  DEBUG   Placed: buy 5 NFLX @ 704.2300
+21:14:59  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.20 / mean 23.60, z -3.62
+21:14:59  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:14:59  INFO    ORDER  buy  5 NVDA @ 128.37 rest (notional 641.85) — mid 128.70 / mean 130.72, z -2.65
+21:14:59  DEBUG   Placed: buy 5 NVDA @ 128.3700
+21:15:00  INFO    ORDER  buy  5 AAPL @ 231.94 rest (notional 1159.70) — mid 232.68 / mean 234.78, z -2.51
+21:15:00  DEBUG   Placed: buy 5 AAPL @ 231.9400
+21:15:01  INFO    ORDER  buy  5 AMZN @ 199.60 rest (notional 998.00) — mid 199.93 / mean 202.63, z -3.86
+21:15:01  DEBUG   Placed: buy 5 AMZN @ 199.6000
+21:15:01  INFO    ORDER  buy  5 GOOGL @ 172.66 rest (notional 863.30) — mid 172.83 / mean 175.46, z -2.43
+21:15:01  DEBUG   Placed: buy 5 GOOGL @ 172.6600
+21:15:02  INFO    ORDER  buy  5 MSFT @ 420.70 rest (notional 2103.50) — mid 421.86 / mean 429.45, z -2.01
+21:15:02  DEBUG   Placed: buy 5 MSFT @ 420.7000
+21:15:03  INFO    ORDER  buy  5 META @ 577.84 rest (notional 2889.20) — mid 578.72 / mean 589.29, z -2.29
+21:15:03  DEBUG   Placed: buy 5 META @ 577.8400
+21:15:03  INFO    ORDER  buy  5 NFLX @ 704.23 rest (notional 3521.15) — mid 705.30 / mean 715.97, z -2.16
+21:15:03  DEBUG   Placed: buy 5 NFLX @ 704.2300
+21:15:04  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.20 / mean 23.60, z -3.62
+21:15:04  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:15:04  INFO    ORDER  buy  5 NVDA @ 128.37 rest (notional 641.85) — mid 128.70 / mean 130.72, z -2.65
+21:15:04  DEBUG   Placed: buy 5 NVDA @ 128.3700
+21:15:05  INFO    ORDER  buy  5 AAPL @ 231.94 rest (notional 1159.70) — mid 232.50 / mean 234.63, z -2.23
+21:15:05  DEBUG   Placed: buy 5 AAPL @ 231.9400
+21:15:06  INFO    ORDER  buy  5 AMZN @ 199.60 rest (notional 998.00) — mid 199.93 / mean 202.63, z -3.86
+21:15:06  DEBUG   Placed: buy 5 AMZN @ 199.6000
+21:15:07  INFO    ORDER  buy  5 GOOGL @ 172.66 rest (notional 863.30) — mid 172.83 / mean 175.46, z -2.43
+21:15:07  DEBUG   Placed: buy 5 GOOGL @ 172.6600
+21:15:07  INFO    ORDER  buy  5 MSFT @ 413.42 rest (notional 2067.10) — mid 417.96 / mean 428.74, z -2.41
+21:15:07  DEBUG   Placed: buy 5 MSFT @ 413.4200
+21:15:08  INFO    ORDER  buy  5 META @ 577.84 rest (notional 2889.20) — mid 578.72 / mean 589.29, z -2.29
+21:15:08  DEBUG   Placed: buy 5 META @ 577.8400
+21:15:09  INFO    ORDER  buy  5 NFLX @ 700.13 rest (notional 3500.65) — mid 701.19 / mean 715.08, z -2.38
+21:15:09  DEBUG   Placed: buy 5 NFLX @ 700.1300
+21:15:09  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.20 / mean 23.60, z -3.62
+21:15:09  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:15:10  INFO    ORDER  buy  5 NVDA @ 128.37 rest (notional 641.85) — mid 128.70 / mean 130.59, z -2.18
+21:15:10  DEBUG   Placed: buy 5 NVDA @ 128.3700
+21:15:10  INFO    ORDER  buy  5 AAPL @ 231.94 rest (notional 1159.70) — mid 232.50 / mean 234.63, z -2.23
+21:15:10  DEBUG   Placed: buy 5 AAPL @ 231.9400
+21:15:11  INFO    ORDER  buy  5 AMZN @ 199.22 rest (notional 996.10) — mid 199.42 / mean 202.45, z -3.09
+21:15:11  DEBUG   Placed: buy 5 AMZN @ 199.2200
+21:15:12  INFO    ORDER  buy  5 GOOGL @ 172.66 rest (notional 863.30) — mid 172.66 / mean 175.29, z -2.13
+21:15:12  DEBUG   Placed: buy 5 GOOGL @ 172.6600
+21:15:13  INFO    ORDER  buy  5 MSFT @ 413.42 rest (notional 2067.10) — mid 417.06 / mean 427.99, z -2.16
+21:15:13  DEBUG   Placed: buy 5 MSFT @ 413.4200
+21:15:13  INFO    ORDER  buy  5 ORCA @ 26.95 rest (notional 134.75) — mid 27.00 / mean 27.52, z -2.37
+21:15:13  DEBUG   Placed: buy 5 ORCA @ 26.9500
+21:15:14  INFO    ORDER  buy  5 TSLA @ 279.89 rest (notional 1399.45) — mid 279.89 / mean 282.91, z -2.04
+21:15:14  DEBUG   Placed: buy 5 TSLA @ 279.8900
+21:15:15  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.20 / mean 23.60, z -3.62
+21:15:15  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:15:15  INFO    ORDER  buy  5 NVDA @ 128.37 rest (notional 641.85) — mid 128.70 / mean 130.59, z -2.18
+21:15:15  DEBUG   Placed: buy 5 NVDA @ 128.3700
+21:15:16  INFO    ORDER  buy  5 AAPL @ 231.94 rest (notional 1159.70) — mid 232.50 / mean 234.63, z -2.23
+21:15:16  DEBUG   Placed: buy 5 AAPL @ 231.9400
+21:15:16  INFO    HOTPATH on_tick: 11553 calls, mean 597 us, p50 475 us, p99 2658 us, max 16865 us
+21:15:16  INFO    HOTPATH time between ticks: 11552 calls, mean 109170 us, p50 108849 us, p99 121903 us, max 145456 us
+21:15:16  INFO    HOTPATH message handling: 7461 calls, mean 187 us, p50 184 us, p99 624 us, max 9519 us
+21:15:16  INFO    MSGS   162 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:15:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:15:16  INFO    LINK   home: 57 leader moves, 53 follower orders, 0 filled
+21:15:17  INFO    ORDER  buy  5 AMZN @ 199.22 rest (notional 996.10) — mid 199.42 / mean 202.45, z -3.09
+21:15:17  DEBUG   Placed: buy 5 AMZN @ 199.2200
+21:15:17  INFO    ORDER  buy  5 GOOGL @ 172.66 rest (notional 863.30) — mid 172.66 / mean 175.29, z -2.13
+21:15:17  DEBUG   Placed: buy 5 GOOGL @ 172.6600
+21:15:18  INFO    ORDER  buy  5 MSFT @ 413.42 rest (notional 2067.10) — mid 417.06 / mean 427.99, z -2.16
+21:15:18  DEBUG   Placed: buy 5 MSFT @ 413.4200
+21:15:19  INFO    ORDER  buy  5 ORCA @ 26.95 rest (notional 134.75) — mid 27.00 / mean 27.52, z -2.37
+21:15:19  DEBUG   Placed: buy 5 ORCA @ 26.9500
+21:15:20  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.23 / mean 23.58, z -2.61
+21:15:20  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:15:20  INFO    ORDER  buy  5 NVDA @ 128.37 rest (notional 641.85) — mid 128.70 / mean 130.59, z -2.18
+21:15:20  DEBUG   Placed: buy 5 NVDA @ 128.3700
+21:15:21  INFO    ORDER  buy  5 AAPL @ 231.94 rest (notional 1159.70) — mid 232.50 / mean 234.63, z -2.23
+21:15:21  DEBUG   Placed: buy 5 AAPL @ 231.9400
+21:15:22  INFO    ORDER  buy  5 AMZN @ 199.22 rest (notional 996.10) — mid 199.42 / mean 202.45, z -3.09
+21:15:22  DEBUG   Placed: buy 5 AMZN @ 199.2200
+21:15:22  INFO    ORDER  buy  5 GOOGL @ 172.66 rest (notional 863.30) — mid 172.66 / mean 175.29, z -2.13
+21:15:22  DEBUG   Placed: buy 5 GOOGL @ 172.6600
+21:15:23  INFO    ORDER  buy  5 MSFT @ 413.42 rest (notional 2067.10) — mid 417.06 / mean 427.99, z -2.16
+21:15:23  DEBUG   Placed: buy 5 MSFT @ 413.4200
+21:15:24  INFO    ORDER  buy  5 ORCA @ 26.95 rest (notional 134.75) — mid 27.00 / mean 27.52, z -2.37
+21:15:24  DEBUG   Placed: buy 5 ORCA @ 26.9500
+21:15:25  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.23 / mean 23.58, z -2.61
+21:15:25  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:15:25  INFO    ORDER  buy  5 NVDA @ 128.37 rest (notional 641.85) — mid 128.70 / mean 130.59, z -2.18
+21:15:25  DEBUG   Placed: buy 5 NVDA @ 128.3700
+21:15:26  INFO    ORDER  buy  5 AAPL @ 231.94 rest (notional 1159.70) — mid 232.50 / mean 234.63, z -2.23
+21:15:26  DEBUG   Placed: buy 5 AAPL @ 231.9400
+21:15:27  INFO    ORDER  buy  5 AMZN @ 199.22 rest (notional 996.10) — mid 199.42 / mean 202.45, z -3.09
+21:15:27  DEBUG   Placed: buy 5 AMZN @ 199.2200
+21:15:27  INFO    ORDER  buy  5 GOOGL @ 172.66 rest (notional 863.30) — mid 172.66 / mean 175.29, z -2.13
+21:15:27  DEBUG   Placed: buy 5 GOOGL @ 172.6600
+21:15:28  INFO    ORDER  buy  5 MSFT @ 413.42 rest (notional 2067.10) — mid 417.06 / mean 427.99, z -2.16
+21:15:28  DEBUG   Placed: buy 5 MSFT @ 413.4200
+21:15:29  INFO    LINK   MSFT moved -19.9 bp: buy TSLA, echo +7.0 bp due in 4 ticks
+21:15:29  INFO    ORDER  buy  2 TSLA @ 278.81 rest (notional 557.62) — link: MSFT -19.9 bp, echo due in 3.9 s
+21:15:29  DEBUG   Placed: buy 2 TSLA @ 278.8100
+21:15:30  INFO    ORDER  buy  5 NVDA @ 126.83 rest (notional 634.15) — mid 127.37 / mean 130.27, z -2.53
+21:15:30  DEBUG   Placed: buy 5 NVDA @ 126.8300
+21:15:31  INFO    ORDER  buy  5 AAPL @ 228.68 rest (notional 1143.40) — mid 228.96 / mean 234.09, z -3.07
+21:15:31  DEBUG   Placed: buy 5 AAPL @ 228.6800
+21:15:31  INFO    LINK   MSFT moved +40.1 bp: sell TSLA, echo -14.0 bp due in 4 ticks
+21:15:31  INFO    ORDER  sell 2 TSLA @ 279.67 rest (notional 559.34) — link: MSFT +40.1 bp, echo due in 4.0 s
+21:15:31  DEBUG   Placed: sell 2 TSLA @ 279.6700
+21:15:34  INFO    LINK   NFLX moved -20.1 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:15:34  INFO    ORDER  buy  2 AMZN @ 197.50 rest (notional 395.00) — link: NFLX -20.1 bp, echo due in 7.9 s
+21:15:34  DEBUG   Placed: buy 2 AMZN @ 197.5000
+21:15:36  INFO    ORDER  buy  5 AAPL @ 228.68 rest (notional 1143.40) — mid 228.96 / mean 233.76, z -2.43
+21:15:36  DEBUG   Placed: buy 5 AAPL @ 228.6800
+21:16:00  INFO    LINK   MSFT moved -12.5 bp: buy TSLA, echo +4.4 bp due in 4 ticks
+21:16:00  INFO    ORDER  buy  2 TSLA @ 279.20 rest (notional 558.40) — link: MSFT -12.5 bp, echo due in 4.0 s
+21:16:00  DEBUG   Placed: buy 2 TSLA @ 279.2000
+21:16:02  INFO    LINK   MSFT moved -20.0 bp: buy TSLA, echo +7.0 bp due in 4 ticks
+21:16:02  INFO    ORDER  buy  2 TSLA @ 279.20 rest (notional 558.40) — link: MSFT -20.0 bp, echo due in 3.9 s
+21:16:02  DEBUG   Placed: buy 2 TSLA @ 279.2000
+21:16:16  INFO    HOTPATH on_tick: 12103 calls, mean 606 us, p50 496 us, p99 2726 us, max 16865 us
+21:16:16  INFO    HOTPATH time between ticks: 12102 calls, mean 109173 us, p50 108847 us, p99 121729 us, max 145456 us
+21:16:16  INFO    HOTPATH message handling: 7662 calls, mean 188 us, p50 185 us, p99 655 us, max 9519 us
+21:16:16  INFO    MSGS   187 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:16:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:16:16  INFO    LINK   home: 62 leader moves, 58 follower orders, 0 filled
+21:16:50  INFO    LINK   MSFT moved +17.7 bp: sell TSLA, echo -6.2 bp due in 4 ticks
+21:16:50  INFO    ORDER  sell 2 TSLA @ 279.78 rest (notional 559.56) — link: MSFT +17.7 bp, echo due in 3.9 s
+21:16:50  DEBUG   Placed: sell 2 TSLA @ 279.7800
+21:16:52  INFO    LINK   MSFT moved -20.0 bp: buy TSLA, echo +7.0 bp due in 4 ticks
+21:16:52  INFO    LINK   NFLX moved -15.3 bp: buy AMZN, echo +4.6 bp due in 8 ticks
+21:16:52  INFO    ORDER  buy  2 TSLA @ 279.70 rest (notional 559.40) — link: MSFT -20.0 bp, echo due in 3.9 s
+21:16:52  DEBUG   Placed: buy 2 TSLA @ 279.7000
+21:16:52  INFO    ORDER  buy  2 AMZN @ 198.70 rest (notional 397.40) — link: NFLX -15.3 bp, echo due in 7.9 s
+21:16:52  DEBUG   Placed: buy 2 AMZN @ 198.7000
+21:16:53  INFO    LINK   MSFT moved -3.9 bp: buy TSLA, echo +1.4 bp due in 4 ticks
+21:16:53  INFO    ORDER  buy  2 TSLA @ 279.70 rest (notional 559.40) — link: MSFT -3.9 bp, echo due in 3.9 s
+21:16:53  DEBUG   Placed: buy 2 TSLA @ 279.7000
+21:16:56  INFO    LINK   MSFT moved -10.3 bp: buy TSLA, echo +3.6 bp due in 4 ticks
+21:16:56  INFO    ORDER  buy  2 TSLA @ 279.70 rest (notional 559.40) — link: MSFT -10.3 bp, echo due in 3.9 s
+21:16:56  DEBUG   Placed: buy 2 TSLA @ 279.7000
+21:17:07  INFO    LINK   MSFT moved -3.8 bp: buy TSLA, echo +1.3 bp due in 4 ticks
+21:17:07  INFO    ORDER  buy  2 TSLA @ 279.73 rest (notional 559.46) — link: MSFT -3.8 bp, echo due in 4.0 s
+21:17:07  DEBUG   Placed: buy 2 TSLA @ 279.7300
+21:17:07  INFO    LINK   NFLX moved -7.8 bp: buy AMZN, echo +2.3 bp due in 8 ticks
+21:17:07  INFO    ORDER  buy  2 AMZN @ 198.76 rest (notional 397.52) — link: NFLX -7.8 bp, echo due in 7.9 s
+21:17:07  DEBUG   Placed: buy 2 AMZN @ 198.7600
+21:17:16  INFO    HOTPATH on_tick: 12650 calls, mean 611 us, p50 498 us, p99 2849 us, max 16865 us
+21:17:16  INFO    HOTPATH time between ticks: 12649 calls, mean 109199 us, p50 108968 us, p99 121985 us, max 145456 us
+21:17:16  INFO    HOTPATH message handling: 7942 calls, mean 189 us, p50 186 us, p99 650 us, max 9519 us
+21:17:16  INFO    MSGS   194 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:17:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:17:16  INFO    LINK   home: 69 leader moves, 65 follower orders, 0 filled
+21:18:16  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.41 / mean 23.62, z -4.36
+21:18:16  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:18:16  INFO    HOTPATH on_tick: 13200 calls, mean 614 us, p50 529 us, p99 2899 us, max 16865 us
+21:18:16  INFO    HOTPATH time between ticks: 13199 calls, mean 109199 us, p50 108977 us, p99 121854 us, max 145456 us
+21:18:16  INFO    HOTPATH message handling: 8105 calls, mean 189 us, p50 187 us, p99 637 us, max 9519 us
+21:18:16  INFO    MSGS   195 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:18:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:18:16  INFO    LINK   home: 69 leader moves, 65 follower orders, 0 filled
+21:18:21  INFO    LINK   MSFT moved +5.6 bp: sell TSLA, echo -2.0 bp due in 4 ticks
+21:18:21  INFO    ORDER  sell 2 TSLA @ 279.92 rest (notional 559.84) — link: MSFT +5.6 bp, echo due in 3.9 s
+21:18:21  DEBUG   Placed: sell 2 TSLA @ 279.9200
+21:18:21  INFO    ORDER  buy  5 NVDA @ 126.22 rest (notional 631.10) — mid 127.16 / mean 128.13, z -2.45
+21:18:21  DEBUG   Placed: buy 5 NVDA @ 126.2200
+21:18:21  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.41 / mean 23.62, z -4.36
+21:18:21  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:18:26  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.41 / mean 23.61, z -3.00
+21:18:26  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:18:29  INFO    ORDER  buy  5 NVDA @ 126.22 rest (notional 631.10) — mid 126.92 / mean 128.07, z -2.47
+21:18:29  DEBUG   Placed: buy 5 NVDA @ 126.2200
+21:18:31  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.41 / mean 23.60, z -2.38
+21:18:31  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:18:34  INFO    ORDER  buy  5 NVDA @ 126.22 rest (notional 631.10) — mid 126.92 / mean 128.07, z -2.47
+21:18:34  DEBUG   Placed: buy 5 NVDA @ 126.2200
+21:18:36  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.41 / mean 23.60, z -2.38
+21:18:36  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:18:39  INFO    ORDER  buy  5 NVDA @ 126.22 rest (notional 631.10) — mid 126.92 / mean 128.07, z -2.47
+21:18:39  DEBUG   Placed: buy 5 NVDA @ 126.2200
+21:18:41  INFO    Session event: CALENDAR — Upcoming: earnings AAPL @ t900
+21:18:41  INFO    EVENT  CALENDAR       Upcoming: earnings AAPL @ t900
+21:18:41  INFO    EVENT  window AAPL: earnings expected in 120s — quotes pulled, no new strategy orders until 175s from now
+21:18:42  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.41 / mean 23.60, z -2.38
+21:18:42  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:18:43  INFO    LINK   MSFT moved +3.7 bp: sell TSLA, echo -1.3 bp due in 4 ticks
+21:18:43  INFO    ORDER  sell 2 TSLA @ 279.92 rest (notional 559.84) — link: MSFT +3.7 bp, echo due in 4.0 s
+21:18:43  DEBUG   Placed: sell 2 TSLA @ 279.9200
+21:18:43  INFO    LINK   AMD moved -20.0 bp: sell GOOGL, echo -7.2 bp due in 6 ticks
+21:18:44  INFO    ORDER  sell 2 GOOGL @ 170.88 rest (notional 341.76) — link: AMD -20.0 bp, echo due in 5.9 s
+21:18:44  DEBUG   Placed: sell 2 GOOGL @ 170.8800
+21:18:45  INFO    LINK   AMD moved -10.8 bp: sell GOOGL, echo -3.9 bp due in 6 ticks
+21:18:45  INFO    ORDER  sell 2 GOOGL @ 170.88 rest (notional 341.76) — link: AMD -10.8 bp, echo due in 6.0 s
+21:18:45  DEBUG   Placed: sell 2 GOOGL @ 170.8800
+21:18:45  INFO    ORDER  buy  5 NVDA @ 125.66 rest (notional 628.30) — mid 125.75 / mean 127.69, z -2.55
+21:18:45  DEBUG   Placed: buy 5 NVDA @ 125.6600
+21:19:09  INFO    LINK   MSFT moved +17.4 bp: sell TSLA, echo -6.1 bp due in 4 ticks
+21:19:09  INFO    ORDER  sell 2 TSLA @ 279.92 rest (notional 559.84) — link: MSFT +17.4 bp, echo due in 4.0 s
+21:19:09  DEBUG   Placed: sell 2 TSLA @ 279.9200
+21:19:10  INFO    ORDER  buy  5 NVDA @ 124.19 rest (notional 620.95) — mid 124.41 / mean 126.71, z -2.16
+21:19:10  DEBUG   Placed: buy 5 NVDA @ 124.1900
+21:19:16  INFO    HOTPATH on_tick: 13749 calls, mean 617 us, p50 561 us, p99 2899 us, max 16865 us
+21:19:16  INFO    HOTPATH time between ticks: 13748 calls, mean 109204 us, p50 109061 us, p99 121903 us, max 145456 us
+21:19:16  INFO    HOTPATH message handling: 8316 calls, mean 189 us, p50 187 us, p99 653 us, max 9519 us
+21:19:16  INFO    MSGS   211 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:19:16  INFO    FLASH  3 flashes seen, an order on 3 (3 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:19:16  INFO    LINK   home: 74 leader moves, 70 follower orders, 0 filled
+21:19:28  INFO    LINK   MSFT moved -6.1 bp: buy TSLA, echo +2.1 bp due in 4 ticks
+21:19:28  INFO    ORDER  buy  2 TSLA @ 279.70 rest (notional 559.40) — link: MSFT -6.1 bp, echo due in 4.0 s
+21:19:28  DEBUG   Placed: buy 2 TSLA @ 279.7000
+21:19:30  INFO    LINK   MSFT moved -11.6 bp: buy TSLA, echo +4.1 bp due in 4 ticks
+21:19:30  INFO    ORDER  buy  2 TSLA @ 279.70 rest (notional 559.40) — link: MSFT -11.6 bp, echo due in 3.9 s
+21:19:30  DEBUG   Placed: buy 2 TSLA @ 279.7000
+21:19:32  INFO    LINK   MSFT moved -5.4 bp: buy TSLA, echo +1.9 bp due in 4 ticks
+21:19:32  INFO    ORDER  buy  2 TSLA @ 279.70 rest (notional 559.40) — link: MSFT -5.4 bp, echo due in 4.0 s
+21:19:32  DEBUG   Placed: buy 2 TSLA @ 279.7000
+21:19:35  INFO    Session event: FLASH — Flash: NFLX +1.68%, reverting over 2 ticks
+21:19:35  INFO    EVENT  FLASH          Flash: NFLX +1.68%, reverting over 2 ticks
+21:19:35  INFO    FLASH  NFLX +1.68% (reverts in 2 ticks): pre-flash mid 679.38, sell into it; strategy and stop-loss out of the name for 10s
+21:19:35  INFO    ORDER  sell 6 NFLX @ 685.08 rest (notional 4110.48) — flash +1.68% entry, pre-flash mid 679.38
+21:19:35  INFO    FLASH  NFLX order 0 ms after the event
+21:19:35  DEBUG   Placed: sell 6 NFLX @ 685.0800
+21:19:40  INFO    FLASH  NFLX done: entry sent, 0 filled, 0 closed at the pre-flash mid
+21:19:43  INFO    LINK   NFLX moved -19.9 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:19:43  INFO    ORDER  buy  2 AMZN @ 199.29 rest (notional 398.58) — link: NFLX -19.9 bp, echo due in 7.9 s
+21:19:43  DEBUG   Placed: buy 2 AMZN @ 199.2900
+21:19:50  INFO    ORDER  buy  5 NFLX @ 668.83 rest (notional 3344.15) — mid 669.96 / mean 673.78, z -3.26
+21:19:50  DEBUG   Placed: buy 5 NFLX @ 668.8300
+21:19:55  INFO    ORDER  buy  5 NFLX @ 668.83 rest (notional 3344.15) — mid 669.96 / mean 673.78, z -3.26
+21:19:55  DEBUG   Placed: buy 5 NFLX @ 668.8300
+21:20:00  INFO    ORDER  buy  5 NFLX @ 668.83 rest (notional 3344.15) — mid 669.96 / mean 673.78, z -3.26
+21:20:00  DEBUG   Placed: buy 5 NFLX @ 668.8300
+21:20:05  INFO    ORDER  buy  5 NFLX @ 667.58 rest (notional 3337.90) — mid 668.65 / mean 673.45, z -3.05
+21:20:05  DEBUG   Placed: buy 5 NFLX @ 667.5800
+21:20:10  INFO    ORDER  buy  5 NFLX @ 667.58 rest (notional 3337.90) — mid 668.65 / mean 673.45, z -3.05
+21:20:10  DEBUG   Placed: buy 5 NFLX @ 667.5800
+21:20:15  INFO    ORDER  buy  5 NFLX @ 667.58 rest (notional 3337.90) — mid 668.65 / mean 673.45, z -3.05
+21:20:15  DEBUG   Placed: buy 5 NFLX @ 667.5800
+21:20:17  INFO    HOTPATH on_tick: 14298 calls, mean 619 us, p50 591 us, p99 2895 us, max 16865 us
+21:20:17  INFO    HOTPATH time between ticks: 14297 calls, mean 109213 us, p50 109136 us, p99 121903 us, max 145456 us
+21:20:17  INFO    HOTPATH message handling: 8526 calls, mean 190 us, p50 187 us, p99 655 us, max 9519 us
+21:20:17  INFO    MSGS   222 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:20:17  INFO    FLASH  4 flashes seen, an order on 4 (4 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:20:17  INFO    LINK   home: 78 leader moves, 74 follower orders, 0 filled
+21:20:20  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:20:20  INFO    ORDER  buy  2 AMZN @ 199.38 rest (notional 398.76) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:20:20  DEBUG   Placed: buy 2 AMZN @ 199.3800
+21:20:20  INFO    ORDER  buy  5 NFLX @ 660.46 rest (notional 3302.30) — mid 661.47 / mean 671.10, z -2.18
+21:20:20  DEBUG   Placed: buy 5 NFLX @ 660.4600
+21:20:26  INFO    LINK   NFLX moved -36.3 bp: buy AMZN, echo +10.9 bp due in 8 ticks
+21:20:26  INFO    ORDER  buy  2 AMZN @ 199.38 rest (notional 398.76) — link: NFLX -36.3 bp, echo due in 7.9 s
+21:20:26  DEBUG   Placed: buy 2 AMZN @ 199.3800
+21:20:26  INFO    ORDER  buy  5 NFLX @ 656.06 rest (notional 3280.30) — mid 657.92 / mean 669.60, z -2.14
+21:20:26  DEBUG   Placed: buy 5 NFLX @ 656.0600
+21:20:31  INFO    ORDER  buy  5 NFLX @ 654.78 rest (notional 3273.90) — mid 656.48 / mean 668.71, z -2.03
+21:20:31  DEBUG   Placed: buy 5 NFLX @ 654.7800
+21:21:02  INFO    LINK   NFLX moved -19.3 bp: buy AMZN, echo +5.8 bp due in 8 ticks
+21:21:02  INFO    ORDER  buy  2 AMZN @ 199.45 rest (notional 398.90) — link: NFLX -19.3 bp, echo due in 8.0 s
+21:21:02  DEBUG   Placed: buy 2 AMZN @ 199.4500
+21:21:17  INFO    HOTPATH on_tick: 14848 calls, mean 622 us, p50 582 us, p99 2899 us, max 16865 us
+21:21:17  INFO    HOTPATH time between ticks: 14847 calls, mean 109209 us, p50 109006 us, p99 121729 us, max 147065 us
+21:21:17  INFO    HOTPATH message handling: 8845 calls, mean 191 us, p50 187 us, p99 688 us, max 9519 us
+21:21:17  INFO    MSGS   228 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:21:17  INFO    FLASH  4 flashes seen, an order on 4 (4 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:21:17  INFO    LINK   home: 81 leader moves, 77 follower orders, 0 filled
+21:21:53  INFO    LINK   MSFT moved +13.0 bp: sell TSLA, echo -4.6 bp due in 4 ticks
+21:21:53  INFO    ORDER  sell 2 TSLA @ 279.92 rest (notional 559.84) — link: MSFT +13.0 bp, echo due in 3.9 s
+21:21:53  DEBUG   Placed: sell 2 TSLA @ 279.9200
+21:21:54  INFO    LINK   MSFT moved -19.9 bp: buy TSLA, echo +7.0 bp due in 4 ticks
+21:21:54  INFO    ORDER  buy  2 TSLA @ 279.86 rest (notional 559.72) — link: MSFT -19.9 bp, echo due in 3.9 s
+21:21:54  DEBUG   Placed: buy 2 TSLA @ 279.8600
+21:21:55  INFO    LINK   MSFT moved -11.5 bp: buy TSLA, echo +4.0 bp due in 4 ticks
+21:21:55  INFO    ORDER  buy  2 TSLA @ 279.86 rest (notional 559.72) — link: MSFT -11.5 bp, echo due in 3.9 s
+21:21:55  DEBUG   Placed: buy 2 TSLA @ 279.8600
+21:22:10  INFO    ORDER  buy  5 GOOGL @ 170.98 rest (notional 854.90) — mid 171.38 / mean 173.55, z -2.58
+21:22:10  DEBUG   Placed: buy 5 GOOGL @ 170.9800
+21:22:11  INFO    LINK   MSFT moved -20.0 bp: buy TSLA, echo +7.0 bp due in 4 ticks
+21:22:11  INFO    ORDER  buy  2 TSLA @ 279.83 rest (notional 559.66) — link: MSFT -20.0 bp, echo due in 3.9 s
+21:22:11  DEBUG   Placed: buy 2 TSLA @ 279.8300
+21:22:17  INFO    HOTPATH on_tick: 15400 calls, mean 621 us, p50 554 us, p99 2738 us, max 16865 us
+21:22:17  INFO    HOTPATH time between ticks: 15399 calls, mean 109197 us, p50 108927 us, p99 121259 us, max 147065 us
+21:22:17  INFO    HOTPATH message handling: 9119 calls, mean 191 us, p50 185 us, p99 688 us, max 9519 us
+21:22:17  INFO    MSGS   233 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:22:17  INFO    FLASH  4 flashes seen, an order on 4 (4 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:22:17  INFO    LINK   home: 85 leader moves, 81 follower orders, 0 filled
+21:22:19  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.38 / mean 23.57, z -2.00
+21:22:19  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:22:23  INFO    ORDER  buy  5 GOOGL @ 170.33 rest (notional 851.65) — mid 171.05 / mean 173.39, z -2.24
+21:22:23  DEBUG   Placed: buy 5 GOOGL @ 170.3300
+21:22:30  INFO    ORDER  buy  5 GOOGL @ 169.29 rest (notional 846.45) — mid 169.30 / mean 172.89, z -2.33
+21:22:30  DEBUG   Placed: buy 5 GOOGL @ 169.2900
+21:22:35  INFO    ORDER  buy  5 GOOGL @ 168.93 rest (notional 844.65) — mid 169.12 / mean 172.66, z -2.04
+21:22:35  DEBUG   Placed: buy 5 GOOGL @ 168.9300
+21:22:37  INFO    Session event: CALENDAR_EVENT — Earnings: AAPL moving -5.3%
+21:22:37  INFO    EVENT  CALENDAR_EVENT Earnings: AAPL moving -5.3%
+21:22:37  INFO    EVENT  AAPL reaction: cancel other orders; unless a plan trades first, bid 5 at no more than 218.37 in 15s
+21:22:37  INFO    EVENT  AAPL fade-extra leg edge 1.58% — not traded
+21:22:37  INFO    EVENT  AAPL -5.28%: fade edge 4.22% vs round trip 0.80% — FADE 40 shares: sell down to 224.45, buy back after 15s at no more than 218.37
+21:22:37  INFO    ORDER  sell 40 AAPL @ 224.45 take (notional 8978.00) — fade sell
+21:22:37  DEBUG   Placed: sell 40 AAPL @ 224.4500
+21:22:52  INFO    EVENT  FADE AAPL done: bought 0, sold 0, gross P&L +0.00
+21:23:04  INFO    Session event: TRADING_HALT — Trading halted on AAPL: AAPL velocity halt: 5.1% move in 60s (threshold 5.0%)
+21:23:04  INFO    EVENT  TRADING_HALT   Trading halted on AAPL: AAPL velocity halt: 5.1% move in 60s (threshold 5.0%)
+21:23:17  INFO    HOTPATH on_tick: 15948 calls, mean 626 us, p50 538 us, p99 2543 us, max 35160 us
+21:23:17  INFO    HOTPATH time between ticks: 15947 calls, mean 109208 us, p50 108870 us, p99 121312 us, max 147065 us
+21:23:17  INFO    HOTPATH message handling: 9389 calls, mean 191 us, p50 185 us, p99 692 us, max 9519 us
+21:23:17  INFO    MSGS   238 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:23:17  INFO    FLASH  4 flashes seen, an order on 4 (4 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:23:17  INFO    LINK   home: 85 leader moves, 81 follower orders, 0 filled
+21:24:17  INFO    HOTPATH on_tick: 16498 calls, mean 626 us, p50 542 us, p99 2501 us, max 35160 us
+21:24:17  INFO    HOTPATH time between ticks: 16497 calls, mean 109204 us, p50 108697 us, p99 120951 us, max 147065 us
+21:24:17  INFO    HOTPATH message handling: 9779 calls, mean 191 us, p50 185 us, p99 688 us, max 9519 us
+21:24:17  INFO    MSGS   238 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:24:17  INFO    FLASH  4 flashes seen, an order on 4 (4 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:24:17  INFO    LINK   home: 85 leader moves, 81 follower orders, 0 filled
+21:24:20  INFO    LINK   NFLX moved -6.1 bp: buy AMZN, echo +1.8 bp due in 8 ticks
+21:24:20  INFO    ORDER  buy  2 AMZN @ 199.47 rest (notional 398.94) — link: NFLX -6.1 bp, echo due in 8.0 s
+21:24:20  DEBUG   Placed: buy 2 AMZN @ 199.4700
+21:24:46  INFO    Session event: FLASH — Flash: AMZN +1.80%, reverting over 2 ticks
+21:24:46  INFO    EVENT  FLASH          Flash: AMZN +1.80%, reverting over 2 ticks
+21:24:46  INFO    FLASH  AMZN +1.80% (reverts in 2 ticks): pre-flash mid 199.45, sell into it; strategy and stop-loss out of the name for 10s
+21:24:46  INFO    ORDER  sell 10 AMZN @ 201.25 rest (notional 2012.50) — flash +1.80% entry, pre-flash mid 199.45
+21:24:46  INFO    FLASH  AMZN order 0 ms after the event
+21:24:46  DEBUG   Placed: sell 10 AMZN @ 201.2500
+21:24:51  INFO    FLASH  AMZN done: entry sent, 0 filled, 0 closed at the pre-flash mid
+21:24:55  INFO    LINK   AMD moved -13.4 bp: sell GOOGL, echo -4.8 bp due in 6 ticks
+21:24:55  INFO    ORDER  sell 2 GOOGL @ 170.27 rest (notional 340.54) — link: AMD -13.4 bp, echo due in 6.0 s
+21:24:55  DEBUG   Placed: sell 2 GOOGL @ 170.2700
+21:25:04  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.38 / mean 23.55, z -2.28
+21:25:04  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:25:17  INFO    HOTPATH on_tick: 17048 calls, mean 626 us, p50 534 us, p99 2381 us, max 35160 us
+21:25:17  INFO    HOTPATH time between ticks: 17047 calls, mean 109203 us, p50 108685 us, p99 120951 us, max 147065 us
+21:25:17  INFO    HOTPATH message handling: 10212 calls, mean 191 us, p50 187 us, p99 657 us, max 9519 us
+21:25:17  INFO    MSGS   242 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:25:17  INFO    FLASH  5 flashes seen, an order on 5 (5 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:25:17  INFO    LINK   home: 87 leader moves, 83 follower orders, 0 filled
+21:25:27  INFO    LINK   NFLX moved -7.9 bp: buy AMZN, echo +2.4 bp due in 8 ticks
+21:25:27  INFO    LINK   AMD moved +20.0 bp: buy GOOGL, echo +7.2 bp due in 6 ticks
+21:25:27  INFO    ORDER  buy  2 GOOGL @ 169.29 rest (notional 338.58) — link: AMD +20.0 bp, echo due in 6.0 s
+21:25:27  DEBUG   Placed: buy 2 GOOGL @ 169.2900
+21:25:27  INFO    ORDER  buy  2 AMZN @ 199.45 rest (notional 398.90) — link: NFLX -7.9 bp, echo due in 7.8 s
+21:25:27  DEBUG   Placed: buy 2 AMZN @ 199.4500
+21:25:29  INFO    LINK   AMD moved +20.0 bp: buy GOOGL, echo +7.2 bp due in 6 ticks
+21:25:29  INFO    ORDER  buy  2 GOOGL @ 170.94 rest (notional 341.88) — link: AMD +20.0 bp, echo due in 6.0 s
+21:25:29  DEBUG   Placed: buy 2 GOOGL @ 170.9400
+21:25:31  INFO    LINK   AMD moved +20.0 bp: buy GOOGL, echo +7.2 bp due in 6 ticks
+21:25:31  INFO    ORDER  buy  2 GOOGL @ 170.94 rest (notional 341.88) — link: AMD +20.0 bp, echo due in 5.9 s
+21:25:31  DEBUG   Placed: buy 2 GOOGL @ 170.9400
+21:25:55  INFO    ORDER  buy  5 GOOGL @ 168.93 rest (notional 844.65) — mid 169.11 / mean 170.81, z -3.40
+21:25:55  DEBUG   Placed: buy 5 GOOGL @ 168.9300
+21:25:57  INFO    LINK   NFLX moved -10.4 bp: buy AMZN, echo +3.1 bp due in 8 ticks
+21:25:57  INFO    ORDER  buy  2 AMZN @ 199.71 rest (notional 399.42) — link: NFLX -10.4 bp, echo due in 8.0 s
+21:25:57  DEBUG   Placed: buy 2 AMZN @ 199.7100
+21:26:17  INFO    HOTPATH on_tick: 17598 calls, mean 628 us, p50 537 us, p99 2333 us, max 35160 us
+21:26:17  INFO    HOTPATH time between ticks: 17597 calls, mean 109200 us, p50 108696 us, p99 120897 us, max 147065 us
+21:26:17  INFO    HOTPATH message handling: 10778 calls, mean 191 us, p50 189 us, p99 673 us, max 9519 us
+21:26:17  INFO    MSGS   248 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:26:17  INFO    FLASH  5 flashes seen, an order on 5 (5 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:26:17  INFO    LINK   home: 92 leader moves, 88 follower orders, 0 filled
+21:26:23  INFO    LINK   MSFT moved +18.9 bp: sell TSLA, echo -6.6 bp due in 4 ticks
+21:26:23  INFO    ORDER  sell 2 TSLA @ 279.58 rest (notional 559.16) — link: MSFT +18.9 bp, echo due in 4.0 s
+21:26:23  DEBUG   Placed: sell 2 TSLA @ 279.5800
+21:26:29  INFO    LINK   MSFT moved -8.9 bp: buy TSLA, echo +3.1 bp due in 4 ticks
+21:26:29  INFO    ORDER  buy  2 TSLA @ 279.29 rest (notional 558.58) — link: MSFT -8.9 bp, echo due in 3.9 s
+21:26:29  DEBUG   Placed: buy 2 TSLA @ 279.2900
+21:27:17  INFO    HOTPATH on_tick: 18147 calls, mean 630 us, p50 546 us, p99 2362 us, max 35160 us
+21:27:17  INFO    HOTPATH time between ticks: 18146 calls, mean 109206 us, p50 108666 us, p99 120951 us, max 147065 us
+21:27:17  INFO    HOTPATH message handling: 11279 calls, mean 190 us, p50 187 us, p99 673 us, max 9519 us
+21:27:17  INFO    MSGS   250 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:27:17  INFO    FLASH  5 flashes seen, an order on 5 (5 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:27:17  INFO    LINK   home: 94 leader moves, 90 follower orders, 0 filled
+21:27:34  INFO    LINK   MSFT moved -10.9 bp: buy TSLA, echo +3.8 bp due in 4 ticks
+21:27:34  INFO    ORDER  buy  2 TSLA @ 279.01 rest (notional 558.02) — link: MSFT -10.9 bp, echo due in 3.9 s
+21:27:34  DEBUG   Placed: buy 2 TSLA @ 279.0100
+21:27:36  INFO    LINK   MSFT moved +40.0 bp: sell TSLA, echo -14.0 bp due in 4 ticks
+21:27:36  INFO    ORDER  sell 2 TSLA @ 279.06 rest (notional 558.12) — link: MSFT +40.0 bp, echo due in 3.9 s
+21:27:36  DEBUG   Placed: sell 2 TSLA @ 279.0600
+21:27:48  INFO    Session event: CALENDAR — Upcoming: dividend META @ t1200
+21:27:48  INFO    EVENT  CALENDAR       Upcoming: dividend META @ t1200
+21:27:48  INFO    EVENT  window META: dividend expected in 120s — quotes pulled, no new strategy orders until 175s from now
+21:27:58  INFO    LINK   NFLX moved +6.9 bp: sell AMZN, echo -2.1 bp due in 8 ticks
+21:27:58  INFO    ORDER  sell 2 AMZN @ 200.00 rest (notional 400.00) — link: NFLX +6.9 bp, echo due in 7.9 s
+21:27:58  DEBUG   Placed: sell 2 AMZN @ 200.0000
+21:28:04  INFO    LINK   AMD moved -19.9 bp: sell GOOGL, echo -7.2 bp due in 6 ticks
+21:28:04  INFO    ORDER  sell 2 GOOGL @ 171.05 rest (notional 342.10) — link: AMD -19.9 bp, echo due in 5.9 s
+21:28:04  DEBUG   Placed: sell 2 GOOGL @ 171.0500
+21:28:05  INFO    Session event: TRADING_RESUMED — Trading resumed on AAPL
+21:28:05  INFO    EVENT  TRADING_RESUMED Trading resumed on AAPL
+21:28:17  INFO    HOTPATH on_tick: 18697 calls, mean 632 us, p50 548 us, p99 2333 us, max 35160 us
+21:28:17  INFO    HOTPATH time between ticks: 18696 calls, mean 109205 us, p50 108625 us, p99 120951 us, max 147065 us
+21:28:17  INFO    HOTPATH message handling: 11816 calls, mean 190 us, p50 185 us, p99 650 us, max 9519 us
+21:28:17  INFO    MSGS   254 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:28:17  INFO    FLASH  5 flashes seen, an order on 5 (5 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:28:17  INFO    LINK   home: 98 leader moves, 94 follower orders, 0 filled
+21:29:11  INFO    Session event: FLASH — Flash: NFLX -2.50%, reverting over 2 ticks
+21:29:11  INFO    EVENT  FLASH          Flash: NFLX -2.50%, reverting over 2 ticks
+21:29:11  INFO    FLASH  NFLX -2.50% (reverts in 2 ticks): pre-flash mid 650.01, buy into it; strategy and stop-loss out of the name for 10s
+21:29:11  INFO    ORDER  buy  10 NFLX @ 641.89 rest (notional 6418.90) — flash -2.50% entry, pre-flash mid 650.01
+21:29:11  INFO    FLASH  NFLX order 0 ms after the event
+21:29:11  DEBUG   Placed: buy 10 NFLX @ 641.8900
+21:29:12  INFO    LINK   NFLX moved -248.8 bp: buy AMZN, echo +74.6 bp due in 8 ticks
+21:29:12  INFO    ORDER  buy  2 AMZN @ 199.83 rest (notional 399.66) — link: NFLX -248.8 bp, echo due in 7.9 s
+21:29:12  DEBUG   Placed: buy 2 AMZN @ 199.8300
+21:29:16  INFO    FLASH  NFLX done: entry sent, 0 filled, 0 closed at the pre-flash mid
+21:29:17  INFO    HOTPATH on_tick: 19248 calls, mean 633 us, p50 559 us, p99 2333 us, max 35160 us
+21:29:17  INFO    HOTPATH time between ticks: 19247 calls, mean 109200 us, p50 108695 us, p99 121095 us, max 147065 us
+21:29:17  INFO    HOTPATH message handling: 12111 calls, mean 190 us, p50 184 us, p99 630 us, max 9519 us
+21:29:17  INFO    MSGS   256 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:29:17  INFO    FLASH  6 flashes seen, an order on 6 (6 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:29:17  INFO    LINK   home: 99 leader moves, 95 follower orders, 0 filled
+21:29:20  INFO    LINK   NFLX moved -20.1 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:29:20  INFO    ORDER  buy  2 AMZN @ 199.83 rest (notional 399.66) — link: NFLX -20.1 bp, echo due in 7.9 s
+21:29:20  DEBUG   Placed: buy 2 AMZN @ 199.8300
+21:29:21  INFO    ORDER  buy  5 NFLX @ 630.45 rest (notional 3152.25) — mid 630.92 / mean 643.39, z -4.34
+21:29:21  DEBUG   Placed: buy 5 NFLX @ 630.4500
+21:29:21  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:29:22  INFO    ORDER  buy  2 AMZN @ 199.83 rest (notional 399.66) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:29:22  DEBUG   Placed: buy 2 AMZN @ 199.8300
+21:29:24  INFO    LINK   NFLX moved -19.8 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:29:24  INFO    ORDER  buy  2 AMZN @ 199.83 rest (notional 399.66) — link: NFLX -19.8 bp, echo due in 7.9 s
+21:29:24  DEBUG   Placed: buy 2 AMZN @ 199.8300
+21:29:26  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:29:26  INFO    ORDER  buy  2 AMZN @ 199.88 rest (notional 399.76) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:29:26  DEBUG   Placed: buy 2 AMZN @ 199.8800
+21:29:26  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:29:27  INFO    ORDER  buy  2 AMZN @ 199.88 rest (notional 399.76) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:29:27  DEBUG   Placed: buy 2 AMZN @ 199.8800
+21:29:28  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:29:28  INFO    ORDER  buy  2 AMZN @ 199.88 rest (notional 399.76) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:29:28  DEBUG   Placed: buy 2 AMZN @ 199.8800
+21:29:29  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:29:29  INFO    ORDER  buy  2 AMZN @ 199.88 rest (notional 399.76) — link: NFLX -20.0 bp, echo due in 7.9 s
+21:29:29  DEBUG   Placed: buy 2 AMZN @ 199.8800
+21:30:03  INFO    LINK   MSFT moved -3.1 bp: buy TSLA, echo +1.1 bp due in 4 ticks
+21:30:03  INFO    ORDER  buy  2 TSLA @ 278.91 rest (notional 557.82) — link: MSFT -3.1 bp, echo due in 4.0 s
+21:30:03  DEBUG   Placed: buy 2 TSLA @ 278.9100
+21:30:17  INFO    HOTPATH on_tick: 19799 calls, mean 634 us, p50 566 us, p99 2327 us, max 35160 us
+21:30:17  INFO    HOTPATH time between ticks: 19798 calls, mean 109196 us, p50 108563 us, p99 120951 us, max 147065 us
+21:30:17  INFO    HOTPATH message handling: 12374 calls, mean 191 us, p50 184 us, p99 658 us, max 9519 us
+21:30:17  INFO    MSGS   265 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:30:17  INFO    FLASH  6 flashes seen, an order on 6 (6 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:30:17  INFO    LINK   home: 107 leader moves, 103 follower orders, 0 filled
+21:30:19  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.32 / mean 23.44, z -4.30
+21:30:19  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:30:24  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.32 / mean 23.44, z -4.30
+21:30:24  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:30:29  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.32 / mean 23.44, z -2.98
+21:30:29  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:30:55  INFO    LINK   NFLX moved -6.8 bp: buy AMZN, echo +2.0 bp due in 8 ticks
+21:30:55  INFO    ORDER  buy  2 AMZN @ 199.92 rest (notional 399.84) — link: NFLX -6.8 bp, echo due in 7.9 s
+21:30:55  DEBUG   Placed: buy 2 AMZN @ 199.9200
+21:30:58  INFO    LINK   NFLX moved -5.5 bp: buy AMZN, echo +1.6 bp due in 8 ticks
+21:30:58  INFO    ORDER  buy  2 AMZN @ 199.92 rest (notional 399.84) — link: NFLX -5.5 bp, echo due in 7.9 s
+21:30:58  DEBUG   Placed: buy 2 AMZN @ 199.9200
+21:30:59  INFO    LINK   NFLX moved -6.3 bp: buy AMZN, echo +1.9 bp due in 8 ticks
+21:30:59  INFO    ORDER  buy  2 AMZN @ 199.92 rest (notional 399.84) — link: NFLX -6.3 bp, echo due in 7.9 s
+21:30:59  DEBUG   Placed: buy 2 AMZN @ 199.9200
+21:31:01  INFO    LINK   NFLX moved -20.0 bp: buy AMZN, echo +6.0 bp due in 8 ticks
+21:31:01  INFO    ORDER  buy  2 AMZN @ 199.92 rest (notional 399.84) — link: NFLX -20.0 bp, echo due in 8.0 s
+21:31:01  DEBUG   Placed: buy 2 AMZN @ 199.9200
+21:31:02  INFO    LINK   NFLX moved -6.8 bp: buy AMZN, echo +2.0 bp due in 8 ticks
+21:31:02  INFO    ORDER  buy  2 AMZN @ 199.92 rest (notional 399.84) — link: NFLX -6.8 bp, echo due in 7.9 s
+21:31:02  DEBUG   Placed: buy 2 AMZN @ 199.9200
+21:31:03  INFO    LINK   NFLX moved -4.8 bp: buy AMZN, echo +1.4 bp due in 8 ticks
+21:31:03  INFO    ORDER  buy  2 AMZN @ 199.92 rest (notional 399.84) — link: NFLX -4.8 bp, echo due in 8.0 s
+21:31:03  DEBUG   Placed: buy 2 AMZN @ 199.9200
+21:31:05  INFO    LINK   NFLX moved -10.1 bp: buy AMZN, echo +3.0 bp due in 8 ticks
+21:31:05  INFO    ORDER  buy  2 AMZN @ 199.92 rest (notional 399.84) — link: NFLX -10.1 bp, echo due in 7.9 s
+21:31:05  DEBUG   Placed: buy 2 AMZN @ 199.9200
+21:31:16  INFO    LINK   NFLX moved -4.9 bp: buy AMZN, echo +1.5 bp due in 8 ticks
+21:31:16  INFO    ORDER  buy  2 AMZN @ 199.92 rest (notional 399.84) — link: NFLX -4.9 bp, echo due in 7.9 s
+21:31:16  DEBUG   Placed: buy 2 AMZN @ 199.9200
+21:31:17  INFO    HOTPATH on_tick: 20351 calls, mean 634 us, p50 562 us, p99 2266 us, max 35160 us
+21:31:17  INFO    HOTPATH time between ticks: 20350 calls, mean 109188 us, p50 108517 us, p99 120898 us, max 147065 us
+21:31:17  INFO    HOTPATH message handling: 12930 calls, mean 190 us, p50 181 us, p99 647 us, max 9519 us
+21:31:17  INFO    MSGS   276 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:31:17  INFO    FLASH  6 flashes seen, an order on 6 (6 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:31:17  INFO    LINK   home: 115 leader moves, 111 follower orders, 0 filled
+21:31:39  INFO    Session event: DIVIDEND — META pays $0.50/share — longs credited, shorts debited, price marked down ex-dividend
+21:31:39  INFO    EVENT  DIVIDEND       META pays $0.50/share — longs credited, shorts debited, price marked down ex-dividend
+21:31:57  INFO    ORDER  buy  5 INTC @ 23.19 rest (notional 115.95) — mid 23.30 / mean 23.43, z -4.02
+21:31:57  DEBUG   Placed: buy 5 INTC @ 23.1900
+21:32:17  INFO    HOTPATH on_tick: 20904 calls, mean 633 us, p50 555 us, p99 2240 us, max 35160 us
+21:32:17  INFO    HOTPATH time between ticks: 20903 calls, mean 109173 us, p50 108530 us, p99 120210 us, max 147065 us
+21:32:17  INFO    HOTPATH message handling: 13299 calls, mean 190 us, p50 181 us, p99 586 us, max 9519 us
+21:32:17  INFO    MSGS   277 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:32:17  INFO    FLASH  6 flashes seen, an order on 6 (6 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:32:17  INFO    LINK   home: 115 leader moves, 111 follower orders, 0 filled
+21:33:16  INFO    LINK   MSFT moved -3.4 bp: buy TSLA, echo +1.2 bp due in 4 ticks
+21:33:16  INFO    ORDER  buy  2 TSLA @ 279.35 rest (notional 558.70) — link: MSFT -3.4 bp, echo due in 3.9 s
+21:33:16  DEBUG   Placed: buy 2 TSLA @ 279.3500
+21:33:17  INFO    HOTPATH on_tick: 21454 calls, mean 634 us, p50 554 us, p99 2301 us, max 35160 us
+21:33:17  INFO    HOTPATH time between ticks: 21453 calls, mean 109174 us, p50 108543 us, p99 120673 us, max 147065 us
+21:33:17  INFO    HOTPATH message handling: 13933 calls, mean 190 us, p50 180 us, p99 581 us, max 9519 us
+21:33:17  INFO    MSGS   278 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:33:17  INFO    FLASH  6 flashes seen, an order on 6 (6 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:33:17  INFO    LINK   home: 116 leader moves, 112 follower orders, 0 filled
+21:34:00  INFO    LINK   MSFT moved -20.1 bp: buy TSLA, echo +7.0 bp due in 4 ticks
+21:34:00  INFO    ORDER  buy  2 TSLA @ 279.57 rest (notional 559.14) — link: MSFT -20.1 bp, echo due in 4.0 s
+21:34:00  DEBUG   Placed: buy 2 TSLA @ 279.5700
+21:34:10  INFO    LINK   MSFT moved -6.1 bp: buy TSLA, echo +2.1 bp due in 4 ticks
+21:34:10  INFO    ORDER  buy  2 TSLA @ 279.75 rest (notional 559.50) — link: MSFT -6.1 bp, echo due in 3.9 s
+21:34:10  DEBUG   Placed: buy 2 TSLA @ 279.7500
+21:34:17  INFO    HOTPATH on_tick: 22004 calls, mean 635 us, p50 554 us, p99 2349 us, max 35160 us
+21:34:17  INFO    HOTPATH time between ticks: 22003 calls, mean 109172 us, p50 108489 us, p99 120742 us, max 147065 us
+21:34:17  INFO    HOTPATH message handling: 14568 calls, mean 189 us, p50 177 us, p99 565 us, max 9519 us
+21:34:17  INFO    MSGS   280 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:34:17  INFO    FLASH  6 flashes seen, an order on 6 (6 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:34:17  INFO    LINK   home: 118 leader moves, 114 follower orders, 0 filled
+21:34:51  INFO    LINK   MSFT moved +20.0 bp: sell TSLA, echo -7.0 bp due in 4 ticks
+21:34:51  INFO    ORDER  sell 2 TSLA @ 279.92 rest (notional 559.84) — link: MSFT +20.0 bp, echo due in 4.0 s
+21:34:51  DEBUG   Placed: sell 2 TSLA @ 279.9200
+21:35:17  INFO    HOTPATH on_tick: 22554 calls, mean 636 us, p50 555 us, p99 2327 us, max 35160 us
+21:35:17  INFO    HOTPATH time between ticks: 22553 calls, mean 109172 us, p50 108481 us, p99 120673 us, max 147065 us
+21:35:17  INFO    HOTPATH message handling: 14822 calls, mean 189 us, p50 178 us, p99 565 us, max 9519 us
+21:35:17  INFO    MSGS   281 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:35:17  INFO    FLASH  6 flashes seen, an order on 6 (6 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:35:17  INFO    LINK   home: 119 leader moves, 115 follower orders, 0 filled
+21:35:33  INFO    Session event: FLASH — Flash: ORCA -1.65%, reverting over 2 ticks
+21:35:33  INFO    EVENT  FLASH          Flash: ORCA -1.65%, reverting over 2 ticks
+21:35:33  INFO    FLASH  ORCA -1.65% (reverts in 2 ticks): pre-flash mid 27.26, buy into it; strategy and stop-loss out of the name for 10s
+21:35:33  INFO    ORDER  buy  10 ORCA @ 27.03 rest (notional 270.30) — flash -1.65% entry, pre-flash mid 27.26
+21:35:33  INFO    FLASH  ORCA order 0 ms after the event
+21:35:33  DEBUG   Placed: buy 10 ORCA @ 27.0300
+21:35:38  INFO    FLASH  ORCA done: entry sent, 0 filled, 0 closed at the pre-flash mid
+21:35:43  INFO    ORDER  buy  5 ORCA @ 26.96 rest (notional 134.80) — mid 27.01 / mean 27.25, z -2.53
+21:35:43  DEBUG   Placed: buy 5 ORCA @ 26.9600
+21:36:06  INFO    LINK   MSFT moved -12.0 bp: buy TSLA, echo +4.2 bp due in 4 ticks
+21:36:06  INFO    ORDER  buy  2 TSLA @ 280.13 rest (notional 560.26) — link: MSFT -12.0 bp, echo due in 4.0 s
+21:36:06  DEBUG   Placed: buy 2 TSLA @ 280.1300
+21:36:07  INFO    LINK   MSFT moved -7.8 bp: buy TSLA, echo +2.7 bp due in 4 ticks
+21:36:07  INFO    ORDER  buy  2 TSLA @ 280.13 rest (notional 560.26) — link: MSFT -7.8 bp, echo due in 3.9 s
+21:36:07  DEBUG   Placed: buy 2 TSLA @ 280.1300
+21:36:17  INFO    HOTPATH on_tick: 23105 calls, mean 637 us, p50 554 us, p99 2327 us, max 35160 us
+21:36:17  INFO    HOTPATH time between ticks: 23104 calls, mean 109169 us, p50 108552 us, p99 120659 us, max 147065 us
+21:36:17  INFO    HOTPATH message handling: 15326 calls, mean 189 us, p50 179 us, p99 586 us, max 9519 us
+21:36:17  INFO    MSGS   285 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:36:17  INFO    FLASH  7 flashes seen, an order on 7 (7 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:36:17  INFO    LINK   home: 121 leader moves, 117 follower orders, 0 filled
+21:36:42  INFO    LINK   MSFT moved +4.1 bp: sell TSLA, echo -1.4 bp due in 4 ticks
+21:36:42  INFO    ORDER  sell 2 TSLA @ 280.19 rest (notional 560.38) — link: MSFT +4.1 bp, echo due in 3.9 s
+21:36:42  DEBUG   Placed: sell 2 TSLA @ 280.1900
+21:36:45  INFO    ORDER  buy  5 AAPL @ 221.57 rest (notional 1107.85) — mid 222.03 / mean 223.38, z -4.18
+21:36:45  DEBUG   Placed: buy 5 AAPL @ 221.5700
+21:36:50  INFO    ORDER  buy  5 AAPL @ 221.57 rest (notional 1107.85) — mid 222.03 / mean 223.38, z -4.18
+21:36:50  DEBUG   Placed: buy 5 AAPL @ 221.5700
+21:36:55  INFO    ORDER  buy  5 AAPL @ 221.57 rest (notional 1107.85) — mid 222.03 / mean 223.31, z -2.93
+21:36:55  DEBUG   Placed: buy 5 AAPL @ 221.5700
+21:37:00  INFO    ORDER  buy  5 AAPL @ 221.57 rest (notional 1107.85) — mid 222.03 / mean 223.31, z -2.93
+21:37:00  DEBUG   Placed: buy 5 AAPL @ 221.5700
+21:37:17  INFO    HOTPATH on_tick: 23654 calls, mean 639 us, p50 553 us, p99 2351 us, max 35160 us
+21:37:17  INFO    HOTPATH time between ticks: 23653 calls, mean 109172 us, p50 108561 us, p99 120840 us, max 147065 us
+21:37:17  INFO    HOTPATH message handling: 15528 calls, mean 189 us, p50 181 us, p99 586 us, max 9519 us
+21:37:17  INFO    MSGS   290 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:37:17  INFO    FLASH  7 flashes seen, an order on 7 (7 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:37:17  INFO    LINK   home: 122 leader moves, 118 follower orders, 0 filled
+21:37:40  INFO    LINK   MSFT moved +5.9 bp: sell TSLA, echo -2.1 bp due in 4 ticks
+21:37:40  INFO    ORDER  sell 2 TSLA @ 280.75 rest (notional 561.50) — link: MSFT +5.9 bp, echo due in 4.0 s
+21:37:40  DEBUG   Placed: sell 2 TSLA @ 280.7500
+21:37:49  INFO    LINK   MSFT moved -20.0 bp: buy TSLA, echo +7.0 bp due in 4 ticks
+21:37:49  INFO    ORDER  buy  2 TSLA @ 280.72 rest (notional 561.44) — link: MSFT -20.0 bp, echo due in 3.9 s
+21:37:49  DEBUG   Placed: buy 2 TSLA @ 280.7200
+21:37:54  INFO    LINK   MSFT moved -5.4 bp: buy TSLA, echo +1.9 bp due in 4 ticks
+21:37:54  INFO    ORDER  buy  2 TSLA @ 280.72 rest (notional 561.44) — link: MSFT -5.4 bp, echo due in 3.9 s
+21:37:54  DEBUG   Placed: buy 2 TSLA @ 280.7200
+21:38:17  INFO    HOTPATH on_tick: 24203 calls, mean 636 us, p50 538 us, p99 2377 us, max 35160 us
+21:38:17  INFO    HOTPATH time between ticks: 24202 calls, mean 109175 us, p50 108767 us, p99 121524 us, max 147065 us
+21:38:17  INFO    HOTPATH message handling: 16128 calls, mean 188 us, p50 176 us, p99 554 us, max 9519 us
+21:38:17  INFO    MSGS   293 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:38:17  INFO    FLASH  7 flashes seen, an order on 7 (7 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:38:17  INFO    LINK   home: 125 leader moves, 121 follower orders, 0 filled
+21:38:59  INFO    Session event: FLASH — Flash: GOOGL -1.80%, reverting over 2 ticks
+21:38:59  INFO    EVENT  FLASH          Flash: GOOGL -1.80%, reverting over 2 ticks
+21:38:59  INFO    FLASH  GOOGL -1.80% (reverts in 2 ticks): pre-flash mid 171.27, buy into it; strategy and stop-loss out of the name for 10s
+21:38:59  INFO    ORDER  buy  10 GOOGL @ 169.73 rest (notional 1697.30) — flash -1.80% entry, pre-flash mid 171.27
+21:38:59  INFO    FLASH  GOOGL order 0 ms after the event
+21:38:59  DEBUG   Placed: buy 10 GOOGL @ 169.7300
+21:39:04  INFO    FLASH  GOOGL done: entry sent, 0 filled, 0 closed at the pre-flash mid
+21:39:09  INFO    LINK   MSFT moved +3.3 bp: sell TSLA, echo -1.2 bp due in 4 ticks
+21:39:09  INFO    ORDER  sell 2 TSLA @ 280.75 rest (notional 561.50) — link: MSFT +3.3 bp, echo due in 3.9 s
+21:39:09  DEBUG   Placed: sell 2 TSLA @ 280.7500
+21:39:17  INFO    HOTPATH on_tick: 24750 calls, mean 634 us, p50 541 us, p99 2377 us, max 35160 us
+21:39:17  INFO    HOTPATH time between ticks: 24749 calls, mean 109189 us, p50 109068 us, p99 122765 us, max 147065 us
+21:39:17  INFO    HOTPATH message handling: 16849 calls, mean 186 us, p50 168 us, p99 477 us, max 9519 us
+21:39:17  INFO    MSGS   295 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:39:17  INFO    FLASH  8 flashes seen, an order on 8 (8 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:39:17  INFO    LINK   home: 126 leader moves, 122 follower orders, 0 filled
+21:39:19  INFO    LINK   MSFT moved +17.0 bp: sell TSLA, echo -5.9 bp due in 4 ticks
+21:39:19  INFO    ORDER  sell 2 TSLA @ 280.75 rest (notional 561.50) — link: MSFT +17.0 bp, echo due in 3.9 s
+21:39:19  DEBUG   Placed: sell 2 TSLA @ 280.7500
+21:39:29  INFO    LINK   NFLX moved +10.1 bp: sell AMZN, echo -3.0 bp due in 8 ticks
+21:39:29  INFO    ORDER  sell 2 AMZN @ 200.77 rest (notional 401.54) — link: NFLX +10.1 bp, echo due in 7.9 s
+21:39:29  DEBUG   Placed: sell 2 AMZN @ 200.7700
+21:40:18  INFO    HOTPATH on_tick: 25298 calls, mean 634 us, p50 538 us, p99 2395 us, max 35160 us
+21:40:18  INFO    HOTPATH time between ticks: 25297 calls, mean 109199 us, p50 109238 us, p99 122994 us, max 147065 us
+21:40:18  INFO    HOTPATH message handling: 17132 calls, mean 186 us, p50 169 us, p99 477 us, max 9519 us
+21:40:18  INFO    MSGS   297 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:40:18  INFO    FLASH  8 flashes seen, an order on 8 (8 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:40:18  INFO    LINK   home: 128 leader moves, 124 follower orders, 0 filled
+21:41:06  INFO    LINK   MSFT moved +7.2 bp: sell TSLA, echo -2.5 bp due in 4 ticks
+21:41:06  INFO    ORDER  sell 2 TSLA @ 280.75 rest (notional 561.50) — link: MSFT +7.2 bp, echo due in 3.9 s
+21:41:06  DEBUG   Placed: sell 2 TSLA @ 280.7500
+21:41:18  INFO    HOTPATH on_tick: 25846 calls, mean 633 us, p50 527 us, p99 2377 us, max 35160 us
+21:41:18  INFO    HOTPATH time between ticks: 25845 calls, mean 109210 us, p50 109284 us, p99 123217 us, max 147065 us
+21:41:18  INFO    HOTPATH message handling: 17798 calls, mean 184 us, p50 161 us, p99 475 us, max 9519 us
+21:41:18  INFO    MSGS   298 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:41:18  INFO    FLASH  8 flashes seen, an order on 8 (8 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:41:18  INFO    LINK   home: 129 leader moves, 125 follower orders, 0 filled
+21:41:20  INFO    LINK   MSFT moved -6.6 bp: buy TSLA, echo +2.3 bp due in 4 ticks
+21:41:20  INFO    ORDER  buy  2 TSLA @ 280.73 rest (notional 561.46) — link: MSFT -6.6 bp, echo due in 4.0 s
+21:41:20  DEBUG   Placed: buy 2 TSLA @ 280.7300
+21:42:14  INFO    Session event: FLASH — Flash: AMD -2.10%, reverting over 2 ticks
+21:42:14  INFO    EVENT  FLASH          Flash: AMD -2.10%, reverting over 2 ticks
+21:42:14  INFO    FLASH  AMD -2.10% (reverts in 2 ticks): pre-flash mid 134.64, buy into it; strategy and stop-loss out of the name for 10s
+21:42:14  INFO    ORDER  buy  10 AMD @ 133.22 rest (notional 1332.20) — flash -2.10% entry, pre-flash mid 134.64
+21:42:14  INFO    FLASH  AMD order 0 ms after the event
+21:42:14  DEBUG   Placed: buy 10 AMD @ 133.2200
+21:42:15  INFO    LINK   AMD moved -209.3 bp: sell GOOGL, echo -75.3 bp due in 6 ticks
+21:42:15  INFO    ORDER  sell 2 GOOGL @ 170.98 rest (notional 341.96) — link: AMD -209.3 bp, echo due in 5.9 s
+21:42:15  DEBUG   Placed: sell 2 GOOGL @ 170.9800
+21:42:18  INFO    LINK   AMD moved -20.1 bp: sell GOOGL, echo -7.2 bp due in 6 ticks
+21:42:18  INFO    ORDER  sell 2 GOOGL @ 170.98 rest (notional 341.96) — link: AMD -20.1 bp, echo due in 5.9 s
+21:42:18  INFO    HOTPATH on_tick: 26394 calls, mean 630 us, p50 508 us, p99 2299 us, max 35160 us
+21:42:18  INFO    HOTPATH time between ticks: 26393 calls, mean 109220 us, p50 109364 us, p99 123443 us, max 147065 us
+21:42:18  INFO    HOTPATH message handling: 18427 calls, mean 183 us, p50 152 us, p99 447 us, max 9519 us
+21:42:18  INFO    MSGS   301 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:42:18  INFO    FLASH  9 flashes seen, an order on 9 (9 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:42:18  INFO    LINK   home: 132 leader moves, 128 follower orders, 0 filled
+21:42:18  DEBUG   Placed: sell 2 GOOGL @ 170.9800
+21:42:19  INFO    LINK   AMD moved -20.1 bp: sell GOOGL, echo -7.2 bp due in 6 ticks
+21:42:19  INFO    ORDER  sell 2 GOOGL @ 170.98 rest (notional 341.96) — link: AMD -20.1 bp, echo due in 5.9 s
+21:42:19  DEBUG   Placed: sell 2 GOOGL @ 170.9800
+21:42:19  INFO    FLASH  AMD done: entry sent, 0 filled, 0 closed at the pre-flash mid
+21:42:20  INFO    LINK   AMD moved -20.0 bp: sell GOOGL, echo -7.2 bp due in 6 ticks
+21:42:20  INFO    ORDER  sell 2 GOOGL @ 170.98 rest (notional 341.96) — link: AMD -20.0 bp, echo due in 6.0 s
+21:42:20  DEBUG   Placed: sell 2 GOOGL @ 170.9800
+21:43:02  INFO    ORDER  buy  5 NVDA @ 124.43 rest (notional 622.15) — mid 125.17 / mean 125.92, z -3.19
+21:43:02  DEBUG   Placed: buy 5 NVDA @ 124.4300
+21:43:07  INFO    ORDER  buy  5 NVDA @ 124.43 rest (notional 622.15) — mid 125.06 / mean 125.83, z -2.31
+21:43:07  DEBUG   Placed: buy 5 NVDA @ 124.4300
+21:43:12  INFO    ORDER  buy  5 NVDA @ 124.09 rest (notional 620.45) — mid 124.89 / mean 125.77, z -2.28
+21:43:12  DEBUG   Placed: buy 5 NVDA @ 124.0900
+21:43:17  INFO    ORDER  buy  5 NVDA @ 124.09 rest (notional 620.45) — mid 124.77 / mean 125.70, z -2.13
+21:43:17  DEBUG   Placed: buy 5 NVDA @ 124.0900
+21:43:18  INFO    HOTPATH on_tick: 26943 calls, mean 623 us, p50 467 us, p99 2223 us, max 35160 us
+21:43:18  INFO    HOTPATH time between ticks: 26942 calls, mean 109223 us, p50 109415 us, p99 123665 us, max 147065 us
+21:43:18  INFO    HOTPATH message handling: 18928 calls, mean 181 us, p50 140 us, p99 395 us, max 9519 us
+21:43:18  INFO    MSGS   308 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+21:43:18  INFO    FLASH  9 flashes seen, an order on 9 (9 within 5 s, graded: at least a quarter); reaction median 0 ms, slowest 1 ms
+21:43:18  INFO    LINK   home: 134 leader moves, 130 follower orders, 0 filled
+21:43:47  INFO    Session event: SESSION_PRECLOSE — Closing auction: limit orders only — the market closes on the cross in 10 ticks
+21:43:47  INFO    EVENT  SESSION_PRECLOSE Closing auction: limit orders only — the market closes on the cross in 10 ticks
+21:43:51  INFO    ORDER  buy  5 MSFT @ 405.14 rest (notional 2025.70) — mid 403.25 / mean 406.35, z -4.35
+21:43:51  DEBUG   Placed: buy 5 MSFT @ 405.1400
+21:43:52  INFO    ORDER  buy  5 NVDA @ 124.53 rest (notional 622.65) — mid 123.98 / mean 125.19, z -2.60
+21:43:52  DEBUG   Placed: buy 5 NVDA @ 124.5300
+21:43:54  INFO    ORDER  buy  5 TSLA @ 280.73 rest (notional 1403.65) — mid 277.75 / mean 280.22, z -4.29
+21:43:54  DEBUG   Placed: buy 5 TSLA @ 280.7300
+21:43:54  INFO    ORDER  buy  5 AMZN @ 200.40 rest (notional 1002.00) — mid 198.38 / mean 200.28, z -4.36
+21:43:54  DEBUG   Placed: buy 5 AMZN @ 200.4000
+21:43:54  INFO    ORDER  buy  5 GOOGL @ 170.68 rest (notional 853.40) — mid 169.04 / mean 170.71, z -4.36
+21:43:54  DEBUG   Placed: buy 5 GOOGL @ 170.6800
+21:43:54  INFO    ORDER  buy  5 META @ 570.14 rest (notional 2850.70) — mid 564.45 / mean 569.64, z -4.36
+21:43:54  DEBUG   Placed: buy 5 META @ 570.1400
+21:43:55  INFO    ORDER  buy  5 INTC @ 23.59 rest (notional 117.95) — mid 23.36 / mean 23.60, z -4.36
+21:43:55  DEBUG   Placed: buy 5 INTC @ 23.5900
+21:43:55  INFO    LINK   NFLX moved +20.0 bp: sell AMZN, echo -6.0 bp due in 8 ticks
+21:43:56  INFO    ORDER  buy  5 NFLX @ 622.78 rest (notional 3113.90) — mid 619.12 / mean 622.54, z -2.99
+21:43:56  DEBUG   Placed: buy 5 NFLX @ 622.7800
+21:43:56  INFO    LINK   MSFT moved +11.0 bp: sell TSLA, echo -3.8 bp due in 4 ticks
+21:43:56  INFO    LINK   NFLX moved +20.0 bp: sell AMZN, echo -6.0 bp due in 8 ticks
+21:43:56  INFO    ORDER  buy  5 ORCA @ 26.68 rest (notional 133.40) — mid 26.56 / mean 26.88, z -2.38
+21:43:56  DEBUG   Placed: buy 5 ORCA @ 26.6800
+21:43:57  INFO    ORDER  buy  5 MSFT @ 401.36 rest (notional 2006.80) — mid 401.36 / mean 405.83, z -2.71
+21:43:57  DEBUG   Placed: buy 5 MSFT @ 401.3600
+21:43:58  INFO    ORDER  buy  5 NVDA @ 123.42 rest (notional 617.10) — mid 123.43 / mean 124.97, z -2.27
+21:43:58  DEBUG   Placed: buy 5 NVDA @ 123.4200
+21:43:58  INFO    ORDER  buy  5 VLTA @ 29.72 rest (notional 148.60) — mid 29.52 / mean 29.83, z -2.37
+21:43:58  DEBUG   Placed: buy 5 VLTA @ 29.7200
+21:43:59  INFO    ORDER  sell 2 AMZN @ 196.35 rest (notional 392.70) — link: NFLX +20.0 bp, echo due in 5.0 s
+21:43:59  DEBUG   Placed: sell 2 AMZN @ 196.3500
+21:44:00  INFO    ORDER  buy  5 GOOGL @ 170.68 rest (notional 853.40) — mid 169.04 / mean 170.53, z -2.38
+21:44:00  DEBUG   Placed: buy 5 GOOGL @ 170.6800
+21:44:00  INFO    ORDER  buy  5 INTC @ 23.59 rest (notional 117.95) — mid 23.36 / mean 23.58, z -2.38
+21:44:00  DEBUG   Placed: buy 5 INTC @ 23.5900
+21:44:01  INFO    ORDER  buy  5 META @ 570.14 rest (notional 2850.70) — mid 564.45 / mean 569.10, z -2.38
+21:44:01  DEBUG   Placed: buy 5 META @ 570.1400
+21:44:02  INFO    ORDER  buy  5 ORCA @ 26.68 rest (notional 133.40) — mid 26.56 / mean 26.88, z -2.38
+21:44:02  DEBUG   Placed: buy 5 ORCA @ 26.6800
+21:44:02  INFO    ORDER  buy  5 MSFT @ 401.36 rest (notional 2006.80) — mid 401.36 / mean 405.57, z -2.21
+21:44:02  DEBUG   Placed: buy 5 MSFT @ 401.3600
+21:44:03  INFO    ORDER  buy  5 NFLX @ 615.34 rest (notional 3076.70) — mid 615.40 / mean 622.02, z -3.32
+21:44:03  DEBUG   Placed: buy 5 NFLX @ 615.3400
+21:44:04  INFO    ORDER  buy  5 VLTA @ 29.72 rest (notional 148.60) — mid 29.52 / mean 29.83, z -2.37
+21:44:04  DEBUG   Placed: buy 5 VLTA @ 29.7200
+21:44:07  INFO    ORDER  buy  5 ORCA @ 26.44 rest (notional 132.20) — mid 26.44 / mean 26.85, z -2.53
+21:44:07  DEBUG   Placed: buy 5 ORCA @ 26.4400
+21:44:07  INFO    ORDER  buy  5 MSFT @ 401.36 rest (notional 2006.80) — mid 401.36 / mean 405.57, z -2.21
+21:44:07  DEBUG   Placed: buy 5 MSFT @ 401.3600
+21:44:08  INFO    Session event: WEEK_CHANGED — Week 0: Open play
+21:44:08  INFO    EVENT  WEEK_CHANGED   Week 0: Open play
+21:44:09  INFO    ORDER  buy  5 NFLX @ 615.34 rest (notional 3076.70) — mid 615.40 / mean 622.02, z -3.32
+21:44:09  DEBUG   Placed: buy 5 NFLX @ 615.3400
+21:44:11  INFO    Session event: CALENDAR — No scheduled events this session
+21:44:11  INFO    EVENT  CALENDAR       No scheduled events this session
+21:44:12  INFO    ORDER  buy  5 ORCA @ 26.44 rest (notional 132.20) — mid 26.44 / mean 26.85, z -2.53
+21:44:12  DEBUG   Placed: buy 5 ORCA @ 26.4400
+21:44:14  INFO    ORDER  buy  5 NFLX @ 615.34 rest (notional 3076.70) — mid 615.40 / mean 622.02, z -3.32
+21:44:14  DEBUG   Placed: buy 5 NFLX @ 615.3400
+21:44:17  INFO    ORDER  buy  5 ORCA @ 26.44 rest (notional 132.20) — mid 26.44 / mean 26.85, z -2.53
+21:44:17  DEBUG   Placed: buy 5 ORCA @ 26.4400
+21:44:18  WARNING trader midway_traders_trader_2: connection closed cleanly — reconnecting in 1.0s (attempt 1)
+21:44:21  WARNING trader midway_traders_trader_2: cannot connect (ConnectionRefusedError: [WinError 1225] The remote computer refused the network connection) — reconnecting in 2.2s (attempt 2)
+21:44:25  WARNING trader midway_traders_trader_2: cannot connect (ConnectionRefusedError: [WinError 1225] The remote computer refused the network connection) — reconnecting in 4.1s (attempt 3)
+21:44:31  WARNING trader midway_traders_trader_2: cannot connect (ConnectionRefusedError: [WinError 1225] The remote computer refused the network connection) — reconnecting in 7.2s (attempt 4)

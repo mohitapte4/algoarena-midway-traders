@@ -1,0 +1,30 @@
+cProfile of one pass of the Week 7 tape through today's momentum seat
+(python scripts/profile_hot_path.py <tape> --seat momentum --cprofile FILE).
+cProfile adds several times the call cost; read it for where the time goes, not for how long.
+
+Tue Dec  1 21:51:53 2026    C:\Users\mohit\AppData\Local\Temp/m.prof
+
+         15684819 function calls (15684123 primitive calls) in 10.550 seconds
+
+   Ordered by: cumulative time
+   List reduced from 203 to 16 due to restriction <16>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    29977    0.107    0.000   10.064    0.000 base_trader.py:272(on_tick)
+    29977    0.422    0.000    9.727    0.000 base_trader.py:285(_tick)
+    29800    2.101    0.000    6.827    0.000 momentum_trader.py:154(_signal)
+   384158    0.317    0.000    1.388    0.000 base_trader.py:1165(_in_window)
+   345849    0.428    0.000    0.966    0.000 momentum_trader.py:84(_track)
+  4206449    0.891    0.000    0.891    0.000 {method 'get' of 'dict' objects}
+   410105    0.617    0.000    0.872    0.000 base_trader.py:1169(_in_event_window)
+   699372    0.471    0.000    0.757    0.000 base_trader.py:655(_rolling)
+    29968    0.266    0.000    0.608    0.000 base_trader.py:1706(_record_mids)
+    30835    0.052    0.000    0.598    0.000 profile_hot_path.py:75(net_worth)
+    67154    0.136    0.000    0.595    0.000 {built-in method builtins.sum}
+    29977    0.042    0.000    0.543    0.000 risk.py:255(poll)
+   759834    0.301    0.000    0.449    0.000 trader.py:150(mid_price)
+   400855    0.210    0.000    0.435    0.000 profile_hot_path.py:76(<genexpr>)
+     5452    0.015    0.000    0.411    0.000 _abc.py:442(exists)
+   345849    0.252    0.000    0.401    0.000 momentum_trader.py:80(_own_position)
+
+
