@@ -1,0 +1,717 @@
+23:35:50  INFO    Logging to C:\Users\mohit\Desktop\UChicago\Autumn Quarter 2026\Systematic Trading Technologies\algoarena-midway-traders\logs\midway_traders_trader_2_20261202_233550.log
+23:35:50  INFO    JOURNAL C:\Users\mohit\Desktop\UChicago\Autumn Quarter 2026\Systematic Trading Technologies\algoarena-midway-traders\logs\midway_traders_trader_2_20261202_233550.jsonl
+23:35:50  INFO    NEWS   headline model: news_v1
+23:35:50  INFO    Connecting to ws://127.0.0.1:8811 (EXCHANGE_URLS from the shell)
+23:35:50  INFO    Connected to ws://127.0.0.1:8811 as midway_traders_trader_2 (trader)
+23:35:52  DEBUG   Portfolio: net_worth=369692.19
+23:35:52  INFO    BOOKS  seeded from venue (portfolio update): cash 300000.00, positions AAPL 20, AMD 20, AMZN 20, ARENA10 20, GOOGL 20, INTC 20, META 20, MSFT 20, NFLX 20, NVDA 20, TSLA 20
+23:35:52  INFO    Session event: SESSION_OPEN — open
+23:35:52  INFO    EVENT  SESSION_OPEN   open
+23:35:52  INFO    RISK   session reference net worth 369692.19
+23:35:53  INFO    Session event: FEE_SCHEDULE — fees
+23:35:53  INFO    EVENT  FEE_SCHEDULE   fees
+23:35:55  INFO    LINK   NFLX moved +4.8 bp: sell AMZN, echo -1.5 bp due in 8 ticks
+23:35:55  INFO    ORDER  buy  5 AAPL @ 309.40 take (notional 1547.00) — starter 1/3
+23:35:55  DEBUG   Placed: buy 5 AAPL @ 309.4000
+23:36:03  INFO    TELL   AAPL desk bought 5 (other side as the last tell): its block is due to sell, sell into it
+23:36:03  INFO    ORDER  sell 5 AAPL @ 309.37 rest (notional 1546.85) — desk tell 5 (other side): block due, 732 ms
+23:36:03  DEBUG   Placed: sell 5 AAPL @ 309.3700
+23:36:18  INFO    TELL   MSFT desk sold 5 (other side as the last tell): its block is due to buy, buy into it
+23:36:18  INFO    ORDER  buy  5 MSFT @ 483.00 rest (notional 2415.00) — desk tell 5 (other side): block due, 483 ms
+23:36:18  DEBUG   Placed: buy 5 MSFT @ 483.0000
+23:36:20  INFO    TELL   GOOGL desk sold 3 (other side as the last tell): its block is due to sell, sell into it
+23:36:20  INFO    ORDER  sell 5 GOOGL @ 345.48 rest (notional 1727.40) — desk tell 3 (other side): block due, 519 ms
+23:36:20  DEBUG   Placed: sell 5 GOOGL @ 345.4800
+23:36:20  INFO    LINK   MSFT moved +18.5 bp: sell TSLA, echo -6.5 bp due in 4 ticks
+23:36:22  INFO    LINK   MSFT moved +15.7 bp: sell TSLA, echo -5.5 bp due in 4 ticks
+23:36:24  INFO    LINK   MSFT moved +13.9 bp: sell TSLA, echo -4.9 bp due in 4 ticks
+23:36:25  INFO    TELL   TSLA desk sold 5 (other side as the last tell): its block is due to buy, buy into it
+23:36:25  INFO    ORDER  buy  5 TSLA @ 363.37 rest (notional 1816.85) — desk tell 5 (other side): block due, 648 ms
+23:36:25  DEBUG   Placed: buy 5 TSLA @ 363.3700
+23:36:25  INFO    LINK   MSFT moved -17.8 bp: buy TSLA, echo +6.2 bp due in 4 ticks
+23:36:25  INFO    ORDER  buy  5 AAPL @ 309.09 take (notional 1545.45) — starter 2/3
+23:36:25  DEBUG   Placed: buy 5 AAPL @ 309.0900
+23:36:26  INFO    LINK   AMD moved +18.1 bp: buy GOOGL, echo +6.5 bp due in 6 ticks
+23:36:26  INFO    LINK   MSFT moved -3.7 bp: buy TSLA, echo +1.3 bp due in 4 ticks
+23:36:28  INFO    LINK   AMD moved +14.3 bp: buy GOOGL, echo +5.1 bp due in 6 ticks
+23:36:28  INFO    LINK   MSFT moved -3.0 bp: buy TSLA, echo +1.1 bp due in 4 ticks
+23:36:31  INFO    LINK   AMD moved -16.7 bp: sell GOOGL, echo -6.0 bp due in 6 ticks
+23:36:39  INFO    LINK   MSFT moved +18.3 bp: sell TSLA, echo -6.4 bp due in 4 ticks
+23:36:40  INFO    LINK   MSFT moved +15.9 bp: sell TSLA, echo -5.6 bp due in 4 ticks
+23:36:42  INFO    LINK   MSFT moved +14.4 bp: sell TSLA, echo -5.0 bp due in 4 ticks
+23:36:48  INFO    LINK   MSFT moved -6.0 bp: buy TSLA, echo +2.1 bp due in 4 ticks
+23:36:50  INFO    LINK   MSFT moved -5.3 bp: buy TSLA, echo +1.9 bp due in 4 ticks
+23:36:52  INFO    LINK   MSFT moved -4.8 bp: buy TSLA, echo +1.7 bp due in 4 ticks
+23:36:52  INFO    HOTPATH on_tick: 119 calls, mean 637 us, p50 452 us, p99 2469 us, max 3194 us
+23:36:52  INFO    HOTPATH time between ticks: 118 calls, mean 509838 us, p50 509915 us, p99 520419 us, max 526122 us
+23:36:52  INFO    HOTPATH message handling: 810 calls, mean 70 us, p50 36 us, p99 436 us, max 617 us
+23:36:52  INFO    MSGS   6 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:36:52  INFO    FLASH  0 flashes seen, no orders sent on them
+23:36:52  INFO    LINK   home: 16 leader moves, 0 follower orders, 0 filled
+23:36:52  INFO    FINALE home: tell orders 4, tells 10, tells traded 4
+23:36:54  INFO    LINK   MSFT moved -4.3 bp: buy TSLA, echo +1.5 bp due in 4 ticks
+23:36:55  INFO    Session event: NEWS — Netflix removed from Monroe & Dearborn top-picks list, rating cut
+23:36:55  INFO    EVENT  NEWS           Netflix removed from Monroe & Dearborn top-picks list, rating cut
+23:36:55  INFO    NEWS   NFLX negative, p=0.97 (news_v1, 0.9 ms): Netflix removed from Monroe & Dearborn top-picks list, rating cut -> sell
+23:36:55  INFO    ORDER  sell 10 NFLX @ 79.23 take (notional 792.30) — news negative p=0.97: Netflix removed from Monroe & Dearborn top-picks list, rating cut
+23:36:55  INFO    NEWS   NFLX sell 10 order 1 ms after the headline
+23:36:55  DEBUG   Placed: sell 10 NFLX @ 79.2300
+23:36:55  INFO    ORDER  buy  5 AAPL @ 309.27 take (notional 1546.35) — starter 3/3
+23:36:55  DEBUG   Placed: buy 5 AAPL @ 309.2700
+23:36:56  INFO    LINK   MSFT moved -3.5 bp: buy TSLA, echo +1.2 bp due in 4 ticks
+23:36:58  INFO    LINK   MSFT moved -3.4 bp: buy TSLA, echo +1.2 bp due in 4 ticks
+23:37:02  INFO    LINK   MSFT moved -4.6 bp: buy TSLA, echo +1.6 bp due in 4 ticks
+23:37:03  INFO    TELL   NVDA desk sold 5 (other side as the last tell): its block is due to buy, buy into it
+23:37:03  INFO    ORDER  buy  5 NVDA @ 214.52 rest (notional 1072.60) — desk tell 5 (other side): block due, 366 ms
+23:37:03  DEBUG   Placed: buy 5 NVDA @ 214.5200
+23:37:04  INFO    LINK   MSFT moved +16.0 bp: sell TSLA, echo -5.6 bp due in 4 ticks
+23:37:04  INFO    LINK   NFLX moved +4.1 bp: sell AMZN, echo -1.2 bp due in 8 ticks
+23:37:06  INFO    LINK   MSFT moved +13.1 bp: sell TSLA, echo -4.6 bp due in 4 ticks
+23:37:06  INFO    LINK   NFLX moved +4.1 bp: sell AMZN, echo -1.2 bp due in 8 ticks
+23:37:08  INFO    LINK   MSFT moved +11.4 bp: sell TSLA, echo -4.0 bp due in 4 ticks
+23:37:09  INFO    LINK   MSFT moved -16.9 bp: buy TSLA, echo +5.9 bp due in 4 ticks
+23:37:10  INFO    LINK   MSFT moved -5.4 bp: buy TSLA, echo +1.9 bp due in 4 ticks
+23:37:10  INFO    LINK   NFLX moved +4.8 bp: sell AMZN, echo -1.4 bp due in 8 ticks
+23:37:12  INFO    LINK   MSFT moved -5.4 bp: buy TSLA, echo +1.9 bp due in 4 ticks
+23:37:14  INFO    LINK   MSFT moved -4.5 bp: buy TSLA, echo +1.6 bp due in 4 ticks
+23:37:16  INFO    LINK   MSFT moved -4.5 bp: buy TSLA, echo +1.6 bp due in 4 ticks
+23:37:18  INFO    TELL   AMD desk bought 4 (same side as the last tell): its block is due to sell, sell into it
+23:37:18  INFO    ORDER  sell 5 AMD @ 473.80 rest (notional 2369.00) — desk tell 4 (same side): block due, 598 ms
+23:37:18  DEBUG   Placed: sell 5 AMD @ 473.8000
+23:37:18  INFO    LINK   MSFT moved -3.2 bp: buy TSLA, echo +1.1 bp due in 4 ticks
+23:37:20  INFO    LINK   AMD moved +19.3 bp: buy GOOGL, echo +7.0 bp due in 6 ticks
+23:37:20  INFO    LINK   MSFT moved -3.4 bp: buy TSLA, echo +1.2 bp due in 4 ticks
+23:37:22  INFO    LINK   AMD moved +16.0 bp: buy GOOGL, echo +5.8 bp due in 6 ticks
+23:37:24  INFO    LINK   AMD moved +13.9 bp: buy GOOGL, echo +5.0 bp due in 6 ticks
+23:37:25  INFO    LINK   AMD moved -17.4 bp: sell GOOGL, echo -6.3 bp due in 6 ticks
+23:37:35  INFO    Session event: NEWS — Tesla record revenue not enough as guidance disappoints
+23:37:35  INFO    EVENT  NEWS           Tesla record revenue not enough as guidance disappoints
+23:37:35  INFO    NEWS   TSLA negative, p=0.97 (news_v1, 0.7 ms): Tesla record revenue not enough as guidance disappoints -> sell
+23:37:35  INFO    ORDER  sell 10 TSLA @ 365.17 take (notional 3651.70) — news negative p=0.97: Tesla record revenue not enough as guidance disappoints
+23:37:35  INFO    NEWS   TSLA sell 10 order 1 ms after the headline
+23:37:35  DEBUG   Placed: sell 10 TSLA @ 365.1700
+23:37:49  INFO    LINK   MSFT moved -17.5 bp: buy TSLA, echo +6.1 bp due in 4 ticks
+23:37:50  INFO    LINK   MSFT moved -15.9 bp: buy TSLA, echo +5.6 bp due in 4 ticks
+23:37:51  INFO    ORDER  buy  5 META @ 547.58 rest (notional 2737.90) — mid 548.02 / mean 551.24, z -2.22
+23:37:51  DEBUG   Placed: buy 5 META @ 547.5800
+23:37:52  INFO    LINK   MSFT moved -10.3 bp: buy TSLA, echo +3.6 bp due in 4 ticks
+23:37:52  INFO    HOTPATH on_tick: 237 calls, mean 637 us, p50 448 us, p99 2469 us, max 3194 us
+23:37:52  INFO    HOTPATH time between ticks: 236 calls, mean 509394 us, p50 509361 us, p99 523533 us, max 527213 us
+23:37:52  INFO    HOTPATH message handling: 1675 calls, mean 72 us, p50 37 us, p99 436 us, max 785 us
+23:37:52  INFO    MSGS   12 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:37:52  INFO    FLASH  0 flashes seen, no orders sent on them
+23:37:52  INFO    LINK   home: 40 leader moves, 0 follower orders, 0 filled
+23:37:52  INFO    FINALE home: news 2, news orders 2, news traded 2, tell orders 6, tells 27, tells traded 6
+23:37:56  INFO    LINK   MSFT moved +7.4 bp: sell TSLA, echo -2.6 bp due in 4 ticks
+23:37:58  INFO    LINK   MSFT moved +5.6 bp: sell TSLA, echo -2.0 bp due in 4 ticks
+23:38:00  INFO    LINK   MSFT moved +23.1 bp: sell TSLA, echo -8.1 bp due in 4 ticks
+23:38:00  INFO    LINK   NFLX moved +18.9 bp: sell AMZN, echo -5.7 bp due in 8 ticks
+23:38:02  INFO    LINK   MSFT moved +9.5 bp: sell TSLA, echo -3.3 bp due in 4 ticks
+23:38:02  INFO    LINK   NFLX moved +16.3 bp: sell AMZN, echo -4.9 bp due in 8 ticks
+23:38:04  INFO    LINK   MSFT moved +17.6 bp: sell TSLA, echo -6.2 bp due in 4 ticks
+23:38:04  INFO    LINK   NFLX moved +14.9 bp: sell AMZN, echo -4.5 bp due in 8 ticks
+23:38:05  INFO    LINK   NFLX moved -15.5 bp: buy AMZN, echo +4.7 bp due in 8 ticks
+23:38:05  INFO    ORDER  buy  5 AAPL @ 307.48 rest (notional 1537.40) — mid 307.73 / mean 309.35, z -2.50
+23:38:05  DEBUG   Placed: buy 5 AAPL @ 307.4800
+23:38:06  INFO    LINK   NFLX moved -5.5 bp: buy AMZN, echo +1.6 bp due in 8 ticks
+23:38:15  INFO    Session event: NEWS — Microsoft opens new office in Munich
+23:38:15  INFO    EVENT  NEWS           Microsoft opens new office in Munich
+23:38:15  INFO    NEWS   MSFT neutral, p=0.97 (news_v1, 0.5 ms): Microsoft opens new office in Munich -> no trade
+23:38:21  INFO    LINK   MSFT moved +17.9 bp: sell TSLA, echo -6.3 bp due in 4 ticks
+23:38:22  INFO    LINK   MSFT moved +11.3 bp: sell TSLA, echo -4.0 bp due in 4 ticks
+23:38:24  INFO    LINK   MSFT moved +12.0 bp: sell TSLA, echo -4.2 bp due in 4 ticks
+23:38:25  INFO    LINK   AMD moved +18.6 bp: buy GOOGL, echo +6.7 bp due in 6 ticks
+23:38:26  INFO    LINK   AMD moved +18.2 bp: buy GOOGL, echo +6.6 bp due in 6 ticks
+23:38:28  INFO    LINK   AMD moved +15.5 bp: buy GOOGL, echo +5.6 bp due in 6 ticks
+23:38:28  INFO    LINK   MSFT moved -6.7 bp: buy TSLA, echo +2.3 bp due in 4 ticks
+23:38:30  INFO    LINK   MSFT moved +13.9 bp: sell TSLA, echo -4.9 bp due in 4 ticks
+23:38:32  INFO    LINK   MSFT moved +10.9 bp: sell TSLA, echo -3.8 bp due in 4 ticks
+23:38:34  INFO    LINK   MSFT moved +9.5 bp: sell TSLA, echo -3.3 bp due in 4 ticks
+23:38:35  INFO    LINK   MSFT moved -14.8 bp: buy TSLA, echo +5.2 bp due in 4 ticks
+23:38:36  INFO    LINK   MSFT moved -7.2 bp: buy TSLA, echo +2.5 bp due in 4 ticks
+23:38:37  INFO    ORDER  buy  5 META @ 547.33 rest (notional 2736.65) — mid 547.77 / mean 550.55, z -2.54
+23:38:37  DEBUG   Placed: buy 5 META @ 547.3300
+23:38:38  INFO    LINK   MSFT moved -6.7 bp: buy TSLA, echo +2.3 bp due in 4 ticks
+23:38:38  INFO    LINK   NFLX moved -21.0 bp: buy AMZN, echo +6.3 bp due in 8 ticks
+23:38:40  INFO    LINK   MSFT moved -5.6 bp: buy TSLA, echo +2.0 bp due in 4 ticks
+23:38:40  INFO    LINK   NFLX moved -16.9 bp: buy AMZN, echo +5.1 bp due in 8 ticks
+23:38:42  INFO    LINK   MSFT moved -4.2 bp: buy TSLA, echo +1.5 bp due in 4 ticks
+23:38:42  INFO    LINK   NFLX moved -15.6 bp: buy AMZN, echo +4.7 bp due in 8 ticks
+23:38:43  INFO    LINK   NFLX moved +17.3 bp: sell AMZN, echo -5.2 bp due in 8 ticks
+23:38:44  INFO    LINK   MSFT moved -3.1 bp: buy TSLA, echo +1.1 bp due in 4 ticks
+23:38:46  INFO    LINK   AMD moved -21.8 bp: sell GOOGL, echo -7.8 bp due in 6 ticks
+23:38:48  INFO    LINK   AMD moved -20.0 bp: sell GOOGL, echo -7.2 bp due in 6 ticks
+23:38:48  INFO    LINK   MSFT moved -3.0 bp: buy TSLA, echo +1.1 bp due in 4 ticks
+23:38:49  INFO    ORDER  buy  5 AMD @ 471.96 rest (notional 2359.80) — mid 472.17 / mean 474.59, z -2.55
+23:38:49  DEBUG   Placed: buy 5 AMD @ 471.9600
+23:38:50  INFO    LINK   AMD moved -14.6 bp: sell GOOGL, echo -5.3 bp due in 6 ticks
+23:38:51  INFO    LINK   AMD moved +16.7 bp: buy GOOGL, echo +6.0 bp due in 6 ticks
+23:38:52  INFO    HOTPATH on_tick: 355 calls, mean 632 us, p50 455 us, p99 2277 us, max 3194 us
+23:38:52  INFO    HOTPATH time between ticks: 354 calls, mean 509681 us, p50 509927 us, p99 519325 us, max 527213 us
+23:38:52  INFO    HOTPATH message handling: 2611 calls, mean 72 us, p50 36 us, p99 471 us, max 874 us
+23:38:52  INFO    MSGS   15 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:38:52  INFO    FLASH  0 flashes seen, no orders sent on them
+23:38:52  INFO    LINK   home: 75 leader moves, 0 follower orders, 0 filled
+23:38:52  INFO    FINALE home: news 3, news orders 2, news traded 2, tell orders 6, tells 41, tells traded 6
+23:38:55  INFO    Session event: NEWS — NFLX gross margin contracts 260 bps, below forecasts
+23:38:55  INFO    EVENT  NEWS           NFLX gross margin contracts 260 bps, below forecasts
+23:38:55  INFO    NEWS   NFLX negative, p=0.96 (news_v1, 0.4 ms): NFLX gross margin contracts 260 bps, below forecasts -> sell
+23:38:55  INFO    ORDER  sell 10 NFLX @ 79.18 take (notional 791.80) — news negative p=0.96: NFLX gross margin contracts 260 bps, below forecasts
+23:38:55  INFO    NEWS   NFLX sell 10 order 1 ms after the headline
+23:38:55  DEBUG   Placed: sell 10 NFLX @ 79.1800
+23:39:06  INFO    LINK   MSFT moved +17.2 bp: sell TSLA, echo -6.0 bp due in 4 ticks
+23:39:08  INFO    LINK   MSFT moved +14.6 bp: sell TSLA, echo -5.1 bp due in 4 ticks
+23:39:10  INFO    LINK   MSFT moved +12.6 bp: sell TSLA, echo -4.4 bp due in 4 ticks
+23:39:11  INFO    LINK   MSFT moved -16.6 bp: buy TSLA, echo +5.8 bp due in 4 ticks
+23:39:12  INFO    LINK   MSFT moved -4.7 bp: buy TSLA, echo +1.6 bp due in 4 ticks
+23:39:14  INFO    LINK   MSFT moved -3.3 bp: buy TSLA, echo +1.2 bp due in 4 ticks
+23:39:16  INFO    LINK   MSFT moved -4.2 bp: buy TSLA, echo +1.5 bp due in 4 ticks
+23:39:22  INFO    LINK   AMD moved +10.6 bp: buy GOOGL, echo +3.8 bp due in 6 ticks
+23:39:29  INFO    LINK   NFLX moved +19.1 bp: sell AMZN, echo -5.7 bp due in 8 ticks
+23:39:30  INFO    LINK   NFLX moved +17.5 bp: sell AMZN, echo -5.3 bp due in 8 ticks
+23:39:32  INFO    LINK   NFLX moved +13.6 bp: sell AMZN, echo -4.1 bp due in 8 ticks
+23:39:35  INFO    Session event: NEWS — Alphabet suspends share repurchases as cash burn widens
+23:39:35  INFO    EVENT  NEWS           Alphabet suspends share repurchases as cash burn widens
+23:39:35  INFO    NEWS   GOOGL negative, p=0.98 (news_v1, 0.7 ms): Alphabet suspends share repurchases as cash burn widens -> sell
+23:39:35  INFO    ORDER  sell 10 GOOGL @ 345.44 take (notional 3454.40) — news negative p=0.98: Alphabet suspends share repurchases as cash burn widens
+23:39:35  INFO    NEWS   GOOGL sell 10 order 1 ms after the headline
+23:39:35  DEBUG   Placed: sell 10 GOOGL @ 345.4400
+23:39:41  INFO    TELL   AMZN desk sold 5 (other side as the last tell): its block is due to buy, buy into it
+23:39:41  INFO    ORDER  buy  5 AMZN @ 256.88 rest (notional 1284.40) — desk tell 5 (other side): block due, 274 ms
+23:39:41  DEBUG   Placed: buy 5 AMZN @ 256.8800
+23:39:44  INFO    LINK   AMD moved +15.6 bp: buy GOOGL, echo +5.6 bp due in 6 ticks
+23:39:46  INFO    LINK   AMD moved +14.8 bp: buy GOOGL, echo +5.3 bp due in 6 ticks
+23:39:48  INFO    LINK   AMD moved +11.5 bp: buy GOOGL, echo +4.1 bp due in 6 ticks
+23:39:49  INFO    LINK   AMD moved -16.4 bp: sell GOOGL, echo -5.9 bp due in 6 ticks
+23:39:53  INFO    HOTPATH on_tick: 473 calls, mean 634 us, p50 465 us, p99 2248 us, max 3194 us
+23:39:53  INFO    HOTPATH time between ticks: 472 calls, mean 509499 us, p50 509570 us, p99 519086 us, max 527213 us
+23:39:53  INFO    HOTPATH message handling: 3455 calls, mean 73 us, p50 37 us, p99 466 us, max 874 us
+23:39:53  INFO    MSGS   18 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:39:53  INFO    FLASH  0 flashes seen, no orders sent on them
+23:39:53  INFO    LINK   home: 90 leader moves, 0 follower orders, 0 filled
+23:39:53  INFO    FINALE home: news 5, news orders 4, news traded 4, tell orders 7, tells 51, tells traded 7
+23:40:05  INFO    NEWS   TSLA done: 0 filled, 0 closed
+23:40:06  INFO    LINK   AMD moved -19.1 bp: sell GOOGL, echo -6.9 bp due in 6 ticks
+23:40:08  INFO    LINK   AMD moved -16.2 bp: sell GOOGL, echo -5.8 bp due in 6 ticks
+23:40:10  INFO    LINK   AMD moved -15.1 bp: sell GOOGL, echo -5.4 bp due in 6 ticks
+23:40:11  INFO    LINK   AMD moved +18.1 bp: buy GOOGL, echo +6.5 bp due in 6 ticks
+23:40:15  INFO    Session event: NEWS — Microsoft announces $27.2 billion buyback, its largest ever
+23:40:15  INFO    EVENT  NEWS           Microsoft announces $27.2 billion buyback, its largest ever
+23:40:15  INFO    NEWS   MSFT positive, p=0.96 (news_v1, 0.4 ms): Microsoft announces $27.2 billion buyback, its largest ever -> buy
+23:40:15  INFO    ORDER  buy  10 MSFT @ 484.38 take (notional 4843.80) — news positive p=0.96: Microsoft announces $27.2 billion buyback, its largest ever
+23:40:15  INFO    NEWS   MSFT buy 10 order 1 ms after the headline
+23:40:15  DEBUG   Placed: buy 10 MSFT @ 484.3800
+23:40:15  INFO    LINK   NFLX moved +19.6 bp: sell AMZN, echo -5.9 bp due in 8 ticks
+23:40:16  INFO    LINK   NFLX moved +16.5 bp: sell AMZN, echo -5.0 bp due in 8 ticks
+23:40:18  INFO    LINK   NFLX moved +13.4 bp: sell AMZN, echo -4.0 bp due in 8 ticks
+23:40:20  INFO    TELL   AAPL desk sold 6 (same side as the last tell): its block is due to sell, sell into it
+23:40:20  INFO    ORDER  sell 5 AAPL @ 310.03 rest (notional 1550.15) — desk tell 6 (same side): block due, 520 ms
+23:40:20  DEBUG   Placed: sell 5 AAPL @ 310.0300
+23:40:26  INFO    LINK   AMD moved -19.8 bp: sell GOOGL, echo -7.1 bp due in 6 ticks
+23:40:26  INFO    LINK   NFLX moved -4.8 bp: buy AMZN, echo +1.5 bp due in 8 ticks
+23:40:28  INFO    LINK   AMD moved -16.1 bp: sell GOOGL, echo -5.8 bp due in 6 ticks
+23:40:30  INFO    LINK   AMD moved -15.4 bp: sell GOOGL, echo -5.6 bp due in 6 ticks
+23:40:31  INFO    LINK   AMD moved +16.4 bp: buy GOOGL, echo +5.9 bp due in 6 ticks
+23:40:32  INFO    LINK   NFLX moved -21.9 bp: buy AMZN, echo +6.6 bp due in 8 ticks
+23:40:34  INFO    LINK   NFLX moved -16.9 bp: buy AMZN, echo +5.1 bp due in 8 ticks
+23:40:36  INFO    LINK   NFLX moved -17.4 bp: buy AMZN, echo +5.2 bp due in 8 ticks
+23:40:36  INFO    TELL   AMZN desk bought 5 (other side as the last tell): its block is due to sell, sell into it
+23:40:36  INFO    ORDER  sell 5 AMZN @ 257.50 rest (notional 1287.50) — desk tell 5 (other side): block due, 300 ms
+23:40:36  DEBUG   Placed: sell 5 AMZN @ 257.5000
+23:40:37  INFO    LINK   NFLX moved +17.9 bp: sell AMZN, echo -5.4 bp due in 8 ticks
+23:40:53  INFO    HOTPATH on_tick: 591 calls, mean 645 us, p50 468 us, p99 2248 us, max 3194 us
+23:40:53  INFO    HOTPATH time between ticks: 590 calls, mean 509564 us, p50 509795 us, p99 519012 us, max 527213 us
+23:40:53  INFO    HOTPATH message handling: 4378 calls, mean 72 us, p50 37 us, p99 476 us, max 874 us
+23:40:53  INFO    MSGS   21 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:40:53  INFO    FLASH  0 flashes seen, no orders sent on them
+23:40:53  INFO    LINK   home: 106 leader moves, 0 follower orders, 0 filled
+23:40:53  INFO    FINALE home: news 6, news orders 5, news traded 5, tell orders 9, tells 67, tells traded 9
+23:40:53  INFO    LINK   AMD moved +18.9 bp: buy GOOGL, echo +6.8 bp due in 6 ticks
+23:40:54  INFO    LINK   AMD moved +17.1 bp: buy GOOGL, echo +6.1 bp due in 6 ticks
+23:40:55  INFO    Session event: NEWS — Meta avoids layoffs, reaffirms hiring plan
+23:40:55  INFO    EVENT  NEWS           Meta avoids layoffs, reaffirms hiring plan
+23:40:55  INFO    NEWS   META positive, p=0.97 (news_v1, 0.5 ms): Meta avoids layoffs, reaffirms hiring plan -> buy
+23:40:55  INFO    ORDER  buy  10 META @ 547.88 take (notional 5478.80) — news positive p=0.97: Meta avoids layoffs, reaffirms hiring plan
+23:40:55  INFO    NEWS   META buy 10 order 1 ms after the headline
+23:40:55  DEBUG   Placed: buy 10 META @ 547.8800
+23:40:56  INFO    LINK   AMD moved +16.1 bp: buy GOOGL, echo +5.8 bp due in 6 ticks
+23:41:01  INFO    LINK   MSFT moved -17.9 bp: buy TSLA, echo +6.3 bp due in 4 ticks
+23:41:02  INFO    LINK   MSFT moved -14.1 bp: buy TSLA, echo +4.9 bp due in 4 ticks
+23:41:04  INFO    LINK   MSFT moved -14.1 bp: buy TSLA, echo +4.9 bp due in 4 ticks
+23:41:07  INFO    LINK   MSFT moved -5.9 bp: buy TSLA, echo +2.1 bp due in 4 ticks
+23:41:08  INFO    LINK   MSFT moved +6.1 bp: sell TSLA, echo -2.1 bp due in 4 ticks
+23:41:10  INFO    LINK   MSFT moved +5.5 bp: sell TSLA, echo -1.9 bp due in 4 ticks
+23:41:12  INFO    LINK   MSFT moved +4.8 bp: sell TSLA, echo -1.7 bp due in 4 ticks
+23:41:13  INFO    LINK   AMD moved -17.7 bp: sell GOOGL, echo -6.4 bp due in 6 ticks
+23:41:14  INFO    LINK   AMD moved -16.8 bp: sell GOOGL, echo -6.1 bp due in 6 ticks
+23:41:14  INFO    LINK   MSFT moved +22.2 bp: sell TSLA, echo -7.8 bp due in 4 ticks
+23:41:16  INFO    LINK   AMD moved -12.6 bp: sell GOOGL, echo -4.5 bp due in 6 ticks
+23:41:16  INFO    LINK   MSFT moved +14.2 bp: sell TSLA, echo -5.0 bp due in 4 ticks
+23:41:17  INFO    LINK   MSFT moved +5.5 bp: sell TSLA, echo -1.9 bp due in 4 ticks
+23:41:18  INFO    LINK   MSFT moved +17.9 bp: sell TSLA, echo -6.3 bp due in 4 ticks
+23:41:25  INFO    NEWS   NFLX done: 0 filled, 0 closed
+23:41:28  INFO    LINK   NFLX moved +17.0 bp: sell AMZN, echo -5.1 bp due in 8 ticks
+23:41:30  INFO    LINK   NFLX moved +15.8 bp: sell AMZN, echo -4.7 bp due in 8 ticks
+23:41:31  INFO    LINK   MSFT moved -18.2 bp: buy TSLA, echo +6.4 bp due in 4 ticks
+23:41:32  INFO    LINK   MSFT moved -17.7 bp: buy TSLA, echo +6.2 bp due in 4 ticks
+23:41:32  INFO    LINK   NFLX moved +13.8 bp: sell AMZN, echo -4.1 bp due in 8 ticks
+23:41:33  INFO    LINK   MSFT moved -4.3 bp: buy TSLA, echo +1.5 bp due in 4 ticks
+23:41:33  INFO    LINK   NFLX moved -16.3 bp: buy AMZN, echo +4.9 bp due in 8 ticks
+23:41:34  INFO    LINK   MSFT moved -15.5 bp: buy TSLA, echo +5.4 bp due in 4 ticks
+23:41:35  INFO    Session event: NEWS — Netflix production halted at Munich plant after fire
+23:41:35  INFO    EVENT  NEWS           Netflix production halted at Munich plant after fire
+23:41:35  INFO    NEWS   NFLX negative, p=0.97 (news_v1, 0.5 ms): Netflix production halted at Munich plant after fire -> sell
+23:41:35  INFO    ORDER  sell 10 NFLX @ 79.71 take (notional 797.10) — news negative p=0.97: Netflix production halted at Munich plant after fire
+23:41:35  INFO    NEWS   NFLX sell 10 order 1 ms after the headline
+23:41:35  DEBUG   Placed: sell 10 NFLX @ 79.7100
+23:41:36  INFO    LINK   NFLX moved -4.8 bp: buy AMZN, echo +1.4 bp due in 8 ticks
+23:41:38  INFO    LINK   MSFT moved +6.2 bp: sell TSLA, echo -2.2 bp due in 4 ticks
+23:41:38  INFO    LINK   NFLX moved -4.1 bp: buy AMZN, echo +1.2 bp due in 8 ticks
+23:41:40  INFO    LINK   MSFT moved +5.3 bp: sell TSLA, echo -1.9 bp due in 4 ticks
+23:41:42  INFO    LINK   MSFT moved +3.1 bp: sell TSLA, echo -1.1 bp due in 4 ticks
+23:41:43  INFO    LINK   AMD moved -40.6 bp: sell GOOGL, echo -14.6 bp due in 6 ticks
+23:41:43  INFO    LINK   MSFT moved -40.4 bp: buy TSLA, echo +14.1 bp due in 4 ticks
+23:41:43  INFO    LINK   NFLX moved -42.3 bp: buy AMZN, echo +12.7 bp due in 8 ticks
+23:41:44  INFO    LINK   AMD moved -41.6 bp: sell GOOGL, echo -15.0 bp due in 6 ticks
+23:41:44  INFO    LINK   MSFT moved -41.4 bp: buy TSLA, echo +14.5 bp due in 4 ticks
+23:41:44  INFO    LINK   NFLX moved -41.4 bp: buy AMZN, echo +12.4 bp due in 8 ticks
+23:41:45  INFO    LINK   AMD moved -41.8 bp: sell GOOGL, echo -15.1 bp due in 6 ticks
+23:41:45  INFO    LINK   MSFT moved -41.8 bp: buy TSLA, echo +14.6 bp due in 4 ticks
+23:41:45  INFO    LINK   NFLX moved -41.8 bp: buy AMZN, echo +12.5 bp due in 8 ticks
+23:41:45  INFO    ORDER  buy  5 AAPL @ 304.50 rest (notional 1522.50) — mid 304.75 / mean 307.74, z -3.77
+23:41:45  DEBUG   Placed: buy 5 AAPL @ 304.5000
+23:41:46  INFO    ORDER  buy  5 AMD @ 466.22 rest (notional 2331.10) — mid 466.59 / mean 471.84, z -3.97
+23:41:46  DEBUG   Placed: buy 5 AMD @ 466.2200
+23:41:46  INFO    LINK   AMD moved -42.0 bp: sell GOOGL, echo -15.1 bp due in 6 ticks
+23:41:46  INFO    LINK   MSFT moved -41.9 bp: buy TSLA, echo +14.7 bp due in 4 ticks
+23:41:46  INFO    LINK   NFLX moved -42.2 bp: buy AMZN, echo +12.7 bp due in 8 ticks
+23:41:46  INFO    ORDER  buy  5 GOOGL @ 340.51 rest (notional 1702.55) — mid 340.78 / mean 344.20, z -2.83
+23:41:46  DEBUG   Placed: buy 5 GOOGL @ 340.5100
+23:41:47  INFO    ORDER  buy  5 INTC @ 87.99 rest (notional 439.95) — mid 88.06 / mean 89.01, z -2.84
+23:41:47  DEBUG   Placed: buy 5 INTC @ 87.9900
+23:41:47  INFO    LINK   AMD moved -42.4 bp: sell GOOGL, echo -15.3 bp due in 6 ticks
+23:41:47  INFO    LINK   MSFT moved -42.4 bp: buy TSLA, echo +14.8 bp due in 4 ticks
+23:41:47  INFO    LINK   NFLX moved -42.7 bp: buy AMZN, echo +12.8 bp due in 8 ticks
+23:41:47  INFO    ORDER  buy  5 MSFT @ 471.66 rest (notional 2358.30) — mid 472.04 / mean 480.77, z -3.07
+23:41:47  DEBUG   Placed: buy 5 MSFT @ 471.6600
+23:41:48  INFO    ORDER  buy  5 NVDA @ 209.59 rest (notional 1047.95) — mid 209.75 / mean 213.72, z -3.16
+23:41:48  DEBUG   Placed: buy 5 NVDA @ 209.5900
+23:41:48  INFO    LINK   AMD moved -42.3 bp: sell GOOGL, echo -15.2 bp due in 6 ticks
+23:41:48  INFO    LINK   MSFT moved -42.2 bp: buy TSLA, echo +14.8 bp due in 4 ticks
+23:41:48  INFO    LINK   NFLX moved -42.1 bp: buy AMZN, echo +12.6 bp due in 8 ticks
+23:41:49  INFO    LINK   AMD moved -42.5 bp: sell GOOGL, echo -15.3 bp due in 6 ticks
+23:41:49  INFO    LINK   MSFT moved -42.5 bp: buy TSLA, echo +14.9 bp due in 4 ticks
+23:41:49  INFO    LINK   NFLX moved -42.5 bp: buy AMZN, echo +12.7 bp due in 8 ticks
+23:41:50  INFO    LINK   AMD moved -42.7 bp: sell GOOGL, echo -15.4 bp due in 6 ticks
+23:41:50  INFO    LINK   MSFT moved -42.8 bp: buy TSLA, echo +15.0 bp due in 4 ticks
+23:41:50  INFO    LINK   NFLX moved -42.6 bp: buy AMZN, echo +12.8 bp due in 8 ticks
+23:41:50  INFO    ORDER  buy  5 AAPL @ 299.38 rest (notional 1496.90) — mid 299.62 / mean 306.23, z -2.27
+23:41:50  DEBUG   Placed: buy 5 AAPL @ 299.3800
+23:41:51  INFO    ORDER  buy  5 AMD @ 458.38 rest (notional 2291.90) — mid 458.75 / mean 469.27, z -2.24
+23:41:51  DEBUG   Placed: buy 5 AMD @ 458.3800
+23:41:51  INFO    LINK   AMD moved -42.7 bp: sell GOOGL, echo -15.4 bp due in 6 ticks
+23:41:51  INFO    LINK   MSFT moved -42.7 bp: buy TSLA, echo +14.9 bp due in 4 ticks
+23:41:51  INFO    LINK   NFLX moved -43.3 bp: buy AMZN, echo +13.0 bp due in 8 ticks
+23:41:51  INFO    ORDER  buy  5 GOOGL @ 331.92 rest (notional 1659.60) — mid 332.19 / mean 341.91, z -2.46
+23:41:51  DEBUG   Placed: buy 5 GOOGL @ 331.9200
+23:41:52  INFO    ORDER  buy  5 INTC @ 85.77 rest (notional 428.85) — mid 85.84 / mean 88.40, z -2.42
+23:41:52  DEBUG   Placed: buy 5 INTC @ 85.7700
+23:41:52  INFO    LINK   AMD moved -43.2 bp: sell GOOGL, echo -15.5 bp due in 6 ticks
+23:41:52  INFO    LINK   MSFT moved -43.2 bp: buy TSLA, echo +15.1 bp due in 4 ticks
+23:41:52  INFO    LINK   NFLX moved -42.5 bp: buy AMZN, echo +12.7 bp due in 8 ticks
+23:41:52  INFO    ORDER  buy  5 MSFT @ 463.67 rest (notional 2318.35) — mid 464.04 / mean 476.76, z -2.06
+23:41:52  DEBUG   Placed: buy 5 MSFT @ 463.6700
+23:41:53  INFO    ORDER  buy  5 NVDA @ 206.03 rest (notional 1030.15) — mid 206.19 / mean 212.00, z -2.03
+23:41:53  INFO    HOTPATH on_tick: 709 calls, mean 663 us, p50 478 us, p99 2248 us, max 4890 us
+23:41:53  INFO    HOTPATH time between ticks: 708 calls, mean 509793 us, p50 510282 us, p99 519012 us, max 546135 us
+23:41:53  INFO    HOTPATH message handling: 5318 calls, mean 73 us, p50 36 us, p99 477 us, max 1052 us
+23:41:53  INFO    MSGS   34 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:41:53  INFO    FLASH  0 flashes seen, no orders sent on them
+23:41:53  INFO    LINK   home: 166 leader moves, 0 follower orders, 0 filled
+23:41:53  INFO    FINALE home: news 8, news orders 7, news traded 7, tell orders 9, tells 78, tells traded 9
+23:41:53  DEBUG   Placed: buy 5 NVDA @ 206.0300
+23:41:53  INFO    LINK   AMD moved -43.5 bp: sell GOOGL, echo -15.7 bp due in 6 ticks
+23:41:53  INFO    LINK   MSFT moved -43.4 bp: buy TSLA, echo +15.2 bp due in 4 ticks
+23:41:53  INFO    LINK   NFLX moved -43.9 bp: buy AMZN, echo +13.2 bp due in 8 ticks
+23:41:54  INFO    LINK   AMD moved -43.4 bp: sell GOOGL, echo -15.6 bp due in 6 ticks
+23:41:54  INFO    LINK   MSFT moved -43.3 bp: buy TSLA, echo +15.1 bp due in 4 ticks
+23:41:54  INFO    LINK   NFLX moved -43.2 bp: buy AMZN, echo +13.0 bp due in 8 ticks
+23:41:55  INFO    LINK   AMD moved -43.6 bp: sell GOOGL, echo -15.7 bp due in 6 ticks
+23:41:55  INFO    LINK   MSFT moved -43.7 bp: buy TSLA, echo +15.3 bp due in 4 ticks
+23:41:55  INFO    LINK   NFLX moved -43.6 bp: buy AMZN, echo +13.1 bp due in 8 ticks
+23:41:56  INFO    LINK   AMD moved -43.8 bp: sell GOOGL, echo -15.8 bp due in 6 ticks
+23:41:56  INFO    LINK   MSFT moved -43.9 bp: buy TSLA, echo +15.4 bp due in 4 ticks
+23:41:56  INFO    LINK   NFLX moved -43.8 bp: buy AMZN, echo +13.1 bp due in 8 ticks
+23:41:57  INFO    LINK   AMD moved -44.0 bp: sell GOOGL, echo -15.9 bp due in 6 ticks
+23:41:57  INFO    LINK   MSFT moved -44.1 bp: buy TSLA, echo +15.4 bp due in 4 ticks
+23:41:57  INFO    LINK   NFLX moved -44.0 bp: buy AMZN, echo +13.2 bp due in 8 ticks
+23:42:01  INFO    LINK   MSFT moved +21.7 bp: sell TSLA, echo -7.6 bp due in 4 ticks
+23:42:02  INFO    LINK   MSFT moved +21.7 bp: sell TSLA, echo -7.6 bp due in 4 ticks
+23:42:03  INFO    LINK   MSFT moved +21.6 bp: sell TSLA, echo -7.6 bp due in 4 ticks
+23:42:04  INFO    LINK   AMD moved +21.6 bp: buy GOOGL, echo +7.8 bp due in 6 ticks
+23:42:04  INFO    LINK   MSFT moved +21.6 bp: sell TSLA, echo -7.6 bp due in 4 ticks
+23:42:05  INFO    NEWS   GOOGL done: 0 filled, 0 closed
+23:42:05  INFO    LINK   NFLX moved -11.5 bp: buy AMZN, echo +3.4 bp due in 8 ticks
+23:42:15  INFO    Session event: NEWS — NVIDIA warns of lower 2026 sales on slowing demand
+23:42:15  INFO    EVENT  NEWS           NVIDIA warns of lower 2026 sales on slowing demand
+23:42:15  INFO    NEWS   NVDA negative, p=0.99 (news_v1, 0.6 ms): NVIDIA warns of lower 2026 sales on slowing demand -> sell
+23:42:15  INFO    ORDER  sell 10 NVDA @ 202.78 take (notional 2027.80) — news negative p=0.99: NVIDIA warns of lower 2026 sales on slowing demand
+23:42:15  INFO    NEWS   NVDA sell 10 order 1 ms after the headline
+23:42:15  DEBUG   Placed: sell 10 NVDA @ 202.7800
+23:42:45  INFO    NEWS   MSFT done: 0 filled, 0 closed
+23:42:53  INFO    HOTPATH on_tick: 827 calls, mean 657 us, p50 472 us, p99 2233 us, max 4890 us
+23:42:53  INFO    HOTPATH time between ticks: 826 calls, mean 509670 us, p50 510028 us, p99 518624 us, max 546135 us
+23:42:53  INFO    HOTPATH message handling: 6007 calls, mean 72 us, p50 35 us, p99 485 us, max 1093 us
+23:42:53  INFO    MSGS   36 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:42:53  INFO    FLASH  0 flashes seen, no orders sent on them
+23:42:53  INFO    LINK   home: 187 leader moves, 0 follower orders, 0 filled
+23:42:53  INFO    FINALE home: news 9, news orders 8, news traded 8, tell orders 9, tells 78, tells traded 9
+23:42:55  INFO    Session event: NEWS — Fears of slowing Netflix demand prove unfounded as sales grow
+23:42:55  INFO    EVENT  NEWS           Fears of slowing Netflix demand prove unfounded as sales grow
+23:42:55  INFO    NEWS   NFLX positive, p=0.98 (news_v1, 0.2 ms): Fears of slowing Netflix demand prove unfounded as sales grow -> buy
+23:42:55  INFO    ORDER  buy  10 NFLX @ 75.89 take (notional 758.90) — news positive p=0.98: Fears of slowing Netflix demand prove unfounded as sales grow
+23:42:55  INFO    NEWS   NFLX buy 10 order 0 ms after the headline
+23:42:55  DEBUG   Placed: buy 10 NFLX @ 75.8900
+23:43:25  INFO    NEWS   META done: 0 filled, 0 closed
+23:43:35  INFO    Session event: NEWS — TSLA issues cautious forecast as subscription bundle demand weakens
+23:43:35  INFO    EVENT  NEWS           TSLA issues cautious forecast as subscription bundle demand weakens
+23:43:35  INFO    NEWS   TSLA negative, p=0.97 (news_v1, 0.5 ms): TSLA issues cautious forecast as subscription bundle demand weakens -> sell
+23:43:35  INFO    ORDER  sell 10 TSLA @ 347.48 take (notional 3474.80) — news negative p=0.97: TSLA issues cautious forecast as subscription bundle demand weakens
+23:43:35  INFO    NEWS   TSLA sell 10 order 1 ms after the headline
+23:43:35  DEBUG   Placed: sell 10 TSLA @ 347.4800
+23:43:53  INFO    HOTPATH on_tick: 945 calls, mean 652 us, p50 473 us, p99 2188 us, max 4890 us
+23:43:53  INFO    HOTPATH time between ticks: 944 calls, mean 509605 us, p50 509949 us, p99 519012 us, max 546135 us
+23:43:53  INFO    HOTPATH message handling: 6669 calls, mean 69 us, p50 34 us, p99 445 us, max 1093 us
+23:43:53  INFO    MSGS   38 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:43:53  INFO    FLASH  0 flashes seen, no orders sent on them
+23:43:53  INFO    LINK   home: 187 leader moves, 0 follower orders, 0 filled
+23:43:53  INFO    FINALE home: news 11, news orders 10, news traded 10, tell orders 9, tells 78, tells traded 9
+23:44:13  INFO    LINK   MSFT moved -8.9 bp: buy TSLA, echo +3.1 bp due in 4 ticks
+23:44:15  INFO    Session event: NEWS — GOOGL jumps on surprise profit and upbeat forecast
+23:44:15  INFO    EVENT  NEWS           GOOGL jumps on surprise profit and upbeat forecast
+23:44:15  INFO    NEWS   GOOGL positive, p=0.99 (news_v1, 0.6 ms): GOOGL jumps on surprise profit and upbeat forecast -> buy
+23:44:15  INFO    ORDER  buy  10 GOOGL @ 329.42 take (notional 3294.20) — news positive p=0.99: GOOGL jumps on surprise profit and upbeat forecast
+23:44:15  INFO    NEWS   GOOGL buy 10 order 1 ms after the headline
+23:44:15  DEBUG   Placed: buy 10 GOOGL @ 329.4200
+23:44:22  INFO    LINK   NFLX moved +18.5 bp: sell AMZN, echo -5.5 bp due in 8 ticks
+23:44:24  INFO    LINK   NFLX moved +14.9 bp: sell AMZN, echo -4.5 bp due in 8 ticks
+23:44:25  INFO    LINK   MSFT moved -18.1 bp: buy TSLA, echo +6.4 bp due in 4 ticks
+23:44:26  INFO    LINK   MSFT moved -15.4 bp: buy TSLA, echo +5.4 bp due in 4 ticks
+23:44:26  INFO    LINK   NFLX moved +13.2 bp: sell AMZN, echo -3.9 bp due in 8 ticks
+23:44:27  INFO    LINK   NFLX moved -18.0 bp: buy AMZN, echo +5.4 bp due in 8 ticks
+23:44:28  INFO    LINK   MSFT moved -12.9 bp: buy TSLA, echo +4.5 bp due in 4 ticks
+23:44:30  INFO    LINK   NFLX moved -4.0 bp: buy AMZN, echo +1.2 bp due in 8 ticks
+23:44:32  INFO    LINK   MSFT moved +6.3 bp: sell TSLA, echo -2.2 bp due in 4 ticks
+23:44:34  INFO    LINK   MSFT moved +5.1 bp: sell TSLA, echo -1.8 bp due in 4 ticks
+23:44:34  INFO    LINK   NFLX moved -4.9 bp: buy AMZN, echo +1.5 bp due in 8 ticks
+23:44:36  INFO    LINK   MSFT moved +5.0 bp: sell TSLA, echo -1.8 bp due in 4 ticks
+23:44:38  INFO    LINK   MSFT moved +4.4 bp: sell TSLA, echo -1.5 bp due in 4 ticks
+23:44:40  INFO    LINK   MSFT moved +3.5 bp: sell TSLA, echo -1.2 bp due in 4 ticks
+23:44:42  INFO    LINK   MSFT moved +3.9 bp: sell TSLA, echo -1.4 bp due in 4 ticks
+23:44:44  INFO    LINK   MSFT moved +3.3 bp: sell TSLA, echo -1.2 bp due in 4 ticks
+23:44:45  INFO    NEWS   NVDA done: 0 filled, 0 closed
+23:44:52  INFO    LINK   MSFT moved +4.3 bp: sell TSLA, echo -1.5 bp due in 4 ticks
+23:44:53  INFO    HOTPATH on_tick: 1063 calls, mean 650 us, p50 473 us, p99 2089 us, max 4890 us
+23:44:53  INFO    HOTPATH time between ticks: 1062 calls, mean 509575 us, p50 509915 us, p99 519012 us, max 546135 us
+23:44:53  INFO    HOTPATH message handling: 7492 calls, mean 69 us, p50 34 us, p99 443 us, max 1093 us
+23:44:53  INFO    MSGS   39 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:44:53  INFO    FLASH  0 flashes seen, no orders sent on them
+23:44:53  INFO    LINK   home: 205 leader moves, 0 follower orders, 0 filled
+23:44:53  INFO    FINALE home: news 12, news orders 11, news traded 11, tell orders 9, tells 91, tells traded 9
+23:44:55  INFO    Session event: NEWS — AMZN delivers upbeat forecast as consumer app demand improves
+23:44:55  INFO    EVENT  NEWS           AMZN delivers upbeat forecast as consumer app demand improves
+23:44:55  INFO    NEWS   AMZN positive, p=0.97 (news_v1, 0.8 ms): AMZN delivers upbeat forecast as consumer app demand improves -> buy
+23:44:55  INFO    ORDER  buy  10 AMZN @ 244.68 take (notional 2446.80) — news positive p=0.97: AMZN delivers upbeat forecast as consumer app demand improves
+23:44:55  INFO    NEWS   AMZN buy 10 order 1 ms after the headline
+23:44:55  DEBUG   Placed: buy 10 AMZN @ 244.6800
+23:44:56  INFO    LINK   MSFT moved +19.6 bp: sell TSLA, echo -6.9 bp due in 4 ticks
+23:44:58  INFO    LINK   MSFT moved +16.0 bp: sell TSLA, echo -5.6 bp due in 4 ticks
+23:45:00  INFO    LINK   MSFT moved +11.3 bp: sell TSLA, echo -4.0 bp due in 4 ticks
+23:45:01  INFO    LINK   MSFT moved -15.8 bp: buy TSLA, echo +5.5 bp due in 4 ticks
+23:45:02  INFO    LINK   MSFT moved -4.3 bp: buy TSLA, echo +1.5 bp due in 4 ticks
+23:45:04  INFO    LINK   MSFT moved -4.0 bp: buy TSLA, echo +1.4 bp due in 4 ticks
+23:45:10  INFO    LINK   MSFT moved -3.4 bp: buy TSLA, echo +1.2 bp due in 4 ticks
+23:45:14  INFO    TELL   AMD desk bought 5 (other side as the last tell): its block is due to sell, sell into it
+23:45:14  INFO    ORDER  sell 5 AMD @ 454.57 rest (notional 2272.85) — desk tell 5 (other side): block due, 479 ms
+23:45:14  DEBUG   Placed: sell 5 AMD @ 454.5700
+23:45:16  INFO    LINK   AMD moved -19.0 bp: sell GOOGL, echo -6.8 bp due in 6 ticks
+23:45:18  INFO    LINK   AMD moved -15.3 bp: sell GOOGL, echo -5.5 bp due in 6 ticks
+23:45:20  INFO    LINK   AMD moved -12.7 bp: sell GOOGL, echo -4.6 bp due in 6 ticks
+23:45:21  INFO    LINK   AMD moved +17.2 bp: buy GOOGL, echo +6.2 bp due in 6 ticks
+23:45:22  INFO    LINK   NFLX moved +16.9 bp: sell AMZN, echo -5.1 bp due in 8 ticks
+23:45:24  INFO    LINK   NFLX moved +13.5 bp: sell AMZN, echo -4.0 bp due in 8 ticks
+23:45:25  INFO    NEWS   NFLX done: 0 filled, 0 closed
+23:45:26  INFO    LINK   NFLX moved +11.6 bp: sell AMZN, echo -3.5 bp due in 8 ticks
+23:45:27  INFO    LINK   NFLX moved -16.4 bp: buy AMZN, echo +4.9 bp due in 8 ticks
+23:45:28  INFO    LINK   NFLX moved -6.4 bp: buy AMZN, echo +1.9 bp due in 8 ticks
+23:45:32  INFO    LINK   MSFT moved -12.2 bp: buy TSLA, echo +4.3 bp due in 4 ticks
+23:45:32  INFO    TELL   MSFT desk bought 3 (other side as the last tell): its block is due to buy, buy into it
+23:45:32  INFO    ORDER  buy  5 MSFT @ 458.25 rest (notional 2291.25) — desk tell 3 (other side): block due, 319 ms
+23:45:32  DEBUG   Placed: buy 5 MSFT @ 458.2500
+23:45:35  INFO    Session event: NEWS — NVIDIA delays earnings report, cites accounting review
+23:45:35  INFO    EVENT  NEWS           NVIDIA delays earnings report, cites accounting review
+23:45:35  INFO    NEWS   NVDA negative, p=0.98 (news_v1, 0.5 ms): NVIDIA delays earnings report, cites accounting review -> sell
+23:45:35  INFO    ORDER  sell 10 NVDA @ 203.30 take (notional 2033.00) — news negative p=0.98: NVIDIA delays earnings report, cites accounting review
+23:45:35  INFO    NEWS   NVDA sell 10 order 1 ms after the headline
+23:45:35  DEBUG   Placed: sell 10 NVDA @ 203.3000
+23:45:35  INFO    LINK   MSFT moved +18.3 bp: sell TSLA, echo -6.4 bp due in 4 ticks
+23:45:36  INFO    LINK   MSFT moved +15.5 bp: sell TSLA, echo -5.4 bp due in 4 ticks
+23:45:36  INFO    LINK   NFLX moved +14.7 bp: sell AMZN, echo -4.4 bp due in 8 ticks
+23:45:38  INFO    LINK   MSFT moved +12.9 bp: sell TSLA, echo -4.5 bp due in 4 ticks
+23:45:38  INFO    LINK   NFLX moved +13.6 bp: sell AMZN, echo -4.1 bp due in 8 ticks
+23:45:40  INFO    LINK   NFLX moved +12.3 bp: sell AMZN, echo -3.7 bp due in 8 ticks
+23:45:41  INFO    LINK   NFLX moved -15.2 bp: buy AMZN, echo +4.6 bp due in 8 ticks
+23:45:42  INFO    LINK   MSFT moved -4.9 bp: buy TSLA, echo +1.7 bp due in 4 ticks
+23:45:42  INFO    LINK   NFLX moved -7.4 bp: buy AMZN, echo +2.2 bp due in 8 ticks
+23:45:44  INFO    LINK   MSFT moved -5.8 bp: buy TSLA, echo +2.0 bp due in 4 ticks
+23:45:44  INFO    LINK   NFLX moved -6.6 bp: buy AMZN, echo +2.0 bp due in 8 ticks
+23:45:46  INFO    LINK   MSFT moved +13.3 bp: sell TSLA, echo -4.7 bp due in 4 ticks
+23:45:46  INFO    LINK   NFLX moved -4.5 bp: buy AMZN, echo +1.4 bp due in 8 ticks
+23:45:48  INFO    LINK   MSFT moved +11.4 bp: sell TSLA, echo -4.0 bp due in 4 ticks
+23:45:48  INFO    LINK   NFLX moved -5.6 bp: buy AMZN, echo +1.7 bp due in 8 ticks
+23:45:49  INFO    LINK   MSFT moved +3.1 bp: sell TSLA, echo -1.1 bp due in 4 ticks
+23:45:50  INFO    LINK   MSFT moved +10.8 bp: sell TSLA, echo -3.8 bp due in 4 ticks
+23:45:50  INFO    LINK   NFLX moved -4.7 bp: buy AMZN, echo +1.4 bp due in 8 ticks
+23:45:51  INFO    TELL   META desk bought 4 (same side as the last tell): its block is due to sell, sell into it
+23:45:51  INFO    ORDER  sell 5 META @ 525.06 rest (notional 2625.30) — desk tell 4 (same side): block due, 707 ms
+23:45:51  DEBUG   Placed: sell 5 META @ 525.0600
+23:45:51  INFO    LINK   MSFT moved -15.7 bp: buy TSLA, echo +5.5 bp due in 4 ticks
+23:45:52  INFO    LINK   MSFT moved -9.8 bp: buy TSLA, echo +3.4 bp due in 4 ticks
+23:45:52  INFO    LINK   NFLX moved -5.1 bp: buy AMZN, echo +1.5 bp due in 8 ticks
+23:45:53  INFO    HOTPATH on_tick: 1181 calls, mean 652 us, p50 476 us, p99 2162 us, max 4890 us
+23:45:53  INFO    HOTPATH time between ticks: 1180 calls, mean 509519 us, p50 509771 us, p99 518778 us, max 546135 us
+23:45:53  INFO    HOTPATH message handling: 8357 calls, mean 70 us, p50 35 us, p99 454 us, max 1093 us
+23:45:53  INFO    MSGS   44 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:45:53  INFO    FLASH  0 flashes seen, no orders sent on them
+23:45:53  INFO    LINK   home: 243 leader moves, 0 follower orders, 0 filled
+23:45:53  INFO    FINALE home: news 14, news orders 13, news traded 13, tell orders 12, tells 102, tells traded 12
+23:45:54  INFO    LINK   MSFT moved -7.2 bp: buy TSLA, echo +2.5 bp due in 4 ticks
+23:45:54  INFO    LINK   NFLX moved -5.1 bp: buy AMZN, echo +1.5 bp due in 8 ticks
+23:45:56  INFO    LINK   MSFT moved -7.2 bp: buy TSLA, echo +2.5 bp due in 4 ticks
+23:45:58  INFO    LINK   MSFT moved -5.3 bp: buy TSLA, echo +1.8 bp due in 4 ticks
+23:46:00  INFO    LINK   MSFT moved -4.9 bp: buy TSLA, echo +1.7 bp due in 4 ticks
+23:46:05  INFO    NEWS   TSLA done: 0 filled, 0 closed
+23:46:06  INFO    LINK   NFLX moved +18.0 bp: sell AMZN, echo -5.4 bp due in 8 ticks
+23:46:08  INFO    LINK   NFLX moved +15.1 bp: sell AMZN, echo -4.5 bp due in 8 ticks
+23:46:10  INFO    LINK   NFLX moved +12.0 bp: sell AMZN, echo -3.6 bp due in 8 ticks
+23:46:11  INFO    LINK   NFLX moved -16.7 bp: buy AMZN, echo +5.0 bp due in 8 ticks
+23:46:12  INFO    LINK   NFLX moved -5.5 bp: buy AMZN, echo +1.7 bp due in 8 ticks
+23:46:14  INFO    LINK   NFLX moved -4.9 bp: buy AMZN, echo +1.5 bp due in 8 ticks
+23:46:15  INFO    Session event: NEWS — Meta statement: no comment on market speculation
+23:46:15  INFO    EVENT  NEWS           Meta statement: no comment on market speculation
+23:46:15  INFO    NEWS   META neutral, p=0.96 (news_v1, 0.7 ms): Meta statement: no comment on market speculation -> no trade
+23:46:18  INFO    LINK   NFLX moved -4.9 bp: buy AMZN, echo +1.5 bp due in 8 ticks
+23:46:19  INFO    TELL   AAPL desk sold 5 (other side as the last tell): its block is due to buy, buy into it
+23:46:19  INFO    ORDER  buy  5 AAPL @ 291.72 rest (notional 1458.60) — desk tell 5 (other side): block due, 643 ms
+23:46:19  DEBUG   Placed: buy 5 AAPL @ 291.7200
+23:46:23  INFO    LINK   MSFT moved -18.2 bp: buy TSLA, echo +6.4 bp due in 4 ticks
+23:46:24  INFO    LINK   MSFT moved -16.3 bp: buy TSLA, echo +5.7 bp due in 4 ticks
+23:46:26  INFO    LINK   MSFT moved -10.8 bp: buy TSLA, echo +3.8 bp due in 4 ticks
+23:46:32  INFO    LINK   MSFT moved +4.4 bp: sell TSLA, echo -1.5 bp due in 4 ticks
+23:46:34  INFO    LINK   MSFT moved +3.8 bp: sell TSLA, echo -1.3 bp due in 4 ticks
+23:46:36  INFO    LINK   MSFT moved +3.7 bp: sell TSLA, echo -1.3 bp due in 4 ticks
+23:46:37  INFO    LINK   NFLX moved -19.0 bp: buy AMZN, echo +5.7 bp due in 8 ticks
+23:46:38  INFO    LINK   MSFT moved +3.3 bp: sell TSLA, echo -1.1 bp due in 4 ticks
+23:46:38  INFO    LINK   NFLX moved -19.7 bp: buy AMZN, echo +5.9 bp due in 8 ticks
+23:46:40  INFO    LINK   NFLX moved -14.7 bp: buy AMZN, echo +4.4 bp due in 8 ticks
+23:46:45  INFO    NEWS   GOOGL done: 0 filled, 0 closed
+23:46:47  INFO    LINK   NFLX moved -18.2 bp: buy AMZN, echo +5.4 bp due in 8 ticks
+23:46:48  INFO    LINK   NFLX moved -10.5 bp: buy AMZN, echo +3.2 bp due in 8 ticks
+23:46:50  INFO    LINK   NFLX moved -10.9 bp: buy AMZN, echo +3.3 bp due in 8 ticks
+23:46:52  INFO    LINK   MSFT moved +4.0 bp: sell TSLA, echo -1.4 bp due in 4 ticks
+23:46:53  INFO    HOTPATH on_tick: 1299 calls, mean 650 us, p50 481 us, p99 2162 us, max 4890 us
+23:46:53  INFO    HOTPATH time between ticks: 1298 calls, mean 509529 us, p50 509915 us, p99 518778 us, max 546135 us
+23:46:53  INFO    HOTPATH message handling: 9246 calls, mean 71 us, p50 35 us, p99 458 us, max 1093 us
+23:46:53  INFO    MSGS   45 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:46:53  INFO    FLASH  0 flashes seen, no orders sent on them
+23:46:53  INFO    LINK   home: 269 leader moves, 0 follower orders, 0 filled
+23:46:53  INFO    FINALE home: news 15, news orders 13, news traded 13, tell orders 13, tells 118, tells traded 13
+23:46:55  INFO    Session event: NEWS — Amazon operating income rises 14.0%, beating every estimate
+23:46:55  INFO    EVENT  NEWS           Amazon operating income rises 14.0%, beating every estimate
+23:46:55  INFO    NEWS   AMZN positive, p=0.96 (news_v1, 0.4 ms): Amazon operating income rises 14.0%, beating every estimate -> buy
+23:46:55  INFO    ORDER  buy  10 AMZN @ 245.40 take (notional 2454.00) — news positive p=0.96: Amazon operating income rises 14.0%, beating every estimate
+23:46:55  INFO    NEWS   AMZN buy 10 order 1 ms after the headline
+23:46:55  DEBUG   Placed: buy 10 AMZN @ 245.4000
+23:47:00  INFO    LINK   NFLX moved +4.0 bp: sell AMZN, echo -1.2 bp due in 8 ticks
+23:47:06  INFO    LINK   NFLX moved +4.2 bp: sell AMZN, echo -1.3 bp due in 8 ticks
+23:47:09  INFO    LINK   MSFT moved -18.3 bp: buy TSLA, echo +6.4 bp due in 4 ticks
+23:47:10  INFO    LINK   MSFT moved -16.6 bp: buy TSLA, echo +5.8 bp due in 4 ticks
+23:47:11  INFO    LINK   MSFT moved -3.0 bp: buy TSLA, echo +1.1 bp due in 4 ticks
+23:47:12  INFO    LINK   MSFT moved -12.6 bp: buy TSLA, echo +4.4 bp due in 4 ticks
+23:47:12  INFO    LINK   NFLX moved +4.1 bp: sell AMZN, echo -1.2 bp due in 8 ticks
+23:47:16  INFO    LINK   MSFT moved +6.6 bp: sell TSLA, echo -2.3 bp due in 4 ticks
+23:47:18  INFO    LINK   MSFT moved +5.6 bp: sell TSLA, echo -2.0 bp due in 4 ticks
+23:47:19  INFO    TELL   TSLA desk bought 6 (same side as the last tell): its block is due to buy, buy into it
+23:47:19  INFO    ORDER  buy  5 TSLA @ 346.04 rest (notional 1730.20) — desk tell 6 (same side): block due, 352 ms
+23:47:19  DEBUG   Placed: buy 5 TSLA @ 346.0400
+23:47:20  INFO    LINK   MSFT moved +5.0 bp: sell TSLA, echo -1.8 bp due in 4 ticks
+23:47:24  INFO    LINK   MSFT moved +4.3 bp: sell TSLA, echo -1.5 bp due in 4 ticks
+23:47:26  INFO    LINK   MSFT moved +3.4 bp: sell TSLA, echo -1.2 bp due in 4 ticks
+23:47:32  INFO    LINK   MSFT moved +3.7 bp: sell TSLA, echo -1.3 bp due in 4 ticks
+23:47:35  INFO    Session event: NEWS — NVIDIA appoints 6 new independent directors
+23:47:35  INFO    EVENT  NEWS           NVIDIA appoints 6 new independent directors
+23:47:35  INFO    NEWS   NVDA neutral, p=0.95 (news_v1, 0.5 ms): NVIDIA appoints 6 new independent directors -> no trade
+23:47:39  INFO    TELL   MSFT desk bought 5 (other side as the last tell): its block is due to sell, sell into it
+23:47:39  INFO    ORDER  sell 5 MSFT @ 459.27 rest (notional 2296.35) — desk tell 5 (other side): block due, 713 ms
+23:47:39  DEBUG   Placed: sell 5 MSFT @ 459.2700
+23:47:43  INFO    LINK   AMD moved -17.0 bp: sell GOOGL, echo -6.1 bp due in 6 ticks
+23:47:43  INFO    LINK   MSFT moved -18.4 bp: buy TSLA, echo +6.4 bp due in 4 ticks
+23:47:44  INFO    LINK   AMD moved -15.6 bp: sell GOOGL, echo -5.6 bp due in 6 ticks
+23:47:44  INFO    LINK   MSFT moved -15.1 bp: buy TSLA, echo +5.3 bp due in 4 ticks
+23:47:46  INFO    LINK   MSFT moved -6.7 bp: buy TSLA, echo +2.3 bp due in 4 ticks
+23:47:47  INFO    LINK   MSFT moved -6.2 bp: buy TSLA, echo +2.2 bp due in 4 ticks
+23:47:48  INFO    LINK   MSFT moved +7.2 bp: sell TSLA, echo -2.5 bp due in 4 ticks
+23:47:50  INFO    LINK   MSFT moved +6.4 bp: sell TSLA, echo -2.2 bp due in 4 ticks
+23:47:50  INFO    TELL   AAPL desk sold 4 (same side as the last tell): its block is due to buy, buy into it
+23:47:50  INFO    TELL   NFLX desk bought 5 (other side as the last tell): its block is due to sell, sell into it
+23:47:50  INFO    ORDER  buy  5 AAPL @ 291.54 rest (notional 1457.70) — desk tell 4 (same side): block due, 421 ms
+23:47:50  DEBUG   Placed: buy 5 AAPL @ 291.5400
+23:47:51  INFO    ORDER  sell 5 NFLX @ 75.06 rest (notional 375.30) — desk tell 5 (other side): block due, 935 ms
+23:47:51  DEBUG   Placed: sell 5 NFLX @ 75.0600
+23:47:52  INFO    LINK   MSFT moved +3.5 bp: sell TSLA, echo -1.2 bp due in 4 ticks
+23:47:53  INFO    LINK   NFLX moved -17.8 bp: buy AMZN, echo +5.3 bp due in 8 ticks
+23:47:54  INFO    HOTPATH on_tick: 1417 calls, mean 654 us, p50 479 us, p99 2188 us, max 4890 us
+23:47:54  INFO    HOTPATH time between ticks: 1416 calls, mean 509521 us, p50 509915 us, p99 518778 us, max 546135 us
+23:47:54  INFO    HOTPATH message handling: 10124 calls, mean 71 us, p50 36 us, p99 452 us, max 1215 us
+23:47:54  INFO    MSGS   50 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:47:54  INFO    FLASH  0 flashes seen, no orders sent on them
+23:47:54  INFO    LINK   home: 292 leader moves, 0 follower orders, 0 filled
+23:47:54  INFO    FINALE home: news 17, news orders 14, news traded 14, tell orders 17, tells 131, tells traded 17
+23:47:54  INFO    LINK   MSFT moved +5.1 bp: sell TSLA, echo -1.8 bp due in 4 ticks
+23:47:54  INFO    LINK   NFLX moved -16.2 bp: buy AMZN, echo +4.9 bp due in 8 ticks
+23:47:56  INFO    LINK   MSFT moved +4.4 bp: sell TSLA, echo -1.6 bp due in 4 ticks
+23:47:56  INFO    LINK   NFLX moved -13.1 bp: buy AMZN, echo +3.9 bp due in 8 ticks
+23:47:58  INFO    LINK   MSFT moved +3.0 bp: sell TSLA, echo -1.1 bp due in 4 ticks
+23:48:05  INFO    NEWS   NVDA done: 0 filled, 0 closed
+23:48:15  INFO    Session event: NEWS — NVIDIA returns to growth, beating estimates
+23:48:15  INFO    EVENT  NEWS           NVIDIA returns to growth, beating estimates
+23:48:15  INFO    NEWS   NVDA positive, p=0.98 (news_v1, 0.4 ms): NVIDIA returns to growth, beating estimates -> buy
+23:48:15  INFO    ORDER  buy  10 NVDA @ 222.56 take (notional 2225.60) — news positive p=0.98: NVIDIA returns to growth, beating estimates
+23:48:15  INFO    NEWS   NVDA buy 10 order 1 ms after the headline
+23:48:15  DEBUG   Placed: buy 10 NVDA @ 222.5600
+23:48:20  INFO    TELL   AMD desk bought 6 (same side as the last tell): its block is due to buy, buy into it
+23:48:20  INFO    ORDER  buy  5 AMD @ 453.64 rest (notional 2268.20) — desk tell 6 (same side): block due, 483 ms
+23:48:20  DEBUG   Placed: buy 5 AMD @ 453.6400
+23:48:22  INFO    LINK   AMD moved +19.1 bp: buy GOOGL, echo +6.9 bp due in 6 ticks
+23:48:24  INFO    LINK   AMD moved +14.3 bp: buy GOOGL, echo +5.2 bp due in 6 ticks
+23:48:26  INFO    LINK   AMD moved +13.7 bp: buy GOOGL, echo +4.9 bp due in 6 ticks
+23:48:27  INFO    LINK   AMD moved -18.1 bp: sell GOOGL, echo -6.5 bp due in 6 ticks
+23:48:28  INFO    LINK   MSFT moved -18.6 bp: buy TSLA, echo +6.5 bp due in 4 ticks
+23:48:30  INFO    LINK   MSFT moved -15.3 bp: buy TSLA, echo +5.4 bp due in 4 ticks
+23:48:32  INFO    LINK   MSFT moved -15.4 bp: buy TSLA, echo +5.4 bp due in 4 ticks
+23:48:33  INFO    LINK   MSFT moved +15.6 bp: sell TSLA, echo -5.5 bp due in 4 ticks
+23:48:34  INFO    LINK   MSFT moved +4.7 bp: sell TSLA, echo -1.6 bp due in 4 ticks
+23:48:36  INFO    LINK   MSFT moved +4.2 bp: sell TSLA, echo -1.5 bp due in 4 ticks
+23:48:38  INFO    LINK   MSFT moved +3.6 bp: sell TSLA, echo -1.3 bp due in 4 ticks
+23:48:44  INFO    TELL   AMD desk sold 3 (other side as the last tell): its block is due to sell, sell into it
+23:48:44  INFO    ORDER  sell 5 AMD @ 454.54 rest (notional 2272.70) — desk tell 3 (other side): block due, 449 ms
+23:48:44  DEBUG   Placed: sell 5 AMD @ 454.5400
+23:48:46  INFO    LINK   AMD moved -21.6 bp: sell GOOGL, echo -7.8 bp due in 6 ticks
+23:48:48  INFO    LINK   AMD moved -19.0 bp: sell GOOGL, echo -6.8 bp due in 6 ticks
+23:48:49  INFO    TELL   GOOGL desk sold 5 (other side as the last tell): its block is due to buy, buy into it
+23:48:49  INFO    ORDER  buy  5 GOOGL @ 326.40 rest (notional 1632.00) — desk tell 5 (other side): block due, 599 ms
+23:48:49  DEBUG   Placed: buy 5 GOOGL @ 326.4000
+23:48:50  INFO    LINK   AMD moved -15.0 bp: sell GOOGL, echo -5.4 bp due in 6 ticks
+23:48:51  INFO    LINK   AMD moved +15.4 bp: buy GOOGL, echo +5.5 bp due in 6 ticks
+23:48:53  INFO    LINK   NFLX moved -17.8 bp: buy AMZN, echo +5.3 bp due in 8 ticks
+23:48:54  INFO    HOTPATH on_tick: 1535 calls, mean 652 us, p50 481 us, p99 2162 us, max 4890 us
+23:48:54  INFO    HOTPATH time between ticks: 1534 calls, mean 509582 us, p50 510020 us, p99 518786 us, max 546135 us
+23:48:54  INFO    HOTPATH message handling: 10980 calls, mean 71 us, p50 38 us, p99 488 us, max 1215 us
+23:48:54  INFO    MSGS   54 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:48:54  INFO    FLASH  0 flashes seen, no orders sent on them
+23:48:54  INFO    LINK   home: 313 leader moves, 0 follower orders, 0 filled
+23:48:54  INFO    FINALE home: news 18, news orders 15, news traded 15, tell orders 20, tells 144, tells traded 20
+23:48:54  INFO    LINK   MSFT moved -16.6 bp: buy TSLA, echo +5.8 bp due in 4 ticks
+23:48:54  INFO    LINK   NFLX moved -15.2 bp: buy AMZN, echo +4.6 bp due in 8 ticks
+23:48:55  INFO    Session event: NEWS — Amazon Q2: revenue $36.9B vs $34.0B expected, EPS $0.56 misses
+23:48:55  INFO    EVENT  NEWS           Amazon Q2: revenue $36.9B vs $34.0B expected, EPS $0.56 misses
+23:48:55  INFO    NEWS   AMZN negative, p=0.97 (news_v1, 0.9 ms): Amazon Q2: revenue $36.9B vs $34.0B expected, EPS $0.56 misses -> sell
+23:48:55  INFO    ORDER  sell 10 AMZN @ 244.58 take (notional 2445.80) — news negative p=0.97: Amazon Q2: revenue $36.9B vs $34.0B expected, EPS $0.56 misses
+23:48:55  INFO    NEWS   AMZN sell 10 order 1 ms after the headline
+23:48:55  DEBUG   Placed: sell 10 AMZN @ 244.5800
+23:48:56  INFO    LINK   MSFT moved -14.6 bp: buy TSLA, echo +5.1 bp due in 4 ticks
+23:48:56  INFO    LINK   NFLX moved -9.9 bp: buy AMZN, echo +3.0 bp due in 8 ticks
+23:48:58  INFO    LINK   MSFT moved -11.9 bp: buy TSLA, echo +4.2 bp due in 4 ticks
+23:48:59  INFO    LINK   MSFT moved +17.4 bp: sell TSLA, echo -6.1 bp due in 4 ticks
+23:49:00  INFO    LINK   MSFT moved +5.8 bp: sell TSLA, echo -2.0 bp due in 4 ticks
+23:49:02  INFO    LINK   MSFT moved +4.9 bp: sell TSLA, echo -1.7 bp due in 4 ticks
+23:49:04  INFO    LINK   MSFT moved +4.7 bp: sell TSLA, echo -1.7 bp due in 4 ticks
+23:49:06  INFO    LINK   MSFT moved +6.2 bp: sell TSLA, echo -2.2 bp due in 4 ticks
+23:49:06  INFO    LINK   NFLX moved +5.4 bp: sell AMZN, echo -1.6 bp due in 8 ticks
+23:49:08  INFO    LINK   AMD moved +20.6 bp: buy GOOGL, echo +7.4 bp due in 6 ticks
+23:49:08  INFO    LINK   MSFT moved +4.9 bp: sell TSLA, echo -1.7 bp due in 4 ticks
+23:49:08  INFO    LINK   NFLX moved +6.1 bp: sell AMZN, echo -1.8 bp due in 8 ticks
+23:49:10  INFO    LINK   AMD moved +13.7 bp: buy GOOGL, echo +4.9 bp due in 6 ticks
+23:49:10  INFO    LINK   MSFT moved +4.3 bp: sell TSLA, echo -1.5 bp due in 4 ticks
+23:49:10  INFO    LINK   NFLX moved +5.7 bp: sell AMZN, echo -1.7 bp due in 8 ticks
+23:49:12  INFO    LINK   AMD moved +15.3 bp: buy GOOGL, echo +5.5 bp due in 6 ticks
+23:49:12  INFO    LINK   MSFT moved +5.3 bp: sell TSLA, echo -1.9 bp due in 4 ticks
+23:49:12  INFO    LINK   NFLX moved +5.6 bp: sell AMZN, echo -1.7 bp due in 8 ticks
+23:49:13  INFO    LINK   AMD moved -15.8 bp: sell GOOGL, echo -5.7 bp due in 6 ticks
+23:49:14  INFO    LINK   NFLX moved +22.4 bp: sell AMZN, echo -6.7 bp due in 8 ticks
+23:49:15  INFO    LINK   MSFT moved -17.7 bp: buy TSLA, echo +6.2 bp due in 4 ticks
+23:49:16  INFO    TELL   AAPL desk sold 3 (other side as the last tell): its block is due to sell, sell into it
+23:49:16  INFO    ORDER  sell 5 AAPL @ 292.54 rest (notional 1462.70) — desk tell 3 (other side): block due, 533 ms
+23:49:16  DEBUG   Placed: sell 5 AAPL @ 292.5400
+23:49:16  INFO    LINK   MSFT moved -13.4 bp: buy TSLA, echo +4.7 bp due in 4 ticks
+23:49:16  INFO    LINK   NFLX moved +15.7 bp: sell AMZN, echo -4.7 bp due in 8 ticks
+23:49:18  INFO    LINK   MSFT moved -12.0 bp: buy TSLA, echo +4.2 bp due in 4 ticks
+23:49:18  INFO    LINK   NFLX moved +17.2 bp: sell AMZN, echo -5.2 bp due in 8 ticks
+23:49:19  INFO    LINK   NFLX moved -18.5 bp: buy AMZN, echo +5.5 bp due in 8 ticks
+23:49:24  INFO    LINK   MSFT moved +6.8 bp: sell TSLA, echo -2.4 bp due in 4 ticks
+23:49:26  INFO    LINK   MSFT moved +6.0 bp: sell TSLA, echo -2.1 bp due in 4 ticks
+23:49:28  INFO    LINK   MSFT moved +4.8 bp: sell TSLA, echo -1.7 bp due in 4 ticks
+23:49:30  INFO    LINK   MSFT moved +4.4 bp: sell TSLA, echo -1.5 bp due in 4 ticks
+23:49:32  INFO    LINK   MSFT moved +3.5 bp: sell TSLA, echo -1.2 bp due in 4 ticks
+23:49:35  INFO    Session event: NEWS — Microsoft suffers data breach affecting 7 million users
+23:49:35  INFO    EVENT  NEWS           Microsoft suffers data breach affecting 7 million users
+23:49:35  INFO    NEWS   MSFT negative, p=0.99 (news_v1, 0.7 ms): Microsoft suffers data breach affecting 7 million users -> sell
+23:49:35  INFO    ORDER  sell 10 MSFT @ 457.76 take (notional 4577.60) — news negative p=0.99: Microsoft suffers data breach affecting 7 million users
+23:49:35  INFO    NEWS   MSFT sell 10 order 1 ms after the headline
+23:49:35  DEBUG   Placed: sell 10 MSFT @ 457.7600
+23:49:35  INFO    TELL   GOOGL desk bought 6 (same side as the last tell): its block is due to buy, buy into it
+23:49:35  INFO    ORDER  buy  5 GOOGL @ 326.55 rest (notional 1632.75) — desk tell 6 (same side): block due, 427 ms
+23:49:35  DEBUG   Placed: buy 5 GOOGL @ 326.5500
+23:49:52  INFO    LINK   NFLX moved -4.4 bp: buy AMZN, echo +1.3 bp due in 8 ticks
+23:49:53  INFO    ORDER  buy  5 AAPL @ 291.54 rest (notional 1457.70) — mid 291.73 / mean 293.23, z -2.54
+23:49:53  DEBUG   Placed: buy 5 AAPL @ 291.5400
+23:49:54  INFO    HOTPATH on_tick: 1653 calls, mean 651 us, p50 481 us, p99 2089 us, max 4890 us
+23:49:54  INFO    HOTPATH time between ticks: 1652 calls, mean 509531 us, p50 509948 us, p99 518890 us, max 546135 us
+23:49:54  INFO    HOTPATH message handling: 11901 calls, mean 72 us, p50 38 us, p99 504 us, max 2316 us
+23:49:54  INFO    MSGS   59 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:49:54  INFO    FLASH  0 flashes seen, no orders sent on them
+23:49:54  INFO    LINK   home: 347 leader moves, 0 follower orders, 0 filled
+23:49:54  INFO    FINALE home: news 20, news orders 17, news traded 17, tell orders 22, tells 153, tells traded 22
+23:50:02  INFO    TELL   AAPL desk sold 4 (same side as the last tell): its block is due to buy, buy into it
+23:50:02  INFO    ORDER  buy  5 AAPL @ 291.50 rest (notional 1457.50) — desk tell 4 (same side): block due, 402 ms
+23:50:02  DEBUG   Placed: buy 5 AAPL @ 291.5000
+23:50:04  INFO    LINK   MSFT moved +16.4 bp: sell TSLA, echo -5.7 bp due in 4 ticks
+23:50:06  INFO    LINK   MSFT moved +14.5 bp: sell TSLA, echo -5.1 bp due in 4 ticks
+23:50:07  INFO    LINK   NFLX moved +18.7 bp: sell AMZN, echo -5.6 bp due in 8 ticks
+23:50:08  INFO    LINK   MSFT moved +12.0 bp: sell TSLA, echo -4.2 bp due in 4 ticks
+23:50:08  INFO    LINK   NFLX moved +15.3 bp: sell AMZN, echo -4.6 bp due in 8 ticks
+23:50:09  INFO    LINK   MSFT moved -15.7 bp: buy TSLA, echo +5.5 bp due in 4 ticks
+23:50:10  INFO    LINK   MSFT moved -5.8 bp: buy TSLA, echo +2.0 bp due in 4 ticks
+23:50:10  INFO    LINK   NFLX moved +15.2 bp: sell AMZN, echo -4.6 bp due in 8 ticks
+23:50:12  INFO    LINK   MSFT moved -4.9 bp: buy TSLA, echo +1.7 bp due in 4 ticks
+23:50:14  INFO    LINK   MSFT moved -4.9 bp: buy TSLA, echo +1.7 bp due in 4 ticks
+23:50:16  INFO    LINK   MSFT moved -4.3 bp: buy TSLA, echo +1.5 bp due in 4 ticks
+23:50:25  INFO    LINK   AMD moved +18.6 bp: buy GOOGL, echo +6.7 bp due in 6 ticks
+23:50:26  INFO    LINK   AMD moved +16.6 bp: buy GOOGL, echo +6.0 bp due in 6 ticks
+23:50:28  INFO    LINK   AMD moved +16.6 bp: buy GOOGL, echo +6.0 bp due in 6 ticks
+23:50:32  INFO    LINK   MSFT moved -4.0 bp: buy TSLA, echo +1.4 bp due in 4 ticks
+23:50:36  INFO    LINK   AMD moved +15.9 bp: buy GOOGL, echo +5.7 bp due in 6 ticks
+23:50:38  INFO    LINK   AMD moved +13.3 bp: buy GOOGL, echo +4.8 bp due in 6 ticks
+23:50:40  INFO    LINK   AMD moved +10.8 bp: buy GOOGL, echo +3.9 bp due in 6 ticks
+23:50:41  INFO    LINK   AMD moved -15.0 bp: sell GOOGL, echo -5.4 bp due in 6 ticks
+23:50:45  INFO    NEWS   NVDA done: 0 filled, 0 closed
+23:50:53  INFO    TELL   NFLX desk bought 3 (other side as the last tell): its block is due to buy, buy into it
+23:50:53  INFO    ORDER  buy  5 NFLX @ 75.11 rest (notional 375.55) — desk tell 3 (other side): block due, 370 ms
+23:50:53  DEBUG   Placed: buy 5 NFLX @ 75.1100
+23:50:54  INFO    HOTPATH on_tick: 1771 calls, mean 656 us, p50 486 us, p99 2188 us, max 4890 us
+23:50:54  INFO    HOTPATH time between ticks: 1770 calls, mean 509537 us, p50 509986 us, p99 519012 us, max 546135 us
+23:50:54  INFO    HOTPATH message handling: 12777 calls, mean 72 us, p50 37 us, p99 488 us, max 2316 us
+23:50:54  INFO    MSGS   61 orders, 0 cancels, 0 RATE_LIMITED (0.0% of messages, graded limit 5%); cancel fees 0 cancels x $0.05 = $0.00 (0 of them lost the race to a fill)
+23:50:54  INFO    FLASH  0 flashes seen, no orders sent on them
+23:50:54  INFO    LINK   home: 366 leader moves, 0 follower orders, 0 filled
+23:50:54  INFO    FINALE home: news 20, news orders 17, news traded 17, tell orders 24, tells 169, tells traded 24

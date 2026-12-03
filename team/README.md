@@ -8,6 +8,124 @@ Budget invested: $1,000,000, across three seats:
 | `midway_traders_trader_2` | $300,000 | mean reversion + event fade | `make meanrev`  |
 | `midway_traders_broker`   | $400,000 | market maker                | `make broker`   |
 
+## Finale checklist — Thursday December 3
+
+The block is **Thursday Dec 3, 13:00–16:00 Chicago (CST)**. The venue switches
+to week 10 at 13:00:20, opens at 13:10:00 with a 15-tick cross, and tick 0 is
+13:10:15 (one tick a second). It ends at 16:00 on a 12-tick closing cross.
+
+| Time     | Tick  | Event                      |
+| -------- | ----- | -------------------------- |
+| 13:25:15 | t900  | AAPL earnings              |
+| 13:50:15 | t2400 | econ print                 |
+| 14:10:15 | t3600 | TSLA earnings              |
+| 14:33:35 | t5000 | MSFT dividend              |
+| 15:10:15 | t7200 | NVDA earnings              |
+| 15:30:15 | t8400 | econ print                 |
+| 15:48:35 | t9500 | AAPL dividend              |
+
+| Requirement | How the seats meet it |
+| --- | --- |
+| Connected ≥ 80% of the three hours, no liquidation, limits respected | Reconnect with backoff, as before. A kill-switch trip on dropped connections (6 in 5 min on one link) now clears after 2 minutes with no new drop (`team/risk.py`), so a venue that restarts a few times does not end the block. The human, reject-budget and hard-loss trips still never clear. A `MARGIN_CALL` or `LIQUIDATION` event stops new positions for the rest of the session. |
+| Futures: within margin, or deliberately flat | Flat. ARENA-10 is listed as a non-equity, so every seat marks it untradeable on its first book and never orders it; the broker does not quote it. |
+| Desk tells: ≥ 50 scored, ≥ 65% in the rule's direction | `team/desk.py`. Each confirmed tell of size 3–6 with a block due rests an order at the touch on the block's side within 0.3 s (the block starts 3 ticks later). Every tell, traded or not, quiets the name for 10 s: no other order of the seat's goes out there, and the broker stops quoting it, so the team's net order side in those ticks is the call. |
+| News: ≥ 65% right on ≥ 20 directional headlines, < 40% of neutral ones traded | `team/news.py`. Each `NEWS` headline is read in about 0.2 ms and a directional one is traded from the event handler: 10 shares across the spread where taking costs 25 bp or less, otherwise a small order at the touch. The position is closed 90 s later. Every headline, neutral or not, quiets the name for 90 s for the seat and the broker, and no tell is traded there meanwhile: a tell order would count as trading the headline. |
+
+The week 8 link orders are **off** (`LINK_ORDERS=1` turns them back on). The
+finale does not grade them, and in the rehearsal below a link order landing in
+the ticks after a tell was scored as a call on it.
+
+**The desk's rule** (week 9 history, 200 sessions, 1.4 million desk prints;
+`python scripts/desk_tells.py ../data/week09_history`, 10 s). A tell is one
+desk print of 8 shares or fewer with no other desk print in the name in the 3
+ticks before it. When a block follows, it starts exactly 3 ticks later: one
+print a tick at a constant 12–20 shares for about 5 ticks, then the desk
+works back to flat at mixed sizes. That unwinding is why the mark is the wrong
+label (the starter's warning). The block's side depends on the tell's size
+and on whether the previous tell in the name was on the same side:
+
+| Tell size | Previous tell on the same side | On the other side, or no previous tell |
+| --- | --- | --- |
+| 1, 8 | block the same way | block the other way |
+| 2, 7 | the other way | the same way |
+| 3 | no block | the same way |
+| 4 | the other way | no block |
+| 5 | no block | the other way |
+| 6 | the same way | no block |
+
+Learnt on sessions 0–139 and tested on 140–199, the table calls 77% of the
+blocks right overall and **85% on sizes 3–6** (6,343 test tells, about 106 a
+session); following or fading the tell scores 50%. When it says no block
+comes, none does 85% of the time. Momentum, the book, the desk's inventory,
+time and a gradient-boosted model on 12 features add nothing to it. Sizes 1,
+2, 7 and 8 (74%) are not traded. Replaying every desk print through
+`DeskWatch`, the code the seats run, finds the same 101,060 tells with the
+same calls.
+
+Each tell order rests at the touch, so it costs nothing if the call is right:
+the price runs away from it and it is cancelled after 10 s. It fills mostly
+when the call is wrong. Those shares are offered back at the touch once the
+name is quiet, after the desk has worked back to flat. Crossing the 16 bp
+spread on every tell would lose more than the move pays. A venue that charges
+makers gets 1 share a tell.
+
+**The headline model** (`python scripts/train_news.py ../finale_headlines_practice.csv`).
+TF-IDF on words and on characters inside words, then a logistic regression,
+trained on the 1,000 practice headlines and saved as plain numbers
+(`models/news_v1.json`), so the seats score it in plain Python without
+scikit-learn. A headline whose top class is under 50% is treated as neutral.
+In 5-fold cross-validation it called 99.7% of the directional headlines it
+traded the right way and traded 1 of the 212 neutral ones. The course demo's
+word list, which is the fallback if the file is missing, called 91% right and
+traded 8.5% of the neutral ones.
+
+**Rehearsal, Dec 2** (`python scripts/finale_rehearsal.py --history
+../data/week09_history --headlines ../finale_headlines_practice.csv --session
+170`, 15 minutes). No recording of a finale venue exists, so the script builds
+one from a test session of the week 9 history: 900 ticks at one a second with
+its books and every print, plus a practice headline as a `NEWS` event every
+40 ticks. Both trader seats ran on it as they do live, and their journals
+(`results/finale/rehearsal/`) were scored the way the finale page describes:
+
+| | Result |
+| --- | --- |
+| Directional headlines, net order side right | 17 of 17, the order out a median 0.9 ms after the headline |
+| Neutral headlines traded | 0 of 3 |
+| Tells with a block that got a view from our orders | 18, and 15 of those (83%) on the block's side |
+| Where the views came from | tell orders 24, headline orders 5, nothing else |
+| Tell orders | 48 (24 a seat), so about 290 a seat over the three hours |
+| Rejects, tracebacks | none |
+
+The first run, on session 150, traded 3 of 7 neutral headlines: two were tell
+orders in a name whose headline was still playing out, which is why tells now
+wait out a headline. (The third was the next headline in the same name 40 s
+later; the scoring now ends a headline's window at the next one.) That run
+also showed link orders in the tells' ticks, which is why they are off.
+
+**Before the block** (from 12:30):
+
+1. `git pull`, then `pytest tests/ -q` (all green).
+2. Check `/api/venues` for the venues that are up and their fees. Headlines
+   differ from venue to venue, and each seat reads and trades the headlines
+   and tells of every venue it is connected to, on that venue.
+3. Start the seats by 12:55, the same way as Week 8: team venues first, the
+   house last.
+
+       make momentum EXCHANGE_URLS=$T1,$H LINK_FEED_URL=$H
+       make meanrev  EXCHANGE_URLS=$T2,$H LINK_FEED_URL=$H
+       make broker   EXCHANGE_URLS=$T
+
+   If the team venues are not running, use the house alone:
+   `make momentum EXCHANGE_URLS=$H LINK_FEED_URL=$H` and the same for
+   `meanrev`; leave the broker off.
+4. Each trader logs `NEWS   headline model: news_v1` on start. If it says
+   `missing`, the word list is deciding: check that `models/news_v1.json` is
+   there.
+5. During the block, watch for `TELL` and `NEWS` lines in each seat's log, and
+   `python scripts/monitor.py "logs/*.jsonl"`. At the close each seat logs a
+   `FINALE` line per venue: tells seen, traded and ordered, headlines seen and
+   traded.
+
 ## Week 8 checklist — Friday November 20
 
 The graded block is **Friday Nov 20, 15:30–16:30 Chicago (CST)**:
@@ -417,6 +535,10 @@ Every seat logs to `logs/<seat>_<timestamp>.log` as well as the terminal.
 | `QUOTA  RATE_LIMITED ...`                     | Over the team's 8 messages a tick. The seat pauses one tick; it is not a reject.      |
 | `HOTPATH ...` (once a minute)                 | Time per tick and per venue message (mean, p50, p99, max), and the gap between ticks. |
 | `MSGS   ...` (once a minute)                  | Orders, cancels, quota rejections (graded under 5%) and the cancellation-fee bill.    |
+| `TELL   AAPL desk bought 3 (...)`             | A confirmed house desk tell with a block due, and the side the seat takes.            |
+| `NEWS   AAPL positive, p=0.97 ...`            | A headline, the model's call and confidence, and the order (or `no trade`).            |
+| `FINALE ...` (at the close)                   | Per venue: tells seen, traded and ordered; headlines seen and traded.                  |
+| `KILL   ... cleared`                          | A trip on dropped connections cleared after 2 minutes with no new drop.               |
 
 To count rejects for a seat after the block:
 
@@ -493,6 +615,8 @@ orders for the rest of the session.
 | `base_trader.py`           | What both trader seats share: the event layer, the reaction bid, the stop-loss, the starter order, maker quoting, the ORCA bid (`on_ipo`) and the order gate.                                             |
 | `events.py`                | Event plans: the edge-versus-fee check and the price levels.                                                                                                                                              |
 | `flash.py`                 | Week-7 flashes: reading the `FLASH` event, the entry and exit prices, the plan and the reaction log.                                                                                                     |
+| `desk.py`                  | The finale's house desk tells: finding them in the prints (`DeskWatch`) and the rule table for where the block goes.                                                                                    |
+| `news.py`                  | The finale's headlines: the saved model (`models/news_v1.json`) scored in plain Python, with the course word list as the fallback.                                                                     |
 | `rolling.py`               | O(1) rolling mean / standard deviation and high / low, fed by every book update.                                                                                                                         |
 | `hotpath.py`               | The once-a-minute `HOTPATH` and `MSGS` log lines: time per tick and per message, messages sent, quota rejections, cancel bill.                                                                          |
 | `venue.py`                 | Own-order tracking (`OwnOrders`), and `TeamBot`, which routes acks, rejects and cancels to the trader.                                                                                                    |

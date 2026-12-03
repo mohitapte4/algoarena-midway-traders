@@ -1,0 +1,166 @@
+{
+ "tells": {
+  "tells_on_tape": 169,
+  "with_a_view": 29,
+  "view_on_a_tell_with_a_block": 18,
+  "right": 0.8333333333333334,
+  "view_matches_rule": 0.8620689655172413,
+  "views_from": {
+   "tell": 24,
+   "news entry": 5
+  }
+ },
+ "news": {
+  "headlines": 20,
+  "directional": 17,
+  "directional_right": 1.0,
+  "neutral": 3,
+  "neutral_traded": 0.0,
+  "reaction_ms_median": 0.8653500000000001
+ },
+ "tell_orders": 48,
+ "headline_rows": [
+  {
+   "id": "h00261",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00994",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00081",
+   "tone": "neutral",
+   "net": 0,
+   "orders": 0,
+   "right": false
+  },
+  {
+   "id": "h00390",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00896",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00637",
+   "tone": "positive",
+   "net": 20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00108",
+   "tone": "positive",
+   "net": 20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00449",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00589",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00292",
+   "tone": "positive",
+   "net": 20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00695",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00992",
+   "tone": "positive",
+   "net": 20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00558",
+   "tone": "positive",
+   "net": 20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00998",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00564",
+   "tone": "neutral",
+   "net": 0,
+   "orders": 0,
+   "right": false
+  },
+  {
+   "id": "h00874",
+   "tone": "positive",
+   "net": 20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00613",
+   "tone": "neutral",
+   "net": 0,
+   "orders": 0,
+   "right": false
+  },
+  {
+   "id": "h00802",
+   "tone": "positive",
+   "net": 20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00586",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  },
+  {
+   "id": "h00192",
+   "tone": "negative",
+   "net": -20,
+   "orders": 2,
+   "right": true
+  }
+ ],
+ "session": 170,
+ "ticks": 900
+}
