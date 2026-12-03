@@ -389,6 +389,19 @@ Part A is scored for each seat from the session recording.
 
 ## What to look for in the logs
 
+Every seat also writes a machine-readable journal next to its text log,
+`logs/<seat>_<timestamp>.jsonl` (`team/journal.py`): one JSON line per order,
+fill, cancel, reject, broker requote, IPO bid and session event, with the
+numbers behind each decision and the risk state, plus a state line every 10 s.
+During a session, watch every seat's health from it:
+
+    python scripts/monitor.py "logs/*.jsonl"                 # live table
+    python scripts/monitor.py "logs/*.jsonl" --at 15:52:18   # what each seat did then
+    python scripts/monitor.py "logs/*.jsonl" --png view.png  # a picture of the session
+
+A row turns red when its seat stops writing (it has stopped running) or is
+halted, killed or stopped.
+
 Every seat logs to `logs/<seat>_<timestamp>.log` as well as the terminal.
 
 | Log line                                      | Meaning                                                                               |

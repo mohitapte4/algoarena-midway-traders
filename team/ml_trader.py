@@ -186,6 +186,8 @@ class MLTrader(BaseTrader):
             import numpy as np
             proba = self.model.predict_proba(np.asarray([x], dtype=float))[0]
             side = SIDES[int(proba.argmax())]
+            self.explain(symbol, p_down=float(proba[0]), p_flat=float(proba[1]),
+                         p_up=float(proba[2]), model=self.meta.get("model"))
         else:
             ret_60 = x[FEATURES.index("ret_60")]
             side = (1 if ret_60 > 0 else -1) if abs(ret_60) > self.cost else 0

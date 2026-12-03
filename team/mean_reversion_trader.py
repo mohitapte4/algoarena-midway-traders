@@ -68,6 +68,8 @@ class MeanReversionTrader(BaseTrader):
                 continue
             z = (last - mean) / std
             reason = f"mid {last:.2f} / mean {mean:.2f}, z {z:+.2f}"
+            self.explain(symbol, mid=last, mean=mean, std=std, z=z,
+                         entry_z=-ENTRY_Z, min_deviation=min_deviation)
 
             # Exit: only shares this bot bought, never other holdings.
             if last >= mean and self._bought.get(symbol):

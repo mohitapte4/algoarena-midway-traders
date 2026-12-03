@@ -47,9 +47,10 @@ from team.books import Bookkeeper, venue_from_leaderboard
 from team.events import DEFAULT_RAMP_TICKS, EXCHANGE_TICK_SEC
 from team.flash import FlashLog, entry_order, parse_flash, start_price
 from team.hotpath import REPORT_EVERY_SEC, LatencyMeter, MessageMeter
+from team.journal import NULL_JOURNAL, STATE_EVERY_SEC, journal_beside
 from team.reconnect import run_with_backoff
 from team.rolling import RollingRange, Sampler
-from team.venue import TokenBucket, OwnOrders, Order
+from team.venue import TokenBucket, OwnOrders, Order, venue_name
 from team.risk import (BROKER_KILL_LOSS, BROKER_SESSION_LOSS, KillSwitch,
                        ToxicityMeter, TradedCost, TradingState, position_stop)
 
@@ -469,6 +470,38 @@ class TeamBrokerBot(_AdaptedBrokerBot):
     def requote_threshold(centre: float) -> float:
         return max(_config.REQUOTE_THRESHOLD, abs(centre) * REQUOTE_BPS / 10_000.0)
 
+    @property
+    def journal(self):
+        """The session journal (team.journal), shared by every venue's bot."""
+        return getattr(self._owner, "journal", NULL_JOURNAL)
+
+    @property
+    def venue(self) -> str:
+        return venue_name(self.exchange_url) if self.exchange_url else "home"
+
+    def _journal_state(self) -> None:
+        if not self.journal.enabled:
+            return
+        now = self._clock()
+        if getattr(self, "_next_state", None) is not None and now < self._next_state:
+            return
+        self._next_state = now + STATE_EVERY_SEC
+        prices = self.state.exchange_prices
+        positions = {s: int(q) for s, q in self.state.positions.items() if q}
+        equity = None
+        if all(prices.get(s) for s in positions):
+            equity = self.state.cash + sum(q * prices[s] for s, q in positions.items())
+        self.journal.write(
+            "state", venue=self.venue, cash=self.state.cash, equity=equity,
+            start_equity=self._initial_equity,
+            pnl=(equity - self._initial_equity) if equity is not None
+            and self._initial_equity else None,
+            positions=positions, live_quotes=len(self._live), errors=self._errors,
+            paused=sorted(k for k, v in self._paused_until.items() if v > now),
+            messages={"orders": self.messages.orders, "cancels": self.messages.cancels,
+                      "rate_limited": self.messages.rate_limited},
+            flashes={"seen": self.flash_log.seen, "acted": len(self.flash_log.reactions)})
+
     def _paused(self, symbol: str) -> bool:
         now = self._clock()
         return any(self._paused_until.get(k, 0.0) > now for k in (symbol, "*"))
@@ -610,6 +643,10 @@ class TeamBrokerBot(_AdaptedBrokerBot):
         logger.info("Quoted %s bid=%.2f x%d ask=%.2f x%d centre=%.4f "
                     "inventory %+d (traded %+d) skew %+.2f", symbol, bid_price,
                     bid_total, ask_price, ask_total, centre, position, traded, skew)
+        self.journal.write("quote", venue=self.venue, symbol=symbol, bid=bid_price,
+                           bid_qty=bid_total, ask=ask_price, ask_qty=ask_total,
+                           centre=centre, width=spread, skew=skew, inventory=position,
+                           traded=traded)
 
     async def cancel_quotes(self, symbol: str) -> None:
         """Cancel this symbol's quotes that are still resting, and no others:
@@ -642,6 +679,7 @@ class TeamBrokerBot(_AdaptedBrokerBot):
         logger.info("FLASH  %s %s", venue, self.flash_log.report())
 
     def _maybe_report(self) -> None:
+        self._journal_state()
         now = self._clock()
         if self._next_report is None:
             self._next_report = now + REPORT_EVERY_SEC
@@ -695,6 +733,8 @@ class TeamBrokerBot(_AdaptedBrokerBot):
             logger.exception("Could not handle venue error [%s]", msg.code)
 
     async def _on_error(self, msg: ErrorMsg) -> None:
+        self.journal.write("reject", venue=self.venue, code=msg.code, message=msg.message,
+                           errors=self._errors)
         if msg.code == "RATE_LIMITED":
             self._on_rate_limited(msg.message)
             return
@@ -825,6 +865,9 @@ class TeamBrokerBot(_AdaptedBrokerBot):
         and its ack subtracts it.
         """
         self._risk_orders.on_fill(symbol, side, qty, price, self._clock())
+        self.journal.write("fill", venue=self.venue, symbol=symbol, side=side, qty=qty,
+                           price=price, taker=taker,
+                           inventory=self.state.positions.get(symbol, 0))
         self._traded_cost.setdefault(symbol, TradedCost()).fill(side, qty, price)
         if not taker:
             self._toxicity.fill(symbol, side, qty)
@@ -848,6 +891,13 @@ class TeamBrokerBot(_AdaptedBrokerBot):
 
     async def _on_session_event(self, msg: SessionEvent) -> None:
         try:
+            if msg.event != "AUCTION_INDICATIVE":
+                data = msg.data or {}
+                self.journal.write("event", venue=self.venue, event=msg.event,
+                                   message=msg.message,
+                                   data={k: v for k, v in data.items()
+                                         if k in ("symbol", "pct", "affected", "market_wide",
+                                                  "revert_ticks", "ramp_ticks")})
             self.trading_state.event(msg.event, msg.data or {})
             if msg.event in ("SESSION_PREOPEN", "SESSION_OPEN"):
                 flags = (msg.data.get("scenario") or {}).get("flags") or {}
@@ -974,6 +1024,11 @@ class TeamBrokerBot(_AdaptedBrokerBot):
                 return
             waited = self._clock() - t0
             self.flash_log.reacted(waited)
+            self.journal.write("order", venue=self.venue, symbol=symbol, side=side, qty=qty,
+                               price=price, taker=False, purpose="flash",
+                               reason=f"flash {pct:+.2%}, pre-flash centre {pre:.2f}",
+                               signal={"flash_pct": pct, "pre": pre,
+                                       "reaction_ms": waited * 1000})
             logger.info("FLASH %s %s %d @ %.2f (maker) %.0f ms after the event",
                         symbol, side, qty, price, waited * 1000)
         except Exception:
@@ -989,6 +1044,12 @@ class TeamBrokerBot(_AdaptedBrokerBot):
 
 
 if __name__ == "__main__":
+    import os
+
     from team import logs
-    logs.setup(always=True)
-    MyBroker().run()
+    log_path = logs.setup(always=True)
+    broker = MyBroker()
+    seat = os.environ.get("TEAM_ID", "midway_traders_broker")
+    broker.journal = journal_beside(log_path, seat)
+    logger.info("JOURNAL %s", broker.journal.path)
+    broker.run()

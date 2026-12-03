@@ -120,17 +120,24 @@ class MomentumTrader(BaseTrader):
             faded = short_ma >= long_ma
         taker = False
         if gain >= TAKE_PROFIT_X * buffer:
+            rule = "take_profit"
             why = f"take profit {gain:+.2%} over entry {entry:.2f}"
         elif best_gain >= buffer and gave_back >= TRAIL_X * buffer:
+            rule = "trailing_stop"
             why = f"trailing stop: {gave_back:.2%} off the best {best:.2f}, {gain:+.2%} kept"
             taker = True
         elif faded and gain > self.min_edge():
+            rule = "trend_gone"
             why = f"trend gone, {gain:+.2%} booked"
         elif now - self._opened[symbol][1] >= MAX_HOLD_SEC:
+            rule = "max_hold"
             why = f"held {MAX_HOLD_SEC:.0f}s, {gain:+.2%}"
         else:
             return None
         side = "sell" if long_side else "buy"
+        self.explain(symbol, exit=rule, entry=entry, gain=gain, best=best,
+                     held_s=now - self._opened[symbol][1], short_ma=short_ma,
+                     long_ma=long_ma, position=pos)
         qty = min(pos, self.sellable(symbol)) if long_side else -pos
         if qty < 1:
             return True
@@ -163,6 +170,8 @@ class MomentumTrader(BaseTrader):
             trend = f"short {short_ma:.2f} / long {long_ma:.2f}"
 
             pos = self._track(symbol, market, now)
+            self.explain(symbol, short_ma=short_ma, long_ma=long_ma,
+                         gap=short_ma / long_ma - 1.0, buffer=buffer, position=pos)
             if pos:
                 booked = self._book_profit(symbol, pos, market, now, buffer,
                                            short_ma, long_ma)

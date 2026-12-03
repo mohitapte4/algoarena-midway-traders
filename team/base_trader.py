@@ -79,6 +79,7 @@ from team.flash import (
     start_price,
 )
 from team.hotpath import REPORT_EVERY_SEC, LatencyMeter, MessageMeter
+from team.journal import NULL_JOURNAL, STATE_EVERY_SEC, journal_beside
 from team.leadlag import TICK_SEC as LINK_TICK_SEC, EchoPlan, LinkTracker, echo_plans
 from team.risk import HARD_GROSS, EventLimits, KillSwitch, RiskLimits, TradingState
 from team.routing import Router, VenueQuote
@@ -257,6 +258,11 @@ class BaseTrader(Trader):
         self._last_tick_t: float | None = None
         self._next_report: float | None = None
 
+        # the session journal (team.journal): off unless run() opens it
+        self.journal = NULL_JOURNAL
+        self._why: dict[str, dict] = {}     # symbol -> the numbers behind its order
+        self._next_state: float | None = None
+
         # this tick's market and portfolio, so helpers need not pass them
         self._market = None
         self._portfolio = None
@@ -274,6 +280,7 @@ class BaseTrader(Trader):
         finally:
             self.tick_time.add(time.perf_counter() - t)
             self._maybe_report()
+            self._journal_state()
 
     def _tick(self, market, portfolio) -> Signal | None:
         self.kill.poll()
@@ -420,6 +427,12 @@ class BaseTrader(Trader):
             "| bought and held %d, avg entry %.4f%s",
             self._fills, side, quantity, symbol, price, quantity * price, tag,
             held, avg_entry, short_tag)
+        self.journal.write(
+            "fill", venue=self.venue, symbol=symbol, side=side, qty=quantity, price=price,
+            purpose=order.purpose if order else None,
+            taker=order.taker if order else None,
+            position=self._ledger.get(symbol, 0), bought_held=held, avg_entry=avg_entry,
+            short=short, pnl=self._pnl())
 
     def on_event(self, event: str, message: str, data: dict) -> None:
         """Auction state, fees, the event calendar and shocks."""
@@ -435,6 +448,11 @@ class BaseTrader(Trader):
                     self._cancel(order, self._clock())
         if event != "AUCTION_INDICATIVE":       # sent every pre-open tick
             logger.info("EVENT  %-14s %s", event, message)
+            self.journal.write("event", venue=self.venue, event=event, message=message,
+                               data={k: v for k, v in data.items()
+                                     if k in ("symbol", "pct", "affected", "market_wide",
+                                              "revert_ticks", "offer_range", "offer_price",
+                                              "shares", "ramp_ticks", "taker", "rebate")})
         if event == "SESSION_PREOPEN":
             self._preopen = True
         elif event == "AUCTION_RESULT":
@@ -521,6 +539,9 @@ class BaseTrader(Trader):
                     "exp(N(12%%, 18%%))); top of range costs nothing if the "
                     "book is cold; team stays at 400 of 800 shares",
                     symbol, IPO_SHARES, shares, hi, lo, hi)
+        self.journal.write("ipo_bid", venue=self.venue, symbol=symbol, qty=IPO_SHARES,
+                           max_price=hi, offer_range=[lo, hi], offered=shares,
+                           cash=self._portfolio.cash if self._portfolio is not None else None)
         return IPO_SHARES, hi
 
     def on_ack(self, order_id: str, symbol: str, side: str, price: float) -> None:
@@ -529,6 +550,9 @@ class BaseTrader(Trader):
     def on_reject(self, code: str, message: str) -> None:
         """Count a venue error, reconcile the order, and back off."""
         now = self._clock()
+        self.journal.write("reject", venue=self.venue, code=code, message=message,
+                           counted=self._budget_rejects()
+                           + (code not in (CANCEL_RACE, "RATE_LIMITED", *NOT_ORDER_ERRORS)))
         if code in NOT_ORDER_ERRORS:
             logger.warning("VENUE  %s: %s", code, message)
             return
@@ -574,6 +598,9 @@ class BaseTrader(Trader):
             out.append((order.order_id, order.symbol))
             logger.info("CANCEL %s %d %s @ %.2f (%s)", order.side, order.quantity,
                         order.symbol, order.price, order.purpose)
+            self.journal.write("cancel", venue=self.venue, symbol=order.symbol,
+                               side=order.side, qty=order.quantity, price=order.price,
+                               purpose=order.purpose, order_id=order.order_id)
         return out
 
     def _on_rate_limited(self, message: str, now: float) -> None:
@@ -659,6 +686,55 @@ class BaseTrader(Trader):
             self._next_report = now + REPORT_EVERY_SEC
             self.session_summary()
 
+    # ── the journal (team.journal) ──────────────────────────────────────
+
+    def explain(self, symbol: str, **values) -> None:
+        """The numbers behind the next order in `symbol`, for its journal line."""
+        self._why[symbol] = values
+
+    def _pnl(self) -> float | None:
+        if self._portfolio is None or self._start_net_worth is None:
+            return None
+        return self._portfolio.net_worth(self._market) - self._start_net_worth
+
+    def _risk_state(self, symbol: str | None = None) -> dict:
+        state = {"halted": self._halted, "kill": self.kill.tripped,
+                 "stopped": self._stopped, "rejects": self._budget_rejects(),
+                 "open_orders": len(self.orders), "pnl": self._pnl()}
+        if symbol is not None:
+            state["position"] = self._ledger.get(symbol, self._position(symbol))
+            state["traded"] = self._bought.get(symbol, 0) - self._shorted.get(symbol, 0)
+            state["blocked"] = self.trading_state.blocked(symbol)
+        return state
+
+    def _journal_state(self) -> None:
+        """A state line every STATE_EVERY_SEC: enough to rebuild the session."""
+        if not self.journal.enabled or self._portfolio is None:
+            return
+        now = self._clock()
+        if self._next_state is not None and now < self._next_state:
+            return
+        self._next_state = now + STATE_EVERY_SEC
+        portfolio, market = self._portfolio, self._market
+        self.journal.write(
+            "state", venue=self.venue,
+            net_worth=portfolio.net_worth(market), start_net_worth=self._start_net_worth,
+            pnl=self._pnl(), cash=portfolio.cash,
+            positions={s: int(q) for s, q in portfolio.positions.items() if q},
+            traded={s: self._bought.get(s, 0) - self._shorted.get(s, 0)
+                    for s in set(self._bought) | set(self._shorted)},
+            open_orders=[{"symbol": o.symbol, "side": o.side, "qty": o.quantity,
+                          "price": o.price, "purpose": o.purpose} for o in self.orders],
+            risk=self._risk_state(), plans=sorted(self._plans),
+            preopen=self._preopen, fills=self._fills,
+            messages={"orders": self.messages.orders, "cancels": self.messages.cancels,
+                      "rate_limited": self.messages.rate_limited},
+            tick_us={"mean": self.tick_time.total / self.tick_time.count * 1e6
+                     if self.tick_time.count else None,
+                     "p99": (self.tick_time.percentile(99) or 0.0) * 1e6},
+            flashes={"seen": self.flash_log.seen, "acted": len(self.flash_log.reactions)},
+            links=dict(self.link_counts))
+
     # ── flashes (team.flash) ────────────────────────────────────────────
 
     def _on_flash(self, data: dict) -> None:
@@ -741,6 +817,8 @@ class BaseTrader(Trader):
                 self._portfolio.net_worth(market))
             if why:
                 self._note(sym, f"flash buy cut to {qty} by {why} limit")
+        self.explain(sym, flash_pct=plan.pct, pre_flash=plan.pre, bid=bid, ask=ask,
+                     take=take, reaction_ms=(now - plan.t0) * 1000)
         signal = self._place(sym, side, qty, price, now,
                              f"flash {plan.pct:+.2%} entry, pre-flash mid {plan.pre:.2f}",
                              taker=take, purpose="flash entry", allow_short=True,
@@ -833,6 +911,9 @@ class BaseTrader(Trader):
                 qty, _ = self.limits.buy_quantity(
                     qty, touch, self._traded_value(symbol, market),
                     self._traded_gross(market), net_worth)
+            self.explain(symbol, leader=cue.link.leader, leader_move_bp=cue.move * 1e4,
+                         expected_bp=cue.expected * 1e4, lag_ticks=cue.link.lag,
+                         echo_in_s=max(cue.echo_at - now, 0.0))
             signal = self._place(
                 symbol, side, qty, touch, now,
                 f"link: {cue.link.leader} {cue.move * 1e4:+.1f} bp, echo due in "
@@ -954,6 +1035,9 @@ class BaseTrader(Trader):
         logging.basicConfig(level=logging.INFO,
                             format="%(asctime)s %(levelname)-7s %(message)s",
                             datefmt="%H:%M:%S")
+        seat = os.environ.get("TEAM_ID", "trader")
+        self.journal = journal_beside(_LOG_PATH.get(seat), seat)
+        logger.info("JOURNAL %s", self.journal.path)
         urls, _ = exchange_urls()
         if len(urls) < 2:
             asyncio.run(TeamBot(self).run())
@@ -968,6 +1052,7 @@ class BaseTrader(Trader):
             seat.venue, seat.router = venue_name(url), router
             seat.links, seat.link_feed = self.links, i == feed
             seat.kill = self.kill           # one switch for the seat
+            seat.journal = self.journal     # one journal, each line names its venue
         logger.info("ROUTE  %d venues: strategy on %s, routed orders also to %s; "
                     "link cues from %s", len(seats), self.venue,
                     ", ".join(s.venue for s in seats[1:]), seats[feed].venue)
@@ -1156,6 +1241,8 @@ class BaseTrader(Trader):
             return (plan.mode != RIDE, -self._position(plan.symbol))
         for plan in sorted(self._plans.values(), key=priority):
             step = self._ride_step if plan.mode == RIDE else self._fade_step
+            self.explain(plan.symbol, plan=plan.mode, event_pct=plan.pct, pre=plan.pre,
+                         bought=plan.bought, sold=plan.sold, label=plan.label)
             signal = step(plan, market, now, halted)
             if plan.done:
                 self._finish(plan)
@@ -1508,6 +1595,10 @@ class BaseTrader(Trader):
         logger.info("ORDER  %-4s %d %s @ %.2f %s (notional %.2f) — %s",
                     side, qty, symbol, price, "take" if taker else "rest",
                     qty * price, reason)
+        self.journal.write("order", venue=self.venue, symbol=symbol, side=side,
+                           qty=qty, price=price, taker=taker, purpose=purpose,
+                           reason=reason, signal=self._why.pop(symbol, {}),
+                           risk=self._risk_state(symbol))
         return Signal(symbol=symbol, side=side, quantity=qty, price=price)
 
     def _hard_gross_cut(self, symbol: str, qty: int, price: float) -> int:
@@ -1702,11 +1793,16 @@ class RoutedSeat(BaseTrader):
         """The echo trade belongs to the venue the strategy runs on."""
 
 
+_LOG_PATH: dict[str, Path] = {}       # seat -> its text log, for the journal
+
+
 def configure_logging(seat: str) -> Path:
-    """Log to the console and to logs/<seat>_<timestamp>.log."""
+    """Log to the console and to logs/<seat>_<timestamp>.log (the journal,
+    team.journal, is the .jsonl with the same stem)."""
     logs = Path(__file__).resolve().parent.parent / "logs"
     logs.mkdir(exist_ok=True)
     path = logs / f"{seat}_{datetime.now():%Y%m%d_%H%M%S}.log"
+    _LOG_PATH[seat] = path
     fmt = logging.Formatter("%(asctime)s  %(levelname)-7s %(message)s", "%H:%M:%S")
     root = logging.getLogger()
     root.setLevel(logging.INFO)
