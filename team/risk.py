@@ -211,11 +211,16 @@ MAX_DROPS = 6                   # dropped connections on one link ...
 DROP_WINDOW_SEC = 300.0         # ... within this window. Nov 6 (the hosted
                                 # feed's worst day) peaked at 4 in 5 min on a
                                 # link, and every seat still traded the block.
+DROP_RESET_SEC = 120.0          # a trip on drops clears after this long with no
+                                # new drop: a venue that restarts a few times must
+                                # not end a three-hour block (the finale grades
+                                # connected time). The other trips never clear.
 
 
 @dataclass
 class KillSwitch:
-    """One switch per seat: once tripped, no new orders for the session.
+    """One switch per seat: once tripped, no new orders for the session
+    (a trip on dropped connections alone clears after DROP_RESET_SEC).
 
     The seat's order gate asks `tripped` before anything else; cancels still
     go out, and the seat cancels what it has resting.
@@ -227,7 +232,8 @@ class KillSwitch:
       * the reject budget (the seat calls trip)
       * a hard loss (the seat calls trip)
       * MAX_DROPS dropped connections on one link within DROP_WINDOW_SEC
-        (on_disconnect; the broker has one link per venue)
+        (on_disconnect; the broker has one link per venue). This one clears
+        once the links have held for DROP_RESET_SEC since the last drop.
     """
 
     seat: str
@@ -235,7 +241,10 @@ class KillSwitch:
     kill_dir: Path = REPO_ROOT
     max_drops: int = MAX_DROPS
     drop_window_sec: float = DROP_WINDOW_SEC
+    drop_reset_sec: float = DROP_RESET_SEC
     reason: str | None = None
+    _drop_trip: bool = False
+    _last_drop: float = -math.inf
     _drops: dict = field(default_factory=dict)      # link -> drop times
     _next_poll: float = -math.inf
 
@@ -253,8 +262,14 @@ class KillSwitch:
         return True
 
     def poll(self) -> None:
-        """The human trip: look for the kill file, at most once a second."""
+        """The human trip: look for the kill file, at most once a second.
+        Also clears a trip on drops once the links have held."""
         now = self.clock()
+        if self._drop_trip and now - self._last_drop >= self.drop_reset_sec:
+            logger.warning("KILL   %s cleared: no dropped connection for %.0fs (%s)",
+                           self.seat, now - self._last_drop, self.reason)
+            self.reason, self._drop_trip = None, False
+            self._drops.clear()
         if now < self._next_poll:
             return
         self._next_poll = now + KILL_POLL_SEC
@@ -267,13 +282,17 @@ class KillSwitch:
         """An established connection dropped. A link that keeps dropping
         cannot manage its orders, so MAX_DROPS within the window trips."""
         now = self.clock()
+        self._last_drop = now
         drops = self._drops.setdefault(link, deque())
         drops.append(now)
         while drops and now - drops[0] > self.drop_window_sec:
             drops.popleft()
         if len(drops) >= self.max_drops:
-            self.trip(f"{len(drops)} disconnects in {self.drop_window_sec:.0f}s"
-                      + (f" on {link}" if link else ""))
+            if self.trip(f"{len(drops)} disconnects in {self.drop_window_sec:.0f}s"
+                         + (f" on {link}" if link else "")):
+                self._drop_trip = True
+                logger.error("KILL   %s: this trip clears after %.0fs with no new drop",
+                             self.seat, self.drop_reset_sec)
 
 
 # ── broker: per-position stop and toxicity ──────────────────────────────────

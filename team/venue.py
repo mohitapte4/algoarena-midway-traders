@@ -395,6 +395,11 @@ class TeamBot(_AdaptedTraderBot):
                 on_print = getattr(self._owner, "on_print", None)
                 if on_print is not None:
                     on_print(msg.symbol, msg.quantity)      # every print, not only ours
+                # The whole print, with who bought and who sold: the house
+                # desk's tells (team.desk).
+                on_tape = getattr(self._owner, "on_tape", None)
+                if on_tape is not None:
+                    on_tape(msg)
         except Exception:
             logger.exception("Trader could not take %s", type(msg).__name__)
 
@@ -415,6 +420,11 @@ class TeamBot(_AdaptedTraderBot):
                 # Only the first orders in get the flash: send the entry now
                 # rather than on the next tick of the trading loop.
                 signal = self._owner.flash_signal()
+                if signal is not None:
+                    await self._send_signal(signal)
+            if msg.event == "NEWS" and hasattr(self._owner, "news_signal"):
+                # The move comes within a minute: the order goes out now.
+                signal = self._owner.news_signal()
                 if signal is not None:
                     await self._send_signal(signal)
         except Exception:

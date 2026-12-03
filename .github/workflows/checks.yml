@@ -12,4 +12,4 @@ jobs:
       - name: bots import cleanly
         run: |
           PYTHONPATH=engine:. python -c "import arena, trader.trader, broker.broker, exchange.server"
-          if [ -d team ]; then PYTHONPATH=engine:. python -c "import team.config, team.trader, team.broker, team.momentum_trader, team.mean_reversion_trader, team.ml_trader, team.journal"; fi
+          if [ -d team ]; then PYTHONPATH=engine:. python -c "import team.config, team.trader, team.broker, team.momentum_trader, team.mean_reversion_trader, team.ml_trader, team.journal, team.desk, team.news"; fi

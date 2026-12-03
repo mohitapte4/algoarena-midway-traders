@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import logging
 
+import pytest
+
 from team.base_trader import LINK_SHARES, RoutedSeat, link_feed_index
 from team.leadlag import LINKS, TICK_SEC, Link, LinkTracker
 from team.routing import MAX_VENUE_GAP, Router, VenueQuote, choose
@@ -12,6 +14,12 @@ from tests.test_momentum_trader import FakeMarket, FakePortfolio, flat
 from tests.test_rejects import ready
 
 logging.disable(logging.CRITICAL)
+
+
+@pytest.fixture(autouse=True)
+def link_orders_on(monkeypatch):
+    """Week 8 ran with the link orders on (they are off for the finale)."""
+    monkeypatch.setattr("team.base_trader.LINK_ORDERS", True)
 
 AMD_GOOGL, NFLX_AMZN, MSFT_TSLA = LINKS
 UP = Link("LEAD", "AAA", lag=6, beta=+0.4, threshold=0.0010)

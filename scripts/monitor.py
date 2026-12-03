@@ -101,6 +101,10 @@ def health(recs: list[dict], now: datetime | None = None) -> list[dict]:
             "flags": ",".join(flags) or "ok",
             "flashes": "{acted}/{seen}".format(**(st.get("flashes") or {"acted": 0, "seen": 0})),
             "links": (st.get("links") or {}).get("orders", 0),
+            "tells": "{}/{}".format((st.get("finale") or {}).get("tells traded", 0),
+                                    (st.get("finale") or {}).get("tells", 0)),
+            "news": "{}/{}".format((st.get("finale") or {}).get("news traded", 0),
+                                   (st.get("finale") or {}).get("news", 0)),
             "tick_us": (st.get("tick_us") or {}).get("mean"),
             "last": row.get("last_decision", ""),
         })
@@ -116,8 +120,8 @@ def table(rows: list[dict]):
     t = Table(title=f"Midway Traders, seat health ({datetime.now():%H:%M:%S})",
               header_style="bold")
     for col in ("seat", "venue", "last line", "net worth", "P&L", "orders (1m)", "fills",
-                "cancels", "rejects", "quota", "state", "flashes", "links", "tick µs",
-                "last decision"):
+                "cancels", "rejects", "quota", "state", "flashes", "links", "tells",
+                "headlines", "tick µs", "last decision"):
         t.add_column(col, overflow="fold")
     for r in rows:
         stale = r["age_s"] > 30
@@ -127,7 +131,8 @@ def table(rows: list[dict]):
                   f"{r['orders']} ({r['orders_1m']})", str(r["fills"]), str(r["cancels"]),
                   str(r["rejects"]), f"{r['quota']:.1%}",
                   r["flags"] if r["flags"] == "ok" else f"[red]{r['flags']}[/red]",
-                  r["flashes"], str(r["links"]), fmt(r["tick_us"], ".0f"), r["last"])
+                  r["flashes"], str(r["links"]), r["tells"], r["news"],
+                  fmt(r["tick_us"], ".0f"), r["last"])
     return t
 
 

@@ -9,6 +9,12 @@ Every tick, in order:
      the event arrives (team.venue.TeamBot), and again from the tick if that
      failed; the tick then expires the entry and rests the exit at the
      pre-flash mid. While a flash plays out, steps 3-5 leave the name alone.
+  0b. The finale's headlines and desk tells. A NEWS headline is read the
+     moment it arrives (team.news) and a directional one is traded at once,
+     from the event handler; a confirmed tell from the house desk
+     (team.desk) rests an order on the side its block is due to go. Either
+     way the name is quiet for the seat's other orders while it plays out,
+     so the seat's net order side there is the call it made.
   1. Nothing is sent during the pre-open auction, after the reject budget is
      spent, or before the exchange has sent the seat's portfolio (it does so
      after the first fill) — except the starter order and event reactions.
@@ -78,9 +84,11 @@ from team.flash import (
     FLASH_SHARES, QUIET_SEC, FlashLog, FlashPlan, entry_order, exit_price, parse_flash,
     start_price,
 )
+from team.desk import TRADE_SIZES, DeskWatch, Tell
 from team.hotpath import REPORT_EVERY_SEC, LatencyMeter, MessageMeter
 from team.journal import NULL_JOURNAL, STATE_EVERY_SEC, journal_beside
 from team.leadlag import TICK_SEC as LINK_TICK_SEC, EchoPlan, LinkTracker, echo_plans
+from team.news import Reading, headline_of, load_model, read_headline
 from team.risk import HARD_GROSS, EventLimits, KillSwitch, RiskLimits, TradingState
 from team.routing import Router, VenueQuote
 from team.rolling import RollingWindow, Sampler
@@ -133,10 +141,68 @@ ECHO_CROSS = 0.002        # the echo exit crosses the touch by this much: the
                           # drift is gone in a few ticks, so it must fill
 LINK_SHARES = 2           # per link order: the echo is smaller than the spread
                           # (team.leadlag), so this is a small maker order
+# The week 8 link orders are off unless LINK_ORDERS=1. The finale does not
+# grade them, and a link order in the ticks after a desk tell or a headline
+# would be scored as a call on it (two of 30 in the Dec 2 rehearsal).
+LINK_ORDERS = os.environ.get("LINK_ORDERS") == "1"
 IPO_SHARES = 200
 IPO_CASH_MARGIN = 1.1     # pass unless cash covers the indication with room
 IPO_TAKE_PROFIT = 1.12    # rest the allocation at the median pop, exp(12%)
 IPO_STOP = 0.08           # listing-day swings run ~3% a tick: a wider stop
+
+# The finale's desk tells (team.desk). The block starts 3 ticks after the
+# tell, so the order must be out well before; it rests at the touch on the
+# block's side and counts as the seat's call whether it fills or not. If the
+# call is right the price runs away from it and it does not fill: it costs a
+# cancel. If it fills, the shares are offered back at the touch once the
+# name is quiet again, after the desk has worked back to flat.
+TELL_SEND_SEC = 2.5       # send the order within this long of the tell
+TELL_HOLD_SEC = 10.0      # then it rests this long (the block runs ~5 ticks)
+TELL_SHARES = 5           # 1 where makers pay a fee (the house venue)
+TELL_EXIT_SEC = 60.0      # a resting tell exit is re-priced this often
+# Headlines (team.news). The move comes within about a minute.
+NEWS_SHARES = 10
+NEWS_TAKE_MAX = 0.0025    # take on a headline where the taker fee is at most
+                          # 25 bp; on a dearer venue rest at the touch instead
+NEWS_CROSS = 0.002        # a taken order crosses the touch by 20 bp, to fill
+NEWS_ENTRY_SEC = 60.0     # an entry not filled by then is cancelled
+NEWS_HOLD_SEC = 90.0      # the position is closed after the move
+NEWS_EXIT_SEC = 60.0      # and the exit given this long
+NEWS_QUIET_SEC = 90.0     # every headline, directional or not: no other order
+                          # of the seat's in the name for this long
+# What may still trade a quiet name: the headline and tell orders, flashes,
+# and the scheduled-event trades (rare, and a race).
+QUIET_PURPOSES = ("tell", "news", "flash", RIDE, FADE, "reaction")
+
+
+@dataclass
+class TellTrade:
+    """The order one tell is owed."""
+
+    tell: Tell
+    side: str
+    until: float              # the order is cancelled by then
+    sent_at: float | None = None
+
+
+@dataclass
+class NewsTrade:
+    """One directional headline's entry and exit."""
+
+    symbol: str
+    side: str
+    t0: float
+    take: bool                # cross the spread (cheap venue) or rest at the touch
+    reading: Reading
+    headline: str
+    news_id: str | None = None
+    sent_at: float | None = None
+    filled: int = 0
+    exited: int = 0
+
+    @property
+    def exit_side(self) -> str:
+        return "sell" if self.side == "buy" else "buy"
 
 
 @dataclass(frozen=True)
@@ -189,8 +255,10 @@ class BaseTrader(Trader):
         # IPO deals priced this session: symbol -> offer price
         self._ipo_offer: dict[str, float] = {}
         self._ipo_unbooked: set[str] = set()
-        # listed but not equities (e.g. the index future): never ordered
-        self.untradeable: set[str] = set()
+        # listed but not equities (e.g. the index future): never ordered. The
+        # future is named here too, in case a print or a headline in it comes
+        # before its first book (which marks it).
+        self.untradeable: set[str] = {"ARENA10", "ARENA-10"}
         # the venue's mark per symbol: the LULD band is measured from it
         self.marks: dict[str, float] = {}
         self._fills = 0
@@ -244,6 +312,16 @@ class BaseTrader(Trader):
         self._link_orders: list[tuple[Order, float]] = []
         self._echoes: dict[str, EchoPlan] = {}      # follower -> plan
         self.link_counts: Counter[str] = Counter()
+
+        # the finale: the house desk's tells (team.desk) and headlines (team.news)
+        self.desk = DeskWatch()
+        self._tell_trades: dict[str, TellTrade] = {}
+        self._tell_pos: dict[str, int] = {}       # shares the tell orders filled, net
+        self._news_trades: dict[str, NewsTrade] = {}
+        self._quiet: dict[str, float] = {}        # symbol -> only QUIET_PURPOSES until
+        self._news_quiet: dict[str, float] = {}   # symbol -> a headline's window ends
+        self.finale_counts: Counter[str] = Counter()
+        self._margin_call = False
 
         # rolling statistics fed by every book update (on_book), O(1) each
         self._stats: dict[str, dict[int, RollingWindow]] = {}
@@ -301,6 +379,9 @@ class BaseTrader(Trader):
         signal = self._flash_step(market, now)
         if signal is not None:
             return signal
+        signal = self._finale_step(market, now, self._halted or self._margin_call)
+        if signal is not None:
+            return signal
         if self._start_net_worth is None:
             # The exchange sends this seat its portfolio only after its first
             # fill; until then the local Portfolio reports a placeholder that
@@ -340,7 +421,7 @@ class BaseTrader(Trader):
             signal = self._ipo_exit(market, now)
         if signal is None:
             signal = self._echo_step(market, net_worth, now, halted)
-        if signal is None:
+        if signal is None and LINK_ORDERS:
             signal = self._link_step(market, net_worth, now, halted)
         if signal is None and not self._starter_filled:
             signal = self._starter(market, portfolio, net_worth, now, halted)
@@ -371,6 +452,16 @@ class BaseTrader(Trader):
                 flash.exited += quantity
         if order is not None and order.purpose == "link":
             self.link_counts["fills"] += 1
+        if order is not None and order.purpose in ("tell", "tell exit"):
+            self._tell_pos[symbol] = self._tell_pos.get(symbol, 0) + (
+                quantity if side == "buy" else -quantity)
+            self.finale_counts["tell fills"] += order.purpose == "tell"
+        news = self._news_trades.get(symbol)
+        if news is not None and order is not None:
+            if order.purpose == "news entry":
+                news.filled += quantity
+            elif order.purpose == "news exit":
+                news.exited += quantity
         echo = self._echoes.get(symbol)
         if echo is not None and order is not None:
             if order.purpose == "echo entry":
@@ -452,7 +543,8 @@ class BaseTrader(Trader):
                                data={k: v for k, v in data.items()
                                      if k in ("symbol", "pct", "affected", "market_wide",
                                               "revert_ticks", "offer_range", "offer_price",
-                                              "shares", "ramp_ticks", "taker", "rebate")})
+                                              "shares", "ramp_ticks", "taker", "rebate",
+                                              "id", "source", "tick")})
         if event == "SESSION_PREOPEN":
             self._preopen = True
         elif event == "AUCTION_RESULT":
@@ -496,6 +588,14 @@ class BaseTrader(Trader):
                                   target=float(prices[symbol]))
         elif event == "FLASH":
             self._on_flash(data)
+        elif event == "NEWS":
+            self._on_news(message, data)
+        elif event in ("MARGIN_CALL", "LIQUIDATION"):
+            # Futures are never traded (untradeable), so this would come from
+            # the stock book: open nothing new for the rest of the session.
+            self._margin_call = True
+            logger.error("RISK   %s: no new positions for the rest of the session",
+                         event)
 
     # ── venue feedback (called by team.venue.TeamBot) ───────────────────
 
@@ -677,6 +777,9 @@ class BaseTrader(Trader):
         logger.info("LINK   %s: %d leader moves, %d follower orders, %d filled",
                     self.venue, self.link_counts["cues"], self.link_counts["orders"],
                     self.link_counts["fills"])
+        logger.info("FINALE %s: %s", self.venue,
+                    ", ".join(f"{k} {v}" for k, v in sorted(self.finale_counts.items()))
+                    or "no headlines or desk tells")
 
     def _maybe_report(self) -> None:
         now = self._clock()
@@ -733,7 +836,7 @@ class BaseTrader(Trader):
                      if self.tick_time.count else None,
                      "p99": (self.tick_time.percentile(99) or 0.0) * 1e6},
             flashes={"seen": self.flash_log.seen, "acted": len(self.flash_log.reactions)},
-            links=dict(self.link_counts))
+            links=dict(self.link_counts), finale=dict(self.finale_counts))
 
     # ── flashes (team.flash) ────────────────────────────────────────────
 
@@ -865,6 +968,265 @@ class BaseTrader(Trader):
                             "pre-flash mid", sym,
                             "sent" if plan.entry_sent_at is not None else "not sent",
                             plan.filled, plan.exited)
+        return None
+
+    # ── the finale: desk tells (team.desk) and headlines (team.news) ────
+
+    def on_tape(self, msg) -> None:
+        """Every print on this venue (team.venue.TeamBot): the desk's tells.
+        The name goes quiet from the print itself, not from the confirmation a
+        tick later, so no other order of ours slips in between."""
+        now = self._clock()
+        tell = self.desk.on_print(msg.symbol, msg.quantity, msg.buyer_id,
+                                  msg.seller_id, msg.price, now)
+        if tell is not None and tell.symbol not in self.untradeable:
+            self._quiet_for(tell.symbol, now + TELL_HOLD_SEC)
+
+    def _order_for(self, symbol: str, side: str, purpose: str) -> Order | None:
+        for order in self.orders:
+            if order.symbol == symbol and order.side == side and order.purpose == purpose:
+                return order
+        return None
+
+    def _quiet_for(self, symbol: str, until: float) -> None:
+        self._quiet[symbol] = max(self._quiet.get(symbol, 0.0), until)
+
+    def _clear_other_side(self, symbol: str, side: str | None, now: float) -> None:
+        """Cancel our resting orders in the name that are not on `side`, and
+        the strategy's own quote on it (a fill could be booked to either)."""
+        for order in self.orders:
+            if order.symbol != symbol or order.purpose.startswith("flash"):
+                continue
+            if (side is None or order.side != side
+                    or not order.purpose.startswith(QUIET_PURPOSES)):
+                self._cancel(order, now)
+
+    def _finale_step(self, market, now: float, halted: bool) -> Signal | None:
+        for tell in self.desk.due(now):
+            self._on_tell(tell, now, halted)
+        return (self._news_step(market, now, halted)
+                or self._tell_step(market, now, halted)
+                or self._tell_exit_step(market, now))
+
+    def _on_tell(self, tell: Tell, now: float, halted: bool) -> None:
+        self.finale_counts["tells"] += 1
+        sym, side = tell.symbol, tell.order_side
+        why = ("no block due" if side is None else
+               "size not traded" if tell.qty not in TRADE_SIZES else
+               "not an equity" if sym in self.untradeable else
+               "a headline owns the name" if (sym in self._news_trades or
+                                              self._news_quiet.get(sym, 0.0) > now) else
+               "loss limit: no new positions" if halted else
+               "late" if now - tell.t0 > TELL_SEND_SEC else "")
+        if sym not in self.untradeable:
+            # Every tell, traded or not: an order of the strategy's in the
+            # next few ticks would be scored as a call on the block.
+            self._quiet_for(sym, tell.t0 + TELL_HOLD_SEC)
+        self.journal.write("tell", venue=self.venue, symbol=sym,
+                           desk_side="buy" if tell.side > 0 else "sell", qty=tell.qty,
+                           price=tell.price, repeat=tell.repeat, call=side or "none",
+                           traded=not why, why=why or None)
+        if why:
+            return
+        self.finale_counts["tells traded"] += 1
+        old = self._tell_trades.pop(sym, None)
+        if old is not None:
+            entry = self._order_for(sym, old.side, "tell")
+            if entry is not None and old.side != side:
+                self._cancel(entry, now)
+        self._clear_other_side(sym, side, now)
+        self._tell_trades[sym] = TellTrade(tell, side, until=tell.t0 + TELL_HOLD_SEC)
+        self._quiet_for(sym, tell.t0 + TELL_HOLD_SEC)
+        logger.info("TELL   %s desk %s %d (%s side as the last tell): its block is due "
+                    "to %s, %s into it", sym, "bought" if tell.side > 0 else "sold",
+                    tell.qty, "same" if tell.repeat else "other", side, side)
+
+    def _tell_step(self, market, now: float, halted: bool) -> Signal | None:
+        for sym, trade in list(self._tell_trades.items()):
+            entry = self._order_for(sym, trade.side, "tell")
+            if trade.sent_at is None and now - trade.tell.t0 <= TELL_SEND_SEC and not halted:
+                touch = market.best_bid(sym) if trade.side == "buy" else market.best_ask(sym)
+                if not touch:
+                    continue
+                qty = TELL_SHARES if self.rebate >= 0 else 1
+                if trade.side == "buy":
+                    qty, cut = self.limits.buy_quantity(
+                        qty, touch, self._traded_value(sym, market),
+                        self._traded_gross(market), self._portfolio.net_worth(market))
+                    if cut:
+                        self._note(sym, f"tell buy cut to {qty} by {cut} limit")
+                reaction_ms = (now - trade.tell.t0) * 1000
+                self.explain(sym, desk_qty=trade.tell.qty, desk_side=trade.tell.side,
+                             repeat=trade.tell.repeat, reaction_ms=reaction_ms)
+                signal = self._place(
+                    sym, trade.side, qty, touch, now,
+                    f"desk tell {trade.tell.qty} ({'same' if trade.tell.repeat else 'other'}"
+                    f" side): block due, {reaction_ms:.0f} ms", taker=False,
+                    purpose="tell", allow_short=True, second=True)
+                if signal is not None:
+                    trade.sent_at = now
+                    self.finale_counts["tell orders"] += 1
+                    return signal
+                continue
+            if now >= trade.until or (trade.sent_at is None
+                                      and now - trade.tell.t0 > TELL_SEND_SEC):
+                if entry is not None:
+                    self._cancel(entry, now)
+                else:
+                    del self._tell_trades[sym]
+        return None
+
+    def _tell_exit_step(self, market, now: float) -> Signal | None:
+        """Offer back what the tell orders filled, at the touch, once the name
+        is quiet again."""
+        for sym, pos in list(self._tell_pos.items()):
+            if pos == 0:
+                del self._tell_pos[sym]
+                continue
+            side = "sell" if pos > 0 else "buy"
+            live = self._order_for(sym, side, "tell exit")
+            if self._quiet.get(sym, 0.0) > now or sym in self._tell_trades:
+                continue
+            if live is not None:
+                if now - live.sent_at >= TELL_EXIT_SEC:
+                    self._cancel(live, now)
+                continue
+            touch = market.best_ask(sym) if side == "sell" else market.best_bid(sym)
+            signal = self._place(sym, side, abs(pos), touch, now,
+                                 f"tell exit: {pos:+d} shares from tell orders",
+                                 taker=False, purpose="tell exit", allow_short=True,
+                                 second=True)
+            if signal is not None:
+                return signal
+        return None
+
+    def _on_news(self, message: str, data: dict) -> None:
+        now = self._clock()
+        symbol, text = headline_of(message, data)
+        if not symbol:
+            logger.warning("NEWS   no symbol in %s", data)
+            return
+        t = time.perf_counter()
+        reading = read_headline(text)
+        read_ms = (time.perf_counter() - t) * 1000
+        side = {1: "buy", -1: "sell"}.get(reading.direction)
+        self.finale_counts["news"] += 1
+        self._quiet_for(symbol, now + NEWS_QUIET_SEC)
+        # A tell order in the name would count as trading this headline.
+        self._news_quiet[symbol] = now + NEWS_QUIET_SEC
+        why = ("no direction" if side is None else
+               "not an equity" if symbol in self.untradeable else
+               "margin call" if self._margin_call else "")
+        self.journal.write("news", venue=self.venue, symbol=symbol, id=data.get("id"),
+                           source=data.get("source"), tick=data.get("tick"),
+                           headline=text, label=reading.label,
+                           confidence=reading.confidence, model=reading.model,
+                           call=side or "none", traded=not why, why=why or None,
+                           read_ms=read_ms)
+        logger.info("NEWS   %s %s, p=%.2f (%s, %.1f ms): %s -> %s", symbol, reading.label,
+                    reading.confidence, reading.model, read_ms, text, side or "no trade")
+        if why:
+            return
+        self.finale_counts["news traded"] += 1
+        tell = self._tell_trades.pop(symbol, None)
+        if tell is not None:
+            entry = self._order_for(symbol, tell.side, "tell")
+            if entry is not None and tell.side != side:
+                self._cancel(entry, now)
+        old = self._news_trades.get(symbol)
+        if old is not None and old.side != side:
+            entry = self._order_for(symbol, old.side, "news entry")
+            if entry is not None:
+                self._cancel(entry, now)
+        self._clear_other_side(symbol, side, now)
+        self._news_trades[symbol] = NewsTrade(
+            symbol=symbol, side=side, t0=now, take=self.taker <= NEWS_TAKE_MAX,
+            reading=reading, headline=text, news_id=data.get("id"),
+            filled=old.filled - old.exited if old is not None and old.side == side else 0)
+
+    def news_signal(self) -> Signal | None:
+        """The entry for a headline that has just arrived, sent at once by
+        team.venue.TeamBot instead of waiting for the next tick."""
+        if (self._market is None or self._portfolio is None or self._stopped
+                or self._preopen or self.kill.tripped):
+            return None
+        now = self._clock()
+        for plan in self._news_trades.values():
+            if plan.sent_at is None and now - plan.t0 <= NEWS_ENTRY_SEC:
+                return self._news_entry(plan, self._market, now)
+        return None
+
+    def _news_entry(self, plan: NewsTrade, market, now: float) -> Signal | None:
+        sym, buy = plan.symbol, plan.side == "buy"
+        bid, ask = market.best_bid(sym), market.best_ask(sym)
+        mark = self.marks.get(sym) or market.mid_price(sym)
+        if plan.take:
+            touch = (ask if buy else bid) or mark
+            price = touch * (1 + NEWS_CROSS) if buy and touch else (
+                touch * (1 - NEWS_CROSS) if touch else None)
+            qty = NEWS_SHARES
+        else:
+            price = (bid if buy else ask) or mark
+            qty = NEWS_SHARES // 5 if self.rebate >= 0 else 1
+        if not price:
+            return None
+        if buy:
+            qty, cut = self.limits.buy_quantity(
+                qty, price, self._traded_value(sym, market), self._traded_gross(market),
+                self._portfolio.net_worth(market))
+            if cut:
+                self._note(sym, f"news buy cut to {qty} by {cut} limit")
+        reaction_ms = (now - plan.t0) * 1000
+        self.explain(sym, headline=plan.headline, label=plan.reading.label,
+                     confidence=plan.reading.confidence, news_id=plan.news_id,
+                     take=plan.take, reaction_ms=reaction_ms)
+        signal = self._place(sym, plan.side, qty, price, now,
+                             f"news {plan.reading.label} p={plan.reading.confidence:.2f}: "
+                             f"{plan.headline[:70]}", taker=plan.take,
+                             purpose="news entry", allow_short=True, second=True)
+        if signal is not None:
+            plan.sent_at = now
+            self.finale_counts["news orders"] += 1
+            logger.info("NEWS   %s %s %d order %.0f ms after the headline", sym,
+                        plan.side, signal.quantity, reaction_ms)
+        return signal
+
+    def _news_step(self, market, now: float, halted: bool) -> Signal | None:
+        for sym, plan in list(self._news_trades.items()):
+            age = now - plan.t0
+            entry = self._order_for(sym, plan.side, "news entry")
+            exit_ = self._order_for(sym, plan.exit_side, "news exit")
+            if plan.sent_at is None and age <= NEWS_ENTRY_SEC:
+                if not halted and not self._margin_call:
+                    signal = self._news_entry(plan, market, now)
+                    if signal is not None:
+                        return signal
+                continue
+            if entry is not None and age >= NEWS_ENTRY_SEC:
+                self._cancel(entry, now)
+            if age < NEWS_HOLD_SEC:
+                continue
+            owed = plan.filled - plan.exited - (exit_.quantity if exit_ else 0)
+            if owed > 0 and exit_ is None and entry is None and age < NEWS_HOLD_SEC + NEWS_EXIT_SEC:
+                bid, ask = market.best_bid(sym), market.best_ask(sym)
+                if plan.take:
+                    touch = bid if plan.exit_side == "sell" else ask
+                    price = touch and touch * (1 - NEWS_CROSS if plan.exit_side == "sell"
+                                               else 1 + NEWS_CROSS)
+                else:
+                    price = ask if plan.exit_side == "sell" else bid
+                signal = self._place(sym, plan.exit_side, owed, price, now,
+                                     f"news exit after {age:.0f}s", taker=plan.take,
+                                     purpose="news exit", allow_short=True, second=True)
+                if signal is not None:
+                    return signal
+            if age >= NEWS_HOLD_SEC + NEWS_EXIT_SEC:
+                if exit_ is not None:
+                    self._cancel(exit_, now)
+                if entry is None and exit_ is None:
+                    del self._news_trades[sym]
+                    logger.info("NEWS   %s done: %d filled, %d closed", sym,
+                                plan.filled, plan.exited)
         return None
 
     # ── lead-lag links (team.leadlag) ───────────────────────────────────
@@ -1038,6 +1400,9 @@ class BaseTrader(Trader):
         seat = os.environ.get("TEAM_ID", "trader")
         self.journal = journal_beside(_LOG_PATH.get(seat), seat)
         logger.info("JOURNAL %s", self.journal.path)
+        model = load_model()      # read once now, not on the first headline
+        logger.info("NEWS   headline model: %s", model.version if model else
+                    "missing, the word list decides")
         urls, _ = exchange_urls()
         if len(urls) < 2:
             asyncio.run(TeamBot(self).run())
@@ -1163,8 +1528,10 @@ class BaseTrader(Trader):
         return None
 
     def _in_window(self, symbol: str, now: float) -> bool:
-        """An event coming or playing out, or a flash: the strategy waits."""
-        return self._in_event_window(symbol, now) or self._flash_quiet_now(symbol, now)
+        """An event coming or playing out, a flash, a headline or a desk
+        tell: the strategy waits."""
+        return (self._in_event_window(symbol, now) or self._flash_quiet_now(symbol, now)
+                or self._quiet.get(symbol, 0.0) > now)
 
     def _in_event_window(self, symbol: str, now: float) -> bool:
         if symbol in self._plans:
@@ -1560,6 +1927,8 @@ class BaseTrader(Trader):
             return None
         if now < self._paused_until or now < self._cooldown.get(symbol, 0.0):
             return None
+        if now < self._quiet.get(symbol, 0.0) and not purpose.startswith(QUIET_PURPOSES):
+            return None       # a headline or a tell owns the name's order side
         if not second and self.orders.live(symbol, side) is not None:
             return None
         if not self._bucket.available(now):
@@ -1783,8 +2152,10 @@ class RoutedSeat(BaseTrader):
         halted = (self._start_net_worth is not None
                   and self.limits.halted(net_worth, self._start_net_worth))
         self._book_ipo(portfolio)
-        return (self._ipo_exit(market, now)
-                or self._link_step(market, net_worth, now, halted))
+        return (self._finale_step(market, now, halted or self._margin_call)
+                or self._ipo_exit(market, now)
+                or (self._link_step(market, net_worth, now, halted)
+                    if LINK_ORDERS else None))
 
     def flash_signal(self) -> None:
         return None

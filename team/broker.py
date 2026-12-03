@@ -44,6 +44,7 @@ from shared.messages import (BookSnapshot, CancelOrder, ErrorMsg, Leaderboard, O
                              PortfolioUpdate, SessionEvent, TradeExecution,
                              parse_message)
 from team.books import Bookkeeper, venue_from_leaderboard
+from team.desk import DeskWatch
 from team.events import DEFAULT_RAMP_TICKS, EXCHANGE_TICK_SEC
 from team.flash import FlashLog, entry_order, parse_flash, start_price
 from team.hotpath import REPORT_EVERY_SEC, LatencyMeter, MessageMeter
@@ -92,6 +93,11 @@ LISTING_PAUSE_SEC = 60.0  # an IPO opens at the offer and moves ~3% a tick
 # cancel goes to a quote that already traded (week-4 run: ORDER_NOT_FOUND on
 # AMZN). Far inside the 60 ticks the session check gives the broker to act.
 EVENT_CANCEL_GRACE_SEC = 0.05
+# The finale scores the team's net order side after each headline and each
+# house desk tell. Two-sided quotes are no view, but a requote of one side is
+# one, so the broker sends nothing in the name while they play out.
+NEWS_PAUSE_SEC = 90.0     # the move comes within about a minute
+TELL_PAUSE_SEC = 10.0     # the desk's block starts 3 ticks after the tell, ~5 long
 _NOT_FOUND = re.compile(r"Order '([^']+)' not found")
 _STP = re.compile(r"resting (buy|sell) \d+ (\S+) @ ([\d.]+)")
 _HALTED = re.compile(r"^(\S+) trading is halted")
@@ -218,6 +224,7 @@ class TeamBrokerBot(_AdaptedBrokerBot):
         self._risk_ready = False
         self._initial_equity: float | None = None
         self._paused_until: dict[str, float] = {}   # symbol or "*" -> time
+        self.desk = DeskWatch()                      # the house desk's tells
         # Each book's levels as last snapshotted: (bids, asks) of [price, qty]
         self._levels: dict[str, tuple[list, list]] = {}
         self._event_fired: set[str] = set()         # symbols, or "*"
@@ -844,6 +851,10 @@ class TeamBrokerBot(_AdaptedBrokerBot):
 
     def _on_trade(self, msg: TradeExecution) -> None:
         try:
+            self._on_tape(msg)
+        except Exception:
+            logger.exception("Could not read print %s for the desk", msg.trade_id)
+        try:
             super()._on_trade(msg)
             if msg.buyer_id == _config.TEAM_ID:
                 self._book_fill(msg.symbol, "buy", msg.price, msg.quantity,
@@ -897,7 +908,8 @@ class TeamBrokerBot(_AdaptedBrokerBot):
                                    message=msg.message,
                                    data={k: v for k, v in data.items()
                                          if k in ("symbol", "pct", "affected", "market_wide",
-                                                  "revert_ticks", "ramp_ticks")})
+                                                  "revert_ticks", "ramp_ticks", "id",
+                                                  "headline", "source", "tick")})
             self.trading_state.event(msg.event, msg.data or {})
             if msg.event in ("SESSION_PREOPEN", "SESSION_OPEN"):
                 flags = (msg.data.get("scenario") or {}).get("flags") or {}
@@ -915,6 +927,8 @@ class TeamBrokerBot(_AdaptedBrokerBot):
                 self._on_fire(msg.event, msg.data)
             elif msg.event == "FLASH":
                 self._on_flash(msg.data or {})
+            elif msg.event == "NEWS" and (msg.data or {}).get("symbol"):
+                self._pause(msg.data["symbol"], NEWS_PAUSE_SEC, "headline")
             elif msg.event == "IPO_LISTED" and msg.data.get("symbol"):
                 # Nothing rests in the name yet, so there is nothing to cancel.
                 self._paused_until[msg.data["symbol"]] = (
@@ -924,6 +938,20 @@ class TeamBrokerBot(_AdaptedBrokerBot):
             await super()._on_session_event(msg)
         except Exception:
             logger.exception("Could not handle session event %s", msg.event)
+
+    def _on_tape(self, msg: TradeExecution) -> None:
+        """A house desk tell (team.desk): out of the name while its block
+        plays out. If a block is due, the quotes are pulled too, since the
+        block sweeps the touch; otherwise they stay and are not requoted."""
+        tell = self.desk.on_print(msg.symbol, msg.quantity, msg.buyer_id,
+                                  msg.seller_id, msg.price, self._clock())
+        if tell is None:
+            return
+        if tell.direction:
+            self._pause(tell.symbol, TELL_PAUSE_SEC, "desk tell")
+        else:
+            self._paused_until[tell.symbol] = max(
+                self._paused_until.get(tell.symbol, 0.0), self._clock() + TELL_PAUSE_SEC)
 
     # ── events ──────────────────────────────────────────────────────────
 

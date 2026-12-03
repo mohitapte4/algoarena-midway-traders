@@ -1,0 +1,24 @@
+{
+ "headlines": 1000,
+ "folds": 5,
+ "lexicon": {
+  "accuracy": 0.894,
+  "directional_traded": 0.9746192893401016,
+  "directional_right": 0.9114583333333334,
+  "neutral_traded": 0.08490566037735849
+ },
+ "model": {
+  "accuracy": 0.997,
+  "directional_traded": 1.0,
+  "directional_right": 0.9974619289340102,
+  "neutral_traded": 0.0047169811320754715
+ },
+ "model, neutral below 0.5": {
+  "accuracy": 0.996,
+  "directional_traded": 0.998730964467005,
+  "directional_right": 0.9974587039390089,
+  "neutral_traded": 0.0047169811320754715
+ },
+ "ms_per_headline": 0.15135749999899417,
+ "features": 10754
+}
