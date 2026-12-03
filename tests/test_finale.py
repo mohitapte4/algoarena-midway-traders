@@ -109,6 +109,23 @@ def test_a_tell_rests_an_order_at_the_touch_on_the_blocks_side():
     assert t.orders.live("AAA", "buy").purpose == "tell"
 
 
+def test_a_tell_with_its_side_of_the_book_empty_rests_at_the_mark():
+    t, m, p, c = seat()
+    m.best_bid = lambda s: None                 # no bids in the name for now
+    t.marks["AAA"] = 100.0
+    s = tell(t, c, 3, "buy")
+    assert (s.side, s.price) == ("buy", 100.0)
+    assert t.orders.live("AAA", "buy").purpose == "tell"
+
+
+def test_the_mark_never_crosses_the_other_side_of_the_book():
+    t, m, p, c = seat()
+    m.best_bid = lambda s: None
+    t.marks["AAA"] = 101.0                      # above the ask (100.05)
+    s = tell(t, c, 3, "buy")
+    assert s.price == pytest.approx(m.best_ask("AAA") - 0.01)
+
+
 def test_a_tell_whose_block_goes_the_other_way_sells_from_the_shares_held():
     t, m, p, c = seat()
     s = tell(t, c, 5, "buy")                    # size 5, first tell: opposite
@@ -213,6 +230,29 @@ def test_a_headline_on_a_dear_venue_rests_at_the_touch():
     s = t.news_signal()
     assert s.side == "buy" and s.price == m.best_bid("AMD") and s.quantity < NEWS_SHARES
     assert not t.orders.live("AMD", "buy").taker
+
+
+def test_a_resting_headline_order_with_no_bids_stays_below_the_ask():
+    t, m, p, c = seat(AMD=1)
+    t.taker = 0.004
+    m.best_bid = lambda s: None
+    t.marks["AMD"] = 105.0                      # a stale mark above the ask
+    headline(t, "AMD", POSITIVE)
+    s = t.news_signal()
+    assert s.price == pytest.approx(m.best_ask("AMD") - 0.01)
+    assert not t.orders.live("AMD", "buy").taker
+
+
+def test_a_routed_seat_trades_a_headline_on_the_house_at_one_share():
+    from team.base_trader import RoutedSeat
+    t, m, p, c = seat(AMD=1)
+    r = RoutedSeat(clock=c)
+    r.on_tick(m, p)
+    r.taker, r.rebate = 0.04, -0.01             # the house: makers pay 100 bp
+    headline(r, "AMD", NEGATIVE.replace("Tesla", "AMD"))
+    s = r.news_signal()
+    assert (s.side, s.quantity, s.price) == ("sell", 1, m.best_ask("AMD"))
+    assert not r.orders.live("AMD", "sell").taker
 
 
 def test_a_neutral_headline_sends_nothing_and_quiets_the_name():

@@ -28,7 +28,7 @@ to week 10 at 13:00:20, opens at 13:10:00 with a 15-tick cross, and tick 0 is
 | --- | --- |
 | Connected ≥ 80% of the three hours, no liquidation, limits respected | Reconnect with backoff, as before. A kill-switch trip on dropped connections (6 in 5 min on one link) now clears after 2 minutes with no new drop (`team/risk.py`), so a venue that restarts a few times does not end the block. The human, reject-budget and hard-loss trips still never clear. A `MARGIN_CALL` or `LIQUIDATION` event stops new positions for the rest of the session. |
 | Futures: within margin, or deliberately flat | Flat. ARENA-10 is listed as a non-equity, so every seat marks it untradeable on its first book and never orders it; the broker does not quote it. |
-| Desk tells: ≥ 50 scored, ≥ 65% in the rule's direction | `team/desk.py`. Each confirmed tell of size 3–6 with a block due rests an order at the touch on the block's side within 0.3 s (the block starts 3 ticks later). Every tell, traded or not, quiets the name for 10 s: no other order of the seat's goes out there, and the broker stops quoting it, so the team's net order side in those ticks is the call. |
+| Desk tells: ≥ 50 scored, ≥ 65% in the rule's direction | `team/desk.py`. Each confirmed tell of size 3–6 with a block due rests an order at the touch on the block's side within 0.3 s (the block starts 3 ticks later); if that side of the book is empty, at the mark, a cent off the other side. Every tell, traded or not, quiets the name for 10 s: no other order of the seat's goes out there, and the broker stops quoting it, so the team's net order side in those ticks is the call. |
 | News: ≥ 65% right on ≥ 20 directional headlines, < 40% of neutral ones traded | `team/news.py`. Each `NEWS` headline is read in about 0.2 ms and a directional one is traded from the event handler: 10 shares across the spread where taking costs 25 bp or less, otherwise a small order at the touch. The position is closed 90 s later. Every headline, neutral or not, quiets the name for 90 s for the seat and the broker, and no tell is traded there meanwhile: a tell order would count as trading the headline. |
 
 The week 8 link orders are **off** (`LINK_ORDERS=1` turns them back on). The
@@ -104,7 +104,8 @@ also showed link orders in the tells' ticks, which is why they are off.
 
 **Before the block** (from 12:30):
 
-1. `git pull`, then `pytest tests/ -q` (all green).
+1. `git pull`, then `python -m pytest tests/ -q` (all green). On Windows use
+   this, not `make test` or bare `pytest`: neither puts the repo on the path.
 2. Check `/api/venues` for the venues that are up and their fees. Headlines
    differ from venue to venue, and each seat reads and trades the headlines
    and tells of every venue it is connected to, on that venue.
@@ -536,6 +537,7 @@ Every seat logs to `logs/<seat>_<timestamp>.log` as well as the terminal.
 | `HOTPATH ...` (once a minute)                 | Time per tick and per venue message (mean, p50, p99, max), and the gap between ticks. |
 | `MSGS   ...` (once a minute)                  | Orders, cancels, quota rejections (graded under 5%) and the cancellation-fee bill.    |
 | `TELL   AAPL desk bought 3 (...)`             | A confirmed house desk tell with a block due, and the side the seat takes.            |
+| `TELL   AAPL buy order not sent ...`          | The tell's order could not go out in time: no price at all, a limit, or a halt.       |
 | `NEWS   AAPL positive, p=0.97 ...`            | A headline, the model's call and confidence, and the order (or `no trade`).            |
 | `FINALE ...` (at the close)                   | Per venue: tells seen, traded and ordered; headlines seen and traded.                  |
 | `KILL   ... cleared`                          | A trip on dropped connections cleared after 2 minutes with no new drop.               |

@@ -1045,7 +1045,7 @@ class BaseTrader(Trader):
         for sym, trade in list(self._tell_trades.items()):
             entry = self._order_for(sym, trade.side, "tell")
             if trade.sent_at is None and now - trade.tell.t0 <= TELL_SEND_SEC and not halted:
-                touch = market.best_bid(sym) if trade.side == "buy" else market.best_ask(sym)
+                touch = self._resting_price(sym, trade.side, market)
                 if not touch:
                     continue
                 qty = TELL_SHARES if self.rebate >= 0 else 1
@@ -1073,8 +1073,27 @@ class BaseTrader(Trader):
                 if entry is not None:
                     self._cancel(entry, now)
                 else:
+                    if trade.sent_at is None:
+                        logger.info("TELL   %s %s order not sent within %.1fs (no price, "
+                                    "or a limit or the venue's state refused it)", sym,
+                                    trade.side, TELL_SEND_SEC)
                     del self._tell_trades[sym]
         return None
+
+    def _resting_price(self, sym: str, side: str, market) -> float | None:
+        """This side's touch; with that side of the book empty, the mark, kept
+        a cent off the other side's touch so the order still rests."""
+        touch = market.best_bid(sym) if side == "buy" else market.best_ask(sym)
+        if touch:
+            return touch
+        mark = self.marks.get(sym) or market.mid_price(sym)
+        if not mark:
+            return None
+        if side == "buy":
+            ask = market.best_ask(sym)
+            return round(min(mark, ask - 0.01) if ask else mark, 2)
+        bid = market.best_bid(sym)
+        return round(max(mark, bid + 0.01) if bid else mark, 2)
 
     def _tell_exit_step(self, market, now: float) -> Signal | None:
         """Offer back what the tell orders filled, at the touch, once the name
@@ -1166,7 +1185,7 @@ class BaseTrader(Trader):
                 touch * (1 - NEWS_CROSS) if touch else None)
             qty = NEWS_SHARES
         else:
-            price = (bid if buy else ask) or mark
+            price = self._resting_price(sym, plan.side, market)
             qty = NEWS_SHARES // 5 if self.rebate >= 0 else 1
         if not price:
             return None
