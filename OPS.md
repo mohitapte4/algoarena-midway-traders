@@ -21,7 +21,7 @@ Every seat now writes a journal beside its text log, `logs/<seat>_<time>.jsonl` 
 
 ## CI
 
-`pytest tests/ -q` (543 tests) and the import check, including `team.trader` and `team.broker`, pass on every push: CI_RUN_LINK.
+`pytest tests/ -q` and the import check, including `team.trader` and `team.broker`, run on every push. On commit `604b756`, CI passed 542 tests and skipped 2 (a network smoke check, and the saved-model test, which needs the scikit-learn version the model was built with): https://github.com/mohitapte4/algoarena-midway-traders/actions/runs/47026342000
 
 ## The upgrade
 
