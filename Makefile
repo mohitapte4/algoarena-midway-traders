@@ -6,7 +6,12 @@ export
 
 ARENA_URL ?= https://arena.example.edu
 # The engine lives under engine/ — every target needs it importable.
+# Windows Python splits PYTHONPATH on ';', everything else on ':'.
+ifeq ($(OS),Windows_NT)
+export PYTHONPATH := engine;.
+else
 export PYTHONPATH := engine:.
+endif
 # The season's week scenarios (the rules and event calendar of each Friday
 # block) ship under season/ so the season simulator runs offline.
 export SEASON_DIR := season
@@ -88,7 +93,8 @@ STRATEGY ?= momentum
 backtest:
 	python scripts/event_backtest.py $(FILE) --bot $(STRATEGY)
 
+# python -m puts the repo root on sys.path and runs the same Python as `make sim` (and CI)
 test:
-	pytest tests/ -q
+	python -m pytest tests/ -q
 
 .PHONY: live-momentum live-meanrev live-broker install register trader broker momentum meanrev exchange sim season replay backtest test
