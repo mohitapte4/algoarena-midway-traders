@@ -38,3 +38,11 @@ CAPITAL = {'midway_traders_broker': 400000, 'midway_traders_trader_1': 300000, '
 # (engine/exchange/config.py CASH_INTEREST_PER_TICK). No message itemizes it,
 # so team.books estimates it to explain the cash left over at reconciliation.
 CASH_INTEREST_PER_TICK = 0.000002
+
+
+def env_flag(name, default="false"):
+    """A feature flag read from the environment. Default OFF."""
+    return os.environ.get(name, default) == "true"
+
+
+USE_EMA_FILTER = env_flag("USE_EMA_FILTER")   # v1.1.0: trend filter, default OFF
