@@ -6,7 +6,8 @@ We hold no exchange licence, so the exchange-role requirements do not apply.
 
 Risk code: `team/risk.py`, enforced in each seat's order gate
 (`BaseTrader._place`, `TeamBrokerBot._send` / `_risk_refusal`). Tests: one per
-guard in `tests/test_risk_guards.py` (23 tests; `make test` runs 518, all pass).
+guard in `tests/test_risk_guards.py` (23 tests), and the HW 9 suite in
+`tests/test_my_bot.py` and `tests/test_runbook.py` (`make test` runs 628, all pass).
 
 ## Limits
 
@@ -26,17 +27,22 @@ venue grants at the open: on Nov 6 the grant alone was 78% of the broker's equit
 | Stop-loss, per position | broker | traded inventory 1.5% under water | quote only the side that reduces it, at full skew | same reasoning as the traders' stop |
 | Session loss | trader | net worth 1% below the open | exits only | a bad session for our seats was −$3k (Session 4, broker) = 1% of $300k |
 | Session loss | broker | equity 20% below the open | reducing orders only | the venue's opening grant is about 78% of the broker's equity, so equity moves with the market: a −3% market-wide print alone is −2.3%. A tight floor would stop quoting on the market's move, not ours |
-| **Kill**: hard loss | trader / broker | net worth 2% / equity 25% below the open | kill switch | past the soft limit: the exits-only rule did not hold the loss. The trader figure includes the grant (about 25% of net worth), so a market-wide drop of about 8% would also trip it; at that point stopping is the safe choice |
+| **Kill**: hard loss (daily-loss stop) | trader / broker | net worth 2% / equity 25% below the open | kill switch; a trader flattens first | past the soft limit: the exits-only rule did not hold the loss. The trader figure includes the grant (about 25% of net worth), so a market-wide drop of about 8% would also trip it; at that point stopping is the safe choice |
 | **Kill**: errors | both | 8 rejects (the venue's limit is 10) | kill switch | keeps the seat under the graded limit |
 | **Kill**: disconnects | both | 6 dropped connections on one link in 300 s (failed reconnect attempts do not count) | kill switch | Nov 6, the hosted feed's worst day, peaked at 4 per link in 5 min, and the seats still traded |
 | **Kill**: human | both | file `KILL` (all seats) or `KILL_<seat>` in the repo root | kill switch | needs no terminal, and works on Windows |
+| Stale book | trader | best bid and ask unchanged for 60 s (`STALE_SEC`) | no new positions in the name; exits still run | a maker that dies with cancel-on-disconnect off leaves quotes that look live and never move (RUNBOOK.md, RB2) |
+| Bad price | trader | a NaN, inf, zero or negative mid or order price | mid dropped before the averages; order refused | NaN fails every comparison, so `price <= 0` alone lets it through |
 | Volatility width | broker | 2 × the 5 s high-low range, capped at 150 bp | wider quotes | Week 2: a quote left at the default width lost $2,964 in a minute |
 | Toxicity width | broker | one side filled for ≥ 3 quote sizes in 30 s | ×2 width | one-sided flow is informed flow |
 | Inventory skew | broker | both quotes shift up to one width at the inventory cap | long → shade down | sells the inventory without crossing |
 
 **Kill switch** (`team/risk.py::KillSwitch`). Once tripped, the seat sends no new
 orders for the session and cancels what it has resting. The broker pulls every quote
-on every venue. It does not flatten: positions are left for the venue to mark at the
+on every venue. Only a trader's hard-loss trip, the daily-loss stop, flattens: it
+closes each position with a taker order at the touch (resent every 5 s until it
+fills) and then sends nothing more that session, even if the market recovers. A
+human, reject or disconnect trip leaves positions for the venue to mark at the
 close. To trip it by hand, `touch KILL_midway_traders_trader_2` (or `touch KILL` for
 every seat). To clear it, delete the file and restart the seat.
 
