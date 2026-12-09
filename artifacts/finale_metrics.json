@@ -1,0 +1,30 @@
+{
+  "ticks": 2000,
+  "seed": 7,
+  "symbols": [
+    "AAPL",
+    "NVDA",
+    "TSLA"
+  ],
+  "start_net_worth": 100000.0,
+  "end_net_worth": 100022.0373367,
+  "total_return": 0.0002203733670000929,
+  "vol_per_tick": 6.407206290111401e-06,
+  "sharpe_like": 0.769145459399997,
+  "max_drawdown": 0.00019269865098566063,
+  "season_score": -0.9460862553524069,
+  "season_score_with_cash_interest": 0.034407758268626035,
+  "season_snapshots": 35,
+  "season_vol_per_snapshot": 3.598242783618366e-05,
+  "fills": 18,
+  "taker_fills": 18,
+  "traded_notional": 21290.1266,
+  "turnover": 0.212901266,
+  "taker_cost": 10.6450633,
+  "maker_fees_paid": 0,
+  "maker_rebate": 0.0,
+  "fees_total": 10.6450633,
+  "gross_pnl_before_fees": 32.68239999999929,
+  "kill_switch_tripped": false,
+  "open_positions": {}
+}
