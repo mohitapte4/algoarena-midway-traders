@@ -6,7 +6,7 @@ class EMA:
 
     def __init__(self, span=20):
         self.span = span
-        self.alpha = 1.0 / span
+        self.alpha = 2.0 / (span + 1)
         self.value = None
         self.n = 0
 
