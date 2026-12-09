@@ -172,12 +172,19 @@ def test_10b_broker_reject_budget_trips_the_kill_switch(monkeypatch):
     assert not send(b, "buy", "AAPL", 5)
 
 
-def test_11_hard_loss_trips_the_kill_switch():
+def test_11_hard_loss_trips_the_kill_switch_and_flattens():
     t, m, p, c = ready()
     p.nw = NW * (1 - RiskLimits().kill_loss) - 1        # -2%
     c.t += 1
-    assert t.on_tick(m, p) is None
-    assert t.kill.tripped and "below the open" in t.kill.reason
+    s = t.on_tick(m, p)                                 # the daily-loss stop
+    assert t.kill.tripped and t.kill.flatten and "below the open" in t.kill.reason
+    assert (s.side, s.symbol, s.quantity) == ("sell", "AAA", p.positions["AAA"])
+    assert s.price == m.best_bid("AAA")                 # crosses: it must fill
+    t.on_fill("sell", "AAA", s.quantity, s.price)
+    p.positions["AAA"] = 0
+    for _ in range(3):                                  # flat: quiet for good
+        c.t += 10
+        assert t.on_tick(m, p) is None
 
 
 def test_11b_broker_hard_loss_trips_the_kill_switch(monkeypatch):

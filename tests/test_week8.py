@@ -495,5 +495,9 @@ def test_a_hard_loss_on_the_second_venue_trips_the_seats_switch():
     share_kill(home, away)
     ap.nw = 75_000.0 * (1 - away.limits.kill_loss) - 1
     c.t += 1
-    assert away.on_tick(am, ap) is None
-    assert home.kill.tripped and "below the open" in home.kill.reason
+    s = away.on_tick(am, ap)                    # the daily-loss stop: flatten
+    assert home.kill.tripped and home.kill.flatten
+    assert "below the open" in home.kill.reason
+    assert (s.side, s.symbol, s.quantity) == ("sell", "AAA", ap.positions["AAA"])
+    hs = home.on_tick(m, p)                     # one switch: the home seat closes too
+    assert (hs.side, hs.symbol, hs.quantity) == ("sell", "AAA", p.positions["AAA"])

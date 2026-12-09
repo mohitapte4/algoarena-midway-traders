@@ -170,9 +170,19 @@ NEWS_HOLD_SEC = 90.0      # the position is closed after the move
 NEWS_EXIT_SEC = 60.0      # and the exit given this long
 NEWS_QUIET_SEC = 90.0     # every headline, directional or not: no other order
                           # of the seat's in the name for this long
+# The daily-loss stop (RiskLimits.kill_loss): the kill switch trips and the
+# seat closes what it holds, one taker order a tick at the touch, then sends
+# nothing for the rest of the session. A closing order that has not filled
+# by FLATTEN_RESEND_SEC is cancelled and sent again at the new touch.
+FLATTEN = "flatten"
+FLATTEN_RESEND_SEC = 5.0
+# A touch that has not moved for this long is a frozen book (a dead maker's
+# quotes left resting): the strategy opens nothing new in the name; exits
+# still run.
+STALE_SEC = 60.0
 # What may still trade a quiet name: the headline and tell orders, flashes,
-# and the scheduled-event trades (rare, and a race).
-QUIET_PURPOSES = ("tell", "news", "flash", RIDE, FADE, "reaction")
+# the scheduled-event trades (rare, and a race), and the loss stop's exits.
+QUIET_PURPOSES = ("tell", "news", "flash", RIDE, FADE, "reaction", FLATTEN)
 
 
 @dataclass
@@ -322,6 +332,9 @@ class BaseTrader(Trader):
         self._news_quiet: dict[str, float] = {}   # symbol -> a headline's window ends
         self.finale_counts: Counter[str] = Counter()
         self._margin_call = False
+        # symbol -> ((best bid, best ask), when that touch was first seen)
+        self._touch_seen: dict[str, tuple[tuple, float]] = {}
+        self._stale_names: set[str] = set()
 
         # rolling statistics fed by every book update (on_book), O(1) each
         self._stats: dict[str, dict[int, RollingWindow]] = {}
@@ -373,6 +386,9 @@ class BaseTrader(Trader):
         self._book_ipo(portfolio)
 
         net_worth = portfolio.net_worth(market)
+        # The daily-loss stop is checked before any signal logic runs.
+        if self._loss_stop(net_worth):
+            return self._kill_step(market, portfolio)
         if self._start_net_worth is not None:
             self._halted = self.limits.halted(net_worth, self._start_net_worth)
         # A flash pays only the first orders in, so it comes before anything.
@@ -397,10 +413,6 @@ class BaseTrader(Trader):
                 return signal or self._reaction_signal(market, now, False)
             self._start_net_worth = net_worth
             logger.info("RISK   session reference net worth %.2f", net_worth)
-        if self.limits.kill_hit(net_worth, self._start_net_worth):
-            self.kill.trip(f"net worth {net_worth:,.2f} is {self.limits.kill_loss:.0%} "
-                           f"below the open ({self._start_net_worth:,.2f})")
-            return self._kill_step(market, portfolio)
         halted = self.limits.halted(net_worth, self._start_net_worth)
         if halted and not self._halt_logged:
             self._halt_logged = True
@@ -741,8 +753,8 @@ class BaseTrader(Trader):
     def on_book(self, symbol: str, mid: float) -> None:
         """A book update (team.venue.TeamBot): O(1) per rolling window, at
         most one mid per SAMPLE_SEC however fast the feed."""
-        if not mid or mid <= 0:
-            return
+        if not mid or not math.isfinite(mid) or mid <= 0:
+            return          # NaN passes both `not mid` and `mid <= 0`
         self._book_feed = True
         if not self._sampler.due(symbol, self._clock()):
             return
@@ -1939,10 +1951,10 @@ class BaseTrader(Trader):
         the name (every other source keeps to one per symbol and side).
         """
         purpose = purpose or reason
-        if self.kill.tripped:
+        if self.kill.tripped and not (self.kill.flatten and purpose == FLATTEN):
             return None
-        if (self._stopped or not price or qty < 1 or symbol in self.untradeable
-                or self.trading_state.blocked(symbol)):
+        if (self._stopped or not price or not math.isfinite(price) or price <= 0 or qty < 1
+                or symbol in self.untradeable or self.trading_state.blocked(symbol)):
             return None
         if now < self._paused_until or now < self._cooldown.get(symbol, 0.0):
             return None
@@ -1970,7 +1982,7 @@ class BaseTrader(Trader):
             cash = self._portfolio.cash if self._portfolio is not None else 0.0
             room = cash / (1 + self.taker) - self.orders.open_buy_notional()
             qty = min(qty, int(room // price) if room > 0 else 0)
-            if not purpose.startswith("fade"):
+            if not purpose.startswith(("fade", FLATTEN)):
                 qty = self._hard_gross_cut(symbol, qty, price)
         if qty < 1:
             return None
@@ -2005,14 +2017,70 @@ class BaseTrader(Trader):
             return max(allowed, 0)
         return qty
 
-    def _kill_step(self, market, portfolio) -> None:
-        """The kill switch is tripped: send nothing new and cancel every
-        order still resting."""
+    def _stale(self, symbol: str, market, now: float) -> bool:
+        """True once the name's best bid and ask have not moved for STALE_SEC.
+
+        A market maker that dies with CANCEL_ON_DISCONNECT off leaves its
+        quotes in the book: the touch is there, the arithmetic works, and the
+        price never moves again. The strategy opens nothing new in such a
+        name until the touch changes. Call it every tick for the names the
+        strategy reads.
+        """
+        touch = (market.best_bid(symbol), market.best_ask(symbol))
+        seen = self._touch_seen.get(symbol)
+        if seen is None or seen[0] != touch:
+            self._touch_seen[symbol] = (touch, now)
+            if symbol in self._stale_names:
+                self._stale_names.discard(symbol)
+                logger.info("STALE  %s: the touch moved again", symbol)
+            return False
+        if now - seen[1] < STALE_SEC:
+            return False
+        if symbol not in self._stale_names:
+            self._stale_names.add(symbol)
+            logger.warning("STALE  %s: best bid/ask %s unchanged for %.0fs: no new "
+                           "positions in it until it moves", symbol, touch, now - seen[1])
+        return True
+
+    def _loss_stop(self, net_worth: float) -> bool:
+        """The daily-loss stop: once net worth is `kill_loss` below its value
+        at the open, trip the kill switch with flatten. True if it trips now."""
+        if (self._start_net_worth is None
+                or not self.limits.kill_hit(net_worth, self._start_net_worth)):
+            return False
+        return self.kill.trip(f"net worth {net_worth:,.2f} on {self.venue} is "
+                              f"{self.limits.kill_loss:.0%} below the open "
+                              f"({self._start_net_worth:,.2f})", flatten=True)
+
+    def _kill_step(self, market, portfolio) -> Signal | None:
+        """The kill switch is tripped: cancel every order still resting and
+        send nothing new, except, after the daily-loss stop, the orders that
+        close the seat's positions (team.risk.KillSwitch)."""
         now = self._clock()
         self._market, self._portfolio = market, portfolio
         self.orders.expire(now)
         for order in list(self.orders):
-            self._cancel(order, now)
+            if order.purpose != FLATTEN or now - order.sent_at >= FLATTEN_RESEND_SEC:
+                self._cancel(order, now)
+        if self.kill.flatten:
+            return self._flatten_step(market, portfolio, now)
+        return None
+
+    def _flatten_step(self, market, portfolio, now: float) -> Signal | None:
+        """One closing order a tick, crossing the touch, until nothing is
+        held long or short; then None for the rest of the session."""
+        for symbol in sorted(portfolio.positions):
+            held = int(portfolio.positions.get(symbol) or 0)
+            if not held or symbol in self.untradeable:
+                continue
+            touch = market.best_bid(symbol) if held > 0 else market.best_ask(symbol)
+            if not touch or not math.isfinite(touch):
+                continue                # no book on that side: try next tick
+            signal = self._place(symbol, "sell" if held > 0 else "buy", abs(held),
+                                 touch, now, f"flatten {held:+d} after the daily-loss stop",
+                                 taker=True, purpose=FLATTEN)
+            if signal is not None:
+                return signal
         return None
 
     def _cancel(self, order: Order, now: float) -> None:
@@ -2162,11 +2230,7 @@ class RoutedSeat(BaseTrader):
         if (self._start_net_worth is None
                 and self._has_server_state(portfolio, net_worth)):
             self._start_net_worth = net_worth
-        if (self._start_net_worth is not None
-                and self.limits.kill_hit(net_worth, self._start_net_worth)):
-            self.kill.trip(f"net worth {net_worth:,.2f} on {self.venue} is "
-                           f"{self.limits.kill_loss:.0%} below the open "
-                           f"({self._start_net_worth:,.2f})")
+        if self._loss_stop(net_worth):
             return self._kill_step(market, portfolio)
         halted = (self._start_net_worth is not None
                   and self.limits.halted(net_worth, self._start_net_worth))

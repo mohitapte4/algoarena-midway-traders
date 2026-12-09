@@ -86,8 +86,9 @@ class RiskLimits:
         Returns the quantity and, when it is below `wanted`, the name of the
         limit that bound; an empty string means nothing was cut.
         """
-        if wanted < 1 or price <= 0 or net_worth <= 0:
-            return 0, "no price or net worth"
+        if (wanted < 1 or not math.isfinite(price) or price <= 0
+                or not math.isfinite(net_worth) or net_worth <= 0):
+            return 0, "no price or net worth"     # NaN fails every comparison
         room = {
             "order size": self.max_order * net_worth,
             "concentration": self.max_symbol * net_worth - symbol_value,
@@ -230,7 +231,9 @@ class KillSwitch:
         Works on Windows, where a signal would not. Delete the file and
         restart the seat to clear it.
       * the reject budget (the seat calls trip)
-      * a hard loss (the seat calls trip)
+      * a hard loss, the daily-loss stop (the seat calls trip with
+        flatten=True): the seat closes every position first, one taker
+        order a tick, and only then goes quiet
       * MAX_DROPS dropped connections on one link within DROP_WINDOW_SEC
         (on_disconnect; the broker has one link per venue). This one clears
         once the links have held for DROP_RESET_SEC since the last drop.
@@ -243,6 +246,7 @@ class KillSwitch:
     drop_window_sec: float = DROP_WINDOW_SEC
     drop_reset_sec: float = DROP_RESET_SEC
     reason: str | None = None
+    flatten: bool = False           # close every position before going quiet
     _drop_trip: bool = False
     _last_drop: float = -math.inf
     _drops: dict = field(default_factory=dict)      # link -> drop times
@@ -252,13 +256,15 @@ class KillSwitch:
     def tripped(self) -> bool:
         return self.reason is not None
 
-    def trip(self, reason: str) -> bool:
-        """Trip once; True if this call tripped it."""
+    def trip(self, reason: str, *, flatten: bool = False) -> bool:
+        """Trip once; True if this call tripped it. With `flatten` the seat
+        closes its positions before it goes quiet (the daily-loss stop)."""
         if self.tripped:
             return False
         self.reason = reason
-        logger.error("KILL   %s tripped: %s — no new orders this session",
-                     self.seat, reason)
+        self.flatten = flatten
+        logger.error("KILL   %s tripped: %s — %sno new orders this session",
+                     self.seat, reason, "flatten, then " if flatten else "")
         return True
 
     def poll(self) -> None:

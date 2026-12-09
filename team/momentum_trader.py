@@ -48,6 +48,7 @@ Run (0.1 s loop — reaction speed decides the event race):
 from __future__ import annotations
 
 import logging
+import math
 import os
 
 from team.base_trader import BaseTrader, Signal, configure_logging
@@ -63,6 +64,22 @@ TAKE_PROFIT_X = 2.0       # book the gain at twice the entry buffer (0.6% at 0.3
 TRAIL_X = 1.0             # once up one buffer, give back at most one buffer
 MAX_HOLD_SEC = 120.0      # a crossover trade is a short-horizon bet
 MAX_POSITION = 4 * QUANTITY   # shares the crossover may build in one name
+
+
+def crossover(short_ma: float, long_ma: float, buffer: float = BUFFER) -> int:
+    """The trend call: +1 when the short average is more than `buffer` above
+    the long one, -1 when more than `buffer` below, 0 in between.
+
+    Pure: no I/O, no clock, no state. A missing, zero or NaN average is no
+    call, so a bad price can never become an order.
+    """
+    if not (math.isfinite(short_ma) and math.isfinite(long_ma)) or long_ma <= 0:
+        return 0
+    if short_ma > long_ma * (1 + buffer):
+        return 1
+    if short_ma < long_ma * (1 - buffer):
+        return -1
+    return 0
 
 
 class MomentumTrader(BaseTrader):
@@ -162,11 +179,14 @@ class MomentumTrader(BaseTrader):
         for symbol in sorted(market.symbols()):
             if self._in_window(symbol, now):
                 continue
+            stale = self._stale(symbol, market, now)
             long_w = self._rolling(market, symbol, LONG_WINDOW)
             if long_w is None or not long_w.full:
                 continue
             short_ma = self._rolling(market, symbol, SHORT_WINDOW).mean
             long_ma = long_w.mean
+            if not (math.isfinite(short_ma) and math.isfinite(long_ma) and long_ma > 0):
+                continue                          # a bad print in the window: no view
             trend = f"short {short_ma:.2f} / long {long_ma:.2f}"
 
             pos = self._track(symbol, market, now)
@@ -179,8 +199,11 @@ class MomentumTrader(BaseTrader):
                     return booked
                 if booked:
                     continue                      # an exit is working
+            if stale:
+                continue                          # a frozen book: exits only
 
-            if short_ma > long_ma * (1 + buffer) and not halted:
+            view = crossover(short_ma, long_ma, buffer)
+            if view > 0 and not halted:
                 if pos >= MAX_POSITION:
                     continue                      # big enough: no more adding
                 signal = self._quote(symbol, "buy", min(QUANTITY, MAX_POSITION - max(pos, 0)),
@@ -190,7 +213,7 @@ class MomentumTrader(BaseTrader):
                 continue
 
             self._withdraw(symbol, "buy", now)
-            if short_ma < long_ma * (1 - buffer):
+            if view < 0:
                 qty = min(QUANTITY, self.sellable(symbol, allow_short=pos > -MAX_POSITION))
                 if qty >= 1:
                     signal = self._quote(symbol, "sell", qty, now, trend,
