@@ -51,8 +51,11 @@ import logging
 import math
 import os
 
-from team.base_trader import BaseTrader, Signal, configure_logging
+from team import config
+from team.base_trader import SAMPLE_SEC, BaseTrader, Signal, configure_logging
 from team.events import FADE, RIDE
+from team.indicators import EMA
+from team.rolling import Sampler
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +67,8 @@ TAKE_PROFIT_X = 2.0       # book the gain at twice the entry buffer (0.6% at 0.3
 TRAIL_X = 1.0             # once up one buffer, give back at most one buffer
 MAX_HOLD_SEC = 120.0      # a crossover trade is a short-horizon bet
 MAX_POSITION = 4 * QUANTITY   # shares the crossover may build in one name
+EMA_SPAN = 120                # samples (SAMPLE_SEC apart, 60 s live): slower than the 40-sample
+                              # long average, or it would agree with every crossover call
 
 
 def crossover(short_ma: float, long_ma: float, buffer: float = BUFFER) -> int:
@@ -93,6 +98,35 @@ class MomentumTrader(BaseTrader):
         super().__init__(*args, **kwargs)
         self._opened: dict[str, tuple[int, float]] = {}   # symbol -> (side, when)
         self._best: dict[str, float] = {}   # best bid (long) / ask (short) since then
+        # USE_EMA_FILTER (default OFF): symbol -> EMA of the sampled mids
+        self.ema: dict[str, EMA] = {}
+        self._ema_sampler = Sampler(SAMPLE_SEC)
+
+    def _tick(self, market, portfolio) -> Signal | None:
+        if config.USE_EMA_FILTER:                 # feature flag, default OFF
+            self._update_trend(market)            # sends nothing: the kill switch still decides first
+        return super()._tick(market, portfolio)
+
+    def _update_trend(self, market) -> None:
+        """One O(1) EMA update per symbol per sample, before any early return
+        in the tick (a tick that returns on an event would otherwise starve
+        the other names' averages). Fed the crossover's own price stream."""
+        now = self._clock()
+        for symbol in market.symbols():
+            window = self._rolling(market, symbol, SHORT_WINDOW)
+            px = window.last if window else None
+            if (px and math.isfinite(px) and px > 0
+                    and self._ema_sampler.due(symbol, now)):
+                self.ema.setdefault(symbol, EMA(span=EMA_SPAN)).update(px)
+
+    def _trend_agrees(self, symbol: str, view: int, market) -> bool:
+        """Buy only above the EMA, sell only below it, never before it is warm."""
+        ema = self.ema.get(symbol)
+        window = self._rolling(market, symbol, SHORT_WINDOW)
+        last = window.last if window else None
+        if view == 0 or ema is None or not ema.ready or last is None:
+            return False
+        return last > ema.value if view > 0 else last < ema.value
 
     def _own_position(self, symbol: str) -> int:
         """Shares this seat bought (+) or sold short (-) and still carries."""
@@ -203,6 +237,8 @@ class MomentumTrader(BaseTrader):
                 continue                          # a frozen book: exits only
 
             view = crossover(short_ma, long_ma, buffer)
+            if config.USE_EMA_FILTER and not self._trend_agrees(symbol, view, market):
+                view = 0                          # v1.1.0 trend filter, default OFF
             if view > 0 and not halted:
                 if pos >= MAX_POSITION:
                     continue                      # big enough: no more adding
