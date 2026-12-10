@@ -42,7 +42,7 @@ CASH_INTEREST_PER_TICK = 0.000002
 
 def env_flag(name, default="false"):
     """A feature flag read from the environment. Default OFF."""
-    return os.environ.get(name, default) == "true"
+    return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
 
 
 USE_EMA_FILTER = env_flag("USE_EMA_FILTER")   # v1.1.0: trend filter, default OFF

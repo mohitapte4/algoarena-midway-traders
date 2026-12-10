@@ -3,6 +3,9 @@ All notable changes to our bot. Versions are MAJOR.MINOR.PATCH (semver).
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-09
+- Fixed: USE_EMA_FILTER=1 (and TRUE, yes, on) now turns the flag on.
+
 ## [1.1.0] - 2026-12-09
 - Added: EMA trend filter behind `USE_EMA_FILTER` (default off).
 
