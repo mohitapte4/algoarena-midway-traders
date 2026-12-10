@@ -2,6 +2,7 @@
 All notable changes to our bot. Versions are MAJOR.MINOR.PATCH (semver).
 
 ## [Unreleased]
+- Added: the season postmortem (`POSTMORTEM.md`) and the scripts and results behind its finale numbers.
 
 ## [1.1.1] - 2026-12-09
 - Fixed: USE_EMA_FILTER=1 (and TRUE, yes, on) now turns the flag on.

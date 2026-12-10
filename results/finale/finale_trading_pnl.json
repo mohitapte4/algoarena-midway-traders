@@ -1,0 +1,238 @@
+{
+  "block": [
+    "2026-12-03T13:10:30-06:00",
+    "2026-12-03T16:00:00-06:00"
+  ],
+  "rows": [
+    {
+      "seat": "broker",
+      "venue": "feed-8767",
+      "fills": 1396,
+      "taker_fills": 18,
+      "notional": 966924.88,
+      "fees": -456.42,
+      "trading_pnl": 2147.69,
+      "fills_outside_block": 8,
+      "fee_schedule": [
+        0.0007,
+        0.0005
+      ]
+    },
+    {
+      "seat": "broker",
+      "venue": "feed-8769",
+      "fills": 1620,
+      "taker_fills": 24,
+      "notional": 1378314.7,
+      "fees": -776.58,
+      "trading_pnl": 226.94,
+      "fills_outside_block": 79,
+      "fee_schedule": [
+        0.0009,
+        0.0006
+      ]
+    },
+    {
+      "seat": "broker",
+      "venue": "feed-8770",
+      "fills": 404,
+      "taker_fills": 7,
+      "notional": 392054.95,
+      "fees": -187.51,
+      "trading_pnl": -20.81,
+      "fills_outside_block": 23,
+      "fee_schedule": [
+        0.0008,
+        0.0005
+      ]
+    },
+    {
+      "seat": "broker",
+      "venue": "feed-8773",
+      "fills": 445,
+      "taker_fills": 8,
+      "notional": 559887.86,
+      "fees": -206.74,
+      "trading_pnl": -1971.83,
+      "fills_outside_block": 24,
+      "fee_schedule": [
+        0.0006,
+        0.0004
+      ]
+    },
+    {
+      "seat": "trader_1",
+      "venue": "feed",
+      "fills": 89,
+      "taker_fills": 0,
+      "notional": 28784.48,
+      "fees": 287.84,
+      "trading_pnl": -229.96,
+      "fills_outside_block": 0,
+      "fee_schedule": [
+        0.04,
+        -0.01
+      ]
+    },
+    {
+      "seat": "trader_1",
+      "venue": "feed-8767",
+      "fills": 216,
+      "taker_fills": 68,
+      "notional": 276289.46,
+      "fees": 29.85,
+      "trading_pnl": 569.0,
+      "fills_outside_block": 1,
+      "fee_schedule": [
+        0.0007,
+        0.0005
+      ]
+    },
+    {
+      "seat": "trader_1",
+      "venue": "feed-8769",
+      "fills": 191,
+      "taker_fills": 72,
+      "notional": 289133.95,
+      "fees": 77.14,
+      "trading_pnl": 545.9,
+      "fills_outside_block": 0,
+      "fee_schedule": [
+        0.0009,
+        0.0006
+      ]
+    },
+    {
+      "seat": "trader_1",
+      "venue": "feed-8770",
+      "fills": 220,
+      "taker_fills": 68,
+      "notional": 242179.21,
+      "fees": 44.2,
+      "trading_pnl": 352.09,
+      "fills_outside_block": 2,
+      "fee_schedule": [
+        0.0008,
+        0.0005
+      ]
+    },
+    {
+      "seat": "trader_1",
+      "venue": "feed-8773",
+      "fills": 1935,
+      "taker_fills": 360,
+      "notional": 1749606.12,
+      "fees": -214.76,
+      "trading_pnl": -7391.68,
+      "fills_outside_block": 28,
+      "fee_schedule": [
+        0.0006,
+        0.0004
+      ]
+    },
+    {
+      "seat": "trader_2",
+      "venue": "feed",
+      "fills": 100,
+      "taker_fills": 0,
+      "notional": 31100.89,
+      "fees": 311.01,
+      "trading_pnl": -185.8,
+      "fills_outside_block": 0,
+      "fee_schedule": [
+        0.04,
+        -0.01
+      ]
+    },
+    {
+      "seat": "trader_2",
+      "venue": "feed-8767",
+      "fills": 403,
+      "taker_fills": 85,
+      "notional": 497510.5,
+      "fees": -51.81,
+      "trading_pnl": 709.75,
+      "fills_outside_block": 10,
+      "fee_schedule": [
+        0.0007,
+        0.0005
+      ]
+    },
+    {
+      "seat": "trader_2",
+      "venue": "feed-8769",
+      "fills": 217,
+      "taker_fills": 78,
+      "notional": 290045.45,
+      "fees": 76.49,
+      "trading_pnl": 159.85,
+      "fills_outside_block": 2,
+      "fee_schedule": [
+        0.0009,
+        0.0006
+      ]
+    },
+    {
+      "seat": "trader_2",
+      "venue": "feed-8770",
+      "fills": 202,
+      "taker_fills": 70,
+      "notional": 224655.71,
+      "fees": 52.17,
+      "trading_pnl": 239.85,
+      "fills_outside_block": 3,
+      "fee_schedule": [
+        0.0008,
+        0.0005
+      ]
+    },
+    {
+      "seat": "trader_2",
+      "venue": "feed-8773",
+      "fills": 288,
+      "taker_fills": 72,
+      "notional": 284918.26,
+      "fees": -4.33,
+      "trading_pnl": -131.1,
+      "fills_outside_block": 2,
+      "fee_schedule": [
+        0.0006,
+        0.0004
+      ]
+    }
+  ],
+  "by_seat": {
+    "broker": {
+      "fills": 3865,
+      "taker_fills": 57,
+      "notional": 3297182.39,
+      "fees": -1627.25,
+      "trading_pnl": 381.99,
+      "fills_outside_block": 134
+    },
+    "trader_1": {
+      "fills": 2651,
+      "taker_fills": 568,
+      "notional": 2585993.22,
+      "fees": 224.27,
+      "trading_pnl": -6154.65,
+      "fills_outside_block": 31
+    },
+    "trader_2": {
+      "fills": 1210,
+      "taker_fills": 305,
+      "notional": 1328230.81,
+      "fees": 383.53,
+      "trading_pnl": 792.55,
+      "fills_outside_block": 17
+    }
+  },
+  "total": {
+    "fills": 7726,
+    "taker_fills": 930,
+    "notional": 7211406.42,
+    "fees": -1019.45,
+    "trading_pnl": -4980.11,
+    "fills_outside_block": 182
+  }
+}
