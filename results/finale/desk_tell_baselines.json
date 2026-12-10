@@ -1,0 +1,36 @@
+{
+  "train": {
+    "sessions": 140,
+    "tells": 70852,
+    "with_a_block": 52800,
+    "our_rule": 0.7759627069346774,
+    "our_rule_n": 50197,
+    "follow_the_tell": 0.5010037878787879,
+    "fade_the_tell": 0.49899621212121215,
+    "momentum_10_tick": 0.50444719550519,
+    "momentum_n": 52505,
+    "always_buy": 0.5013636363636363,
+    "naive_mark_label": {
+      "n": 70605,
+      "follow_the_tell": 0.5010834926704908,
+      "momentum_10_tick": 0.5510326164364051
+    }
+  },
+  "test": {
+    "sessions": 60,
+    "tells": 30208,
+    "with_a_block": 22631,
+    "our_rule": 0.7746956602546232,
+    "our_rule_n": 21522,
+    "follow_the_tell": 0.5009500243029473,
+    "fade_the_tell": 0.49904997569705273,
+    "momentum_10_tick": 0.5026236214870153,
+    "momentum_n": 22488,
+    "always_buy": 0.5028500729088419,
+    "naive_mark_label": {
+      "n": 30119,
+      "follow_the_tell": 0.5021083037285434,
+      "momentum_10_tick": 0.5523529608229518
+    }
+  }
+}
