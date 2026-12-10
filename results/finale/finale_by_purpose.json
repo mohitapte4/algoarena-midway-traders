@@ -1,0 +1,194 @@
+{
+  "broker": {
+    "(none)": {
+      "fills": 3999,
+      "notional": 3424033,
+      "fees": -1666.79,
+      "pnl": 795.17
+    }
+  },
+  "trader_1": {
+    "quote": {
+      "fills": 1260,
+      "notional": 1018210,
+      "fees": -407.28,
+      "pnl": -10377.26
+    },
+    "ride exit (time)": {
+      "fills": 51,
+      "notional": 65395,
+      "fees": 39.24,
+      "pnl": -1774.05
+    },
+    "tell exit": {
+      "fills": 354,
+      "notional": 251621,
+      "fees": -14.03,
+      "pnl": -1405.52
+    },
+    "news exit": {
+      "fills": 128,
+      "notional": 260588,
+      "fees": 215.76,
+      "pnl": -1137.99
+    },
+    "fade sell": {
+      "fills": 6,
+      "notional": 12198,
+      "fees": 7.32,
+      "pnl": -1059.51
+    },
+    "stop-loss": {
+      "fills": 50,
+      "notional": 77756,
+      "fees": 46.65,
+      "pnl": -866.91
+    },
+    "(none)": {
+      "fills": 160,
+      "notional": 143085,
+      "fees": -29.62,
+      "pnl": -235.21
+    },
+    "flash exit": {
+      "fills": 3,
+      "notional": 3265,
+      "fees": -1.31,
+      "pnl": -231.07
+    },
+    "reaction": {
+      "fills": 5,
+      "notional": 3764,
+      "fees": -1.51,
+      "pnl": -14.58
+    },
+    "ride exit (resting at target)": {
+      "fills": 1,
+      "notional": 26,
+      "fees": -0.01,
+      "pnl": -0.81
+    },
+    "starter": {
+      "fills": 3,
+      "notional": 976,
+      "fees": 0.59,
+      "pnl": 74.71
+    },
+    "flash entry": {
+      "fills": 1,
+      "notional": 3246,
+      "fees": -1.3,
+      "pnl": 252.67
+    },
+    "trailing stop": {
+      "fills": 78,
+      "notional": 74494,
+      "fees": 44.7,
+      "pnl": 286.72
+    },
+    "fade rebuy (time)": {
+      "fills": 4,
+      "notional": 5718,
+      "fees": 3.43,
+      "pnl": 588.4
+    },
+    "fade rebuy (resting)": {
+      "fills": 1,
+      "notional": 6218,
+      "fees": -2.49,
+      "pnl": 725.52
+    },
+    "tell": {
+      "fills": 307,
+      "notional": 253914,
+      "fees": -13.89,
+      "pnl": 1185.21
+    },
+    "short stop": {
+      "fills": 62,
+      "notional": 104201,
+      "fees": 62.52,
+      "pnl": 1521.49
+    },
+    "ride entry": {
+      "fills": 38,
+      "notional": 65479,
+      "fees": 39.29,
+      "pnl": 3193.29
+    },
+    "news entry": {
+      "fills": 170,
+      "notional": 274080,
+      "fees": 239.93,
+      "pnl": 3560.49
+    }
+  },
+  "trader_2": {
+    "quote": {
+      "fills": 158,
+      "notional": 193525,
+      "fees": -96.76,
+      "pnl": -1735.84
+    },
+    "news exit": {
+      "fills": 139,
+      "notional": 268862,
+      "fees": 220.09,
+      "pnl": -1568.66
+    },
+    "(none)": {
+      "fills": 58,
+      "notional": 47140,
+      "fees": 2.15,
+      "pnl": -1328.26
+    },
+    "tell exit": {
+      "fills": 364,
+      "notional": 254700,
+      "fees": 1.66,
+      "pnl": -659.84
+    },
+    "flash exit": {
+      "fills": 3,
+      "notional": 2904,
+      "fees": -1.45,
+      "pnl": -100.87
+    },
+    "reaction": {
+      "fills": 7,
+      "notional": 8590,
+      "fees": -4.29,
+      "pnl": 19.94
+    },
+    "tell": {
+      "fills": 303,
+      "notional": 257329,
+      "fees": 0.38,
+      "pnl": 78.74
+    },
+    "starter": {
+      "fills": 1,
+      "notional": 1014,
+      "fees": 0.71,
+      "pnl": 112.94
+    },
+    "flash entry": {
+      "fills": 4,
+      "notional": 5384,
+      "fees": -2.69,
+      "pnl": 156.85
+    },
+    "stop-loss": {
+      "fills": 26,
+      "notional": 50913,
+      "fees": 35.64,
+      "pnl": 2227.3
+    },
+    "news entry": {
+      "fills": 164,
+      "notional": 274267,
+      "fees": 239.22,
+      "pnl": 3367.47
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "block": [
+    "2026-12-03T13:10:30-06:00",
+    "2026-12-03T16:00:00-06:00"
+  ],
+  "ticks_per_second": 0.5879,
+  "snapshot_every_s": 102.1,
+  "seats": {
+    "broker": {
+      "venues": [
+        "feed-8767",
+        "feed-8769",
+        "feed-8770",
+        "feed-8773"
+      ],
+      "snapshots": 100,
+      "start": 974523.0,
+      "end": 988807.0,
+      "cumulative_return": 0.014657,
+      "vol_per_snapshot": 0.00120007,
+      "max_drawdown": 0.008239,
+      "risk_adjusted": 0.0227
+    },
+    "trader_1": {
+      "venues": [
+        "feed",
+        "feed-8767",
+        "feed-8769",
+        "feed-8770",
+        "feed-8773"
+      ],
+      "snapshots": 100,
+      "start": 1220788.0,
+      "end": 1227463.0,
+      "cumulative_return": 0.005468,
+      "vol_per_snapshot": 0.0010607,
+      "max_drawdown": 0.008761,
+      "risk_adjusted": -0.0617
+    },
+    "trader_2": {
+      "venues": [
+        "feed",
+        "feed-8767",
+        "feed-8769",
+        "feed-8770",
+        "feed-8773"
+      ],
+      "snapshots": 100,
+      "start": 1245137.0,
+      "end": 1262523.0,
+      "cumulative_return": 0.013963,
+      "vol_per_snapshot": 0.00117584,
+      "max_drawdown": 0.009379,
+      "risk_adjusted": 0.0173
+    }
+  }
+}

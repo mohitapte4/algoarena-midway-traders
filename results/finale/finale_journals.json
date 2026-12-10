@@ -1,0 +1,557 @@
+{
+  "uptime": {
+    "broker": {
+      "feed-8767": 0.8778,
+      "feed-8769": 0.8806,
+      "feed-8770": 0.8787,
+      "feed-8773": 0.8778
+    },
+    "trader_1": {
+      "feed": 0.862,
+      "feed-8767": 0.862,
+      "feed-8769": 0.862,
+      "feed-8770": 0.862,
+      "feed-8773": 0.862
+    },
+    "trader_2": {
+      "feed": 0.863,
+      "feed-8767": 0.863,
+      "feed-8769": 0.863,
+      "feed-8770": 0.863,
+      "feed-8773": 0.863
+    }
+  },
+  "pnl": {
+    "broker": {
+      "feed-8767": {
+        "start_net_worth": null,
+        "end_pnl": 40755.7,
+        "min_pnl": -371.7,
+        "max_pnl": 41127.0,
+        "max_drawdown_usd": 957.7
+      },
+      "feed-8769": {
+        "start_net_worth": null,
+        "end_pnl": 34787.2,
+        "min_pnl": -610.47,
+        "max_pnl": 35245.2,
+        "max_drawdown_usd": 6243.4
+      },
+      "feed-8770": {
+        "start_net_worth": null,
+        "end_pnl": 35915.5,
+        "min_pnl": -418.85,
+        "max_pnl": 36132.7,
+        "max_drawdown_usd": 4236.0
+      },
+      "feed-8773": {
+        "start_net_worth": null,
+        "end_pnl": 45963.4,
+        "min_pnl": 223.74,
+        "max_pnl": 46107.5,
+        "max_drawdown_usd": 2489.0
+      }
+    },
+    "trader_1": {
+      "feed": {
+        "start_net_worth": 528713.0,
+        "end_pnl": 9690.27,
+        "min_pnl": 0.0,
+        "max_pnl": 11073.8,
+        "max_drawdown_usd": 1625.18
+      },
+      "feed-8767": {
+        "start_net_worth": 147673.0,
+        "end_pnl": 20046.9,
+        "min_pnl": -633.45,
+        "max_pnl": 20046.9,
+        "max_drawdown_usd": 1742.6
+      },
+      "feed-8769": {
+        "start_net_worth": 217383.0,
+        "end_pnl": 15990.8,
+        "min_pnl": -3157.29,
+        "max_pnl": 15990.8,
+        "max_drawdown_usd": 9169.58
+      },
+      "feed-8770": {
+        "start_net_worth": 147504.0,
+        "end_pnl": 16896.0,
+        "min_pnl": -1911.09,
+        "max_pnl": 17691.3,
+        "max_drawdown_usd": 2699.55
+      },
+      "feed-8773": {
+        "start_net_worth": 160898.0,
+        "end_pnl": 35675.3,
+        "min_pnl": 0.0,
+        "max_pnl": 35700.2,
+        "max_drawdown_usd": 2466.2
+      }
+    },
+    "trader_2": {
+      "feed": {
+        "start_net_worth": 549303.0,
+        "end_pnl": 12824.5,
+        "min_pnl": 0.0,
+        "max_pnl": 15563.2,
+        "max_drawdown_usd": 2952.2
+      },
+      "feed-8767": {
+        "start_net_worth": 129742.0,
+        "end_pnl": 37904.1,
+        "min_pnl": 0.0,
+        "max_pnl": 38139.3,
+        "max_drawdown_usd": 1418.9
+      },
+      "feed-8769": {
+        "start_net_worth": 217383.0,
+        "end_pnl": 13777.2,
+        "min_pnl": -3690.08,
+        "max_pnl": 15592.8,
+        "max_drawdown_usd": 9796.97
+      },
+      "feed-8770": {
+        "start_net_worth": 147473.0,
+        "end_pnl": 16818.3,
+        "min_pnl": -1959.81,
+        "max_pnl": 17618.7,
+        "max_drawdown_usd": 2667.2
+      },
+      "feed-8773": {
+        "start_net_worth": 183291.0,
+        "end_pnl": 24698.8,
+        "min_pnl": -85.99,
+        "max_pnl": 24698.8,
+        "max_drawdown_usd": 1598.78
+      }
+    }
+  },
+  "futures": {
+    "broker": {
+      "orders": 0,
+      "fills": 0
+    },
+    "trader_1": {
+      "orders": 0,
+      "fills": 0
+    },
+    "trader_2": {
+      "orders": 0,
+      "fills": 0
+    }
+  },
+  "kill_or_stop": {
+    "broker": [],
+    "trader_1": [],
+    "trader_2": []
+  },
+  "headlines": {
+    "headlines": 30,
+    "directional": 26,
+    "directional_traded": 24,
+    "directional_net_side_right": 0.9231,
+    "neutral": 4,
+    "neutral_traded": 0,
+    "model_matches_truth": 29,
+    "truth_from_template": 25,
+    "read_ms_median": 0.56845
+  },
+  "headline_rows": [
+    {
+      "time": "13:16:27",
+      "symbol": "TSLA",
+      "headline": "Tesla doubles flagship device capacity on strong demand",
+      "truth": "positive",
+      "truth_from": "our reading",
+      "model": "positive",
+      "p": 0.971,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 1.8822,
+      "right": true
+    },
+    {
+      "time": "13:20:39",
+      "symbol": "GOOGL",
+      "headline": "Alphabet raises prices again as unit sales slump",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.95,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.7802,
+      "right": true
+    },
+    {
+      "time": "13:24:37",
+      "symbol": "NVDA",
+      "headline": "NVIDIA ad platform available in 9 more languages",
+      "truth": "neutral",
+      "truth_from": "our reading",
+      "model": "neutral",
+      "p": 0.896,
+      "orders": 0,
+      "net": 0,
+      "read_ms": 0.5987,
+      "right": false
+    },
+    {
+      "time": "13:26:51",
+      "symbol": "AMZN",
+      "headline": "Amazon beats Q3 estimates as revenue jumps 14.7%",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.971,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.4898,
+      "right": true
+    },
+    {
+      "time": "13:36:06",
+      "symbol": "AMZN",
+      "headline": "Amazon restores full production ahead of schedule",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.974,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.5506,
+      "right": true
+    },
+    {
+      "time": "13:38:40",
+      "symbol": "GOOGL",
+      "headline": "GOOGL earnings fall by half on weak sales",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.991,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.5685,
+      "right": true
+    },
+    {
+      "time": "13:44:13",
+      "symbol": "META",
+      "headline": "META earnings fall by half on weak sales",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.992,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.2971,
+      "right": true
+    },
+    {
+      "time": "13:47:15",
+      "symbol": "AAPL",
+      "headline": "AAPL gross margin contracts 176 bps, below forecasts",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.946,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.6272,
+      "right": true
+    },
+    {
+      "time": "13:52:56",
+      "symbol": "MSFT",
+      "headline": "Microsoft dividend unchanged at $5.29; record date set",
+      "truth": "neutral",
+      "truth_from": "practice template",
+      "model": "neutral",
+      "p": 0.974,
+      "orders": 0,
+      "net": 0,
+      "read_ms": 0.5172,
+      "right": false
+    },
+    {
+      "time": "13:59:01",
+      "symbol": "META",
+      "headline": "Meta cash pile grows to $35.9 billion; raises payout",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.985,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.4693,
+      "right": true
+    },
+    {
+      "time": "14:01:42",
+      "symbol": "AMZN",
+      "headline": "Amazon gains as Microsoft picks it for 2028 consumer app rollout",
+      "truth": "positive",
+      "truth_from": "our reading",
+      "model": "positive",
+      "p": 0.925,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.5398,
+      "right": true
+    },
+    {
+      "time": "14:08:03",
+      "symbol": "TSLA",
+      "headline": "Tesla reports no material impact from Japan disruption",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.971,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.522,
+      "right": true
+    },
+    {
+      "time": "14:10:17",
+      "symbol": "GOOGL",
+      "headline": "Alphabet recalls streaming tier over safety concerns",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.961,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.5376,
+      "right": true
+    },
+    {
+      "time": "14:21:49",
+      "symbol": "MSFT",
+      "headline": "Microsoft fails to win approval for flagship device in Japan",
+      "truth": "negative",
+      "truth_from": "our reading",
+      "model": "neutral",
+      "p": 0.492,
+      "orders": 0,
+      "net": 0,
+      "read_ms": 0.607,
+      "right": false
+    },
+    {
+      "time": "14:28:29",
+      "symbol": "NVDA",
+      "headline": "Strong Japan demand data lifts NVIDIA sales outlook",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.979,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.507,
+      "right": true
+    },
+    {
+      "time": "14:32:57",
+      "symbol": "GOOGL",
+      "headline": "Amazon warns on demand, dragging Alphabet lower",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.976,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.5623,
+      "right": true
+    },
+    {
+      "time": "14:37:30",
+      "symbol": "AAPL",
+      "headline": "Apple subscriber numbers decline for the first time",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.966,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.5041,
+      "right": true
+    },
+    {
+      "time": "14:42:55",
+      "symbol": "MSFT",
+      "headline": "Microsoft cash burn widens to $30.5 billion",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.954,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.5706,
+      "right": true
+    },
+    {
+      "time": "14:46:13",
+      "symbol": "NVDA",
+      "headline": "NVIDIA growth stalls; no improvement seen before 2027",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.956,
+      "orders": 1,
+      "net": -1,
+      "read_ms": 0.7967,
+      "right": true
+    },
+    {
+      "time": "14:52:46",
+      "symbol": "TSLA",
+      "headline": "Tesla to hold annual meeting virtually",
+      "truth": "neutral",
+      "truth_from": "practice template",
+      "model": "neutral",
+      "p": 0.987,
+      "orders": 0,
+      "net": 0,
+      "read_ms": 0.5094,
+      "right": false
+    },
+    {
+      "time": "15:01:21",
+      "symbol": "NFLX",
+      "headline": "Netflix Q2 EPS of $4.81 misses consensus by 2.9%",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.945,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.7551,
+      "right": true
+    },
+    {
+      "time": "15:07:34",
+      "symbol": "TSLA",
+      "headline": "Kinzie Research lifts Tesla estimates after strong channel checks",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.947,
+      "orders": 0,
+      "net": 0,
+      "read_ms": 0.2583,
+      "right": false
+    },
+    {
+      "time": "15:14:02",
+      "symbol": "META",
+      "headline": "META margins shrink for a third straight quarter",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.932,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.7204,
+      "right": true
+    },
+    {
+      "time": "15:16:12",
+      "symbol": "AAPL",
+      "headline": "Apple suffers data breach affecting 7 million users",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.986,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.7937,
+      "right": true
+    },
+    {
+      "time": "15:22:47",
+      "symbol": "NFLX",
+      "headline": "Netflix lifts long-term margin target at investor day",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.924,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.694,
+      "right": true
+    },
+    {
+      "time": "15:26:32",
+      "symbol": "AAPL",
+      "headline": "Apple loses $9.4 billion contract to Netflix; shares fall",
+      "truth": "negative",
+      "truth_from": "practice template",
+      "model": "negative",
+      "p": 0.955,
+      "orders": 2,
+      "net": -2,
+      "read_ms": 0.3957,
+      "right": true
+    },
+    {
+      "time": "15:32:23",
+      "symbol": "NVDA",
+      "headline": "NVDA earnings surge 2.7% on strong AI accelerator sales",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.955,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.595,
+      "right": true
+    },
+    {
+      "time": "15:50:26",
+      "symbol": "TSLA",
+      "headline": "Tesla to release Q3 figures before the bell on Thursday",
+      "truth": "neutral",
+      "truth_from": "our reading",
+      "model": "neutral",
+      "p": 0.981,
+      "orders": 0,
+      "net": 0,
+      "read_ms": 0.6326,
+      "right": false
+    },
+    {
+      "time": "15:55:22",
+      "symbol": "NFLX",
+      "headline": "Netflix announces $22.4 billion buyback, its largest ever",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.975,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.607,
+      "right": true
+    },
+    {
+      "time": "15:59:38",
+      "symbol": "AMD",
+      "headline": "AMD raises full-year guidance after strong Q1",
+      "truth": "positive",
+      "truth_from": "practice template",
+      "model": "positive",
+      "p": 0.973,
+      "orders": 2,
+      "net": 2,
+      "read_ms": 0.5684,
+      "right": true
+    }
+  ],
+  "model_vs_templates_all_venues": {
+    "headlines": 173,
+    "with_a_template": 143,
+    "model_matches": 143
+  }
+}
