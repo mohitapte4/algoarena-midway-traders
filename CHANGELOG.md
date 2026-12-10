@@ -2,8 +2,13 @@
 All notable changes to our bot. Versions are MAJOR.MINOR.PATCH (semver).
 
 ## [Unreleased]
-- Added: EMA trend filter behind `USE_EMA_FILTER` (default off).
 - Added: the season postmortem (`POSTMORTEM.md`) and the scripts and results behind its finale numbers.
+
+## [1.1.1] - 2026-12-09
+- Fixed: USE_EMA_FILTER=1 (and TRUE, yes, on) now turns the flag on.
+
+## [1.1.0] - 2026-12-09
+- Added: EMA trend filter behind `USE_EMA_FILTER` (default off).
 
 ## [1.0.0] - 2026-12-08
 - The seats that traded the Dec 3 finale: trader_1 momentum at the touch with the

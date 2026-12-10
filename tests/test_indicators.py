@@ -85,3 +85,12 @@ def test_flag_on_runs_in_the_simulator(monkeypatch):
                              strategies=[("my_bot", bot)]).leaderboard
     assert next(r for r in board if r["team_id"] == "my_bot")["net_worth"] > 0
     assert bot.seat.ema["NVDA"].ready                    # fed once a tick, warm by tick 120
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("true", True), ("TRUE", True), ("1", True), ("yes", True), (" on ", True),
+    ("false", False), ("0", False), ("", False),
+])
+def test_env_flag_accepts_the_usual_spellings(monkeypatch, raw, expected):
+    monkeypatch.setenv("USE_EMA_FILTER", raw)
+    assert config.env_flag("USE_EMA_FILTER") is expected
