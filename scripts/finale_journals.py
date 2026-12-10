@@ -1,10 +1,12 @@
 """The Dec 3 finale from our own journals: uptime, futures, P&L, headlines.
 
-    python finale_journals.py <repo> <out.json>
+    python scripts/finale_journals.py <repo> <out.json> <finale_headlines_practice.csv>
 
-Block: 13:00-16:00 CT. Uptime: a seat counts as connected on a venue in every
-10 s slot where it wrote a state line for that venue (it writes one every
-10 s while connected). Headlines: every NEWS a seat saw on the house venue
+Block: finale_window (13:10:30 to 16:00 CT). Uptime: a seat writes a state line
+for each venue about every 10 s while connected, so any gap over GAP_SEC
+between two lines (or at either end of the block) counts as down time.
+Counting 10 s slots instead undercounts: the broker's lines come every
+10.1 s, which leaves empty slots while it is connected. Headlines: every NEWS a seat saw on the house venue
 ("feed"), our two traders' net order side in the name over the next 60 s,
 against the tone of the practice file's template for that headline
 (company names, numbers, places and ordinals replaced), or, for the few
@@ -16,10 +18,13 @@ from datetime import datetime
 
 import numpy as np
 
+import finale_window as fw
+
 repo, out = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2])
-OPEN = datetime.fromisoformat("2026-12-03T13:00:00-06:00").timestamp()
-CLOSE = datetime.fromisoformat("2026-12-03T16:00:00-06:00").timestamp()
+practice = pathlib.Path(sys.argv[3])
+OPEN, CLOSE = fw.START.timestamp(), fw.END.timestamp()
 NEWS_WINDOW = 60.0
+GAP_SEC = 25.0
 # house headlines with no practice template: our reading, not a label we were given
 READING = {
     "Tesla doubles flagship device capacity on strong demand": "positive",
@@ -43,7 +48,7 @@ def template(h: str) -> str:
 
 
 tones = {}
-for r in csv.DictReader(open(repo.parent / "finale_headlines_practice.csv", encoding="utf-8")):
+for r in csv.DictReader(open(practice, encoding="utf-8")):
     tones.setdefault(template(r["headline"]), set()).add(r["tone"])
 
 recs = defaultdict(list)
@@ -55,20 +60,24 @@ for path in sorted((repo / "logs").glob("midway_traders_*_20261203_*.jsonl")):
         recs[seat].append(r)
 
 report = {"uptime": {}, "pnl": {}, "futures": {}, "kill_or_stop": {}}
-slots = int((CLOSE - OPEN) // 10)
 for seat, rs in recs.items():
-    by_venue = defaultdict(set)
+    by_venue = defaultdict(list)
     for r in rs:
-        if r["kind"] == "state" and OPEN <= r["t"] < CLOSE and r.get("venue"):
-            by_venue[r["venue"]].add(int((r["t"] - OPEN) // 10))
-    report["uptime"][seat] = {v: round(len(s) / slots, 4) for v, s in sorted(by_venue.items())}
+        if r["kind"] == "state" and OPEN <= r["t"] <= CLOSE and r.get("venue"):
+            by_venue[r["venue"]].append(r["t"])
+    up = {}
+    for v, t in sorted(by_venue.items()):
+        edges = [OPEN] + t + [CLOSE]
+        down = sum(b - a for a, b in zip(edges, edges[1:]) if b - a > GAP_SEC)
+        up[v] = round(1 - down / (CLOSE - OPEN), 4)
+    report["uptime"][seat] = up
     path = defaultdict(list)
     for r in rs:
         if r["kind"] == "state" and r.get("venue") and r.get("pnl") is not None:
             path[r["venue"]].append((r["t"], r["pnl"], r.get("net_worth"), r.get("start_net_worth")))
     pnl = {}
     for v, p in sorted(path.items()):
-        p = [x for x in p if OPEN - 900 <= x[0] < CLOSE + 300]
+        p = [x for x in p if OPEN <= x[0] <= CLOSE]
         if not p:
             continue
         series = np.array([x[1] for x in p])

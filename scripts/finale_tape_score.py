@@ -1,6 +1,6 @@
 """Score our Dec 3 journals against the recorded finale tape (house venue).
 
-    python finale_score.py <repo> <out.json> <tape.jsonl.gz> [<tape2> ...]
+    python scripts/finale_tape_score.py <repo> <out.json> <finale_headlines_practice.csv> <tape.jsonl.gz> [<tape2> ...]
 
 Tells: every house_desk tell on the tape (scripts/desk_tells.py's definition
 and block label), and our two traders' net order side on the house venue over
@@ -22,7 +22,7 @@ import desk_tells  # noqa: E402
 from team import desk  # noqa: E402
 
 TELL_WINDOW, NEWS_WINDOW, MOVE_MIN = 8, 60, 0.005
-out_path, tapes = pathlib.Path(sys.argv[2]), sys.argv[3:]
+out_path, practice, tapes = pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]), sys.argv[4:]
 
 ts_tick, marks, prints, news = [], [], [], []
 for f in tapes:
@@ -96,7 +96,7 @@ tells = {
 
 # ── headlines
 prac = {r["headline"].strip().lower(): r["tone"]
-        for r in csv.DictReader(open(repo.parent / "finale_headlines_practice.csv", encoding="utf-8"))}
+        for r in csv.DictReader(open(practice, encoding="utf-8"))}
 ours = {}
 for path in sorted((repo / "logs").glob("midway_traders_trader_*_20261203_*.jsonl")):
     for line in open(path, encoding="utf-8"):

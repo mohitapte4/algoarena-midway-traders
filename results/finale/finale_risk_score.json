@@ -19,7 +19,10 @@
       "cumulative_return": 0.014657,
       "vol_per_snapshot": 0.00120007,
       "max_drawdown": 0.008239,
-      "risk_adjusted": 0.0227
+      "risk_adjusted": 0.0227,
+      "block_change": 14284.0,
+      "monitor_pnl_at_end": 157421.8,
+      "monitor_pnl_outside_block": 143137.8
     },
     "trader_1": {
       "venues": [
@@ -35,7 +38,10 @@
       "cumulative_return": 0.005468,
       "vol_per_snapshot": 0.0010607,
       "max_drawdown": 0.008761,
-      "risk_adjusted": -0.0617
+      "risk_adjusted": -0.0617,
+      "block_change": 6675.0,
+      "monitor_pnl_at_end": 98299.27,
+      "monitor_pnl_outside_block": 91624.27
     },
     "trader_2": {
       "venues": [
@@ -51,7 +57,15 @@
       "cumulative_return": 0.013963,
       "vol_per_snapshot": 0.00117584,
       "max_drawdown": 0.009379,
-      "risk_adjusted": 0.0173
+      "risk_adjusted": 0.0173,
+      "block_change": 17386.0,
+      "monitor_pnl_at_end": 106022.9,
+      "monitor_pnl_outside_block": 88636.9
     }
+  },
+  "team": {
+    "block_change": 38345.0,
+    "monitor_pnl_at_end": 361743.97,
+    "monitor_pnl_outside_block": 323398.97
   }
 }

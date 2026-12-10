@@ -1,194 +1,260 @@
 {
+  "block": [
+    "2026-12-03T13:10:30-06:00",
+    "2026-12-03T16:00:00-06:00"
+  ],
   "broker": {
     "(none)": {
-      "fills": 3999,
-      "notional": 3424033,
-      "fees": -1666.79,
-      "pnl": 795.17
+      "fills": 3865,
+      "taker_fills": 57,
+      "notional": 3297182.39,
+      "fees": -1627.25,
+      "trading_pnl": 381.99,
+      "fills_outside_block": 134
     }
   },
   "trader_1": {
     "quote": {
-      "fills": 1260,
-      "notional": 1018210,
-      "fees": -407.28,
-      "pnl": -10377.26
+      "fills": 1238,
+      "taker_fills": 0,
+      "notional": 997831.48,
+      "fees": -399.13,
+      "trading_pnl": -10535.0,
+      "fills_outside_block": 22
     },
     "ride exit (time)": {
-      "fills": 51,
-      "notional": 65395,
-      "fees": 39.24,
-      "pnl": -1774.05
+      "fills": 49,
+      "taker_fills": 49,
+      "notional": 63063.78,
+      "fees": 37.84,
+      "trading_pnl": -1956.79,
+      "fills_outside_block": 2
     },
     "tell exit": {
-      "fills": 354,
-      "notional": 251621,
-      "fees": -14.03,
-      "pnl": -1405.52
+      "fills": 353,
+      "taker_fills": 0,
+      "notional": 250736.09,
+      "fees": -13.58,
+      "trading_pnl": -1498.49,
+      "fills_outside_block": 1
     },
-    "news exit": {
-      "fills": 128,
-      "notional": 260588,
-      "fees": 215.76,
-      "pnl": -1137.99
+    "stop-loss": {
+      "fills": 49,
+      "taker_fills": 49,
+      "notional": 74612.59,
+      "fees": 44.77,
+      "trading_pnl": -1261.67,
+      "fills_outside_block": 1
     },
     "fade sell": {
       "fills": 6,
-      "notional": 12198,
+      "taker_fills": 6,
+      "notional": 12197.97,
       "fees": 7.32,
-      "pnl": -1059.51
+      "trading_pnl": -1242.84,
+      "fills_outside_block": 0
     },
-    "stop-loss": {
-      "fills": 50,
-      "notional": 77756,
-      "fees": 46.65,
-      "pnl": -866.91
+    "news exit": {
+      "fills": 126,
+      "taker_fills": 121,
+      "notional": 255009.49,
+      "fees": 211.35,
+      "trading_pnl": -1092.97,
+      "fills_outside_block": 2
     },
     "(none)": {
       "fills": 160,
-      "notional": 143085,
+      "taker_fills": 0,
+      "notional": 143085.39,
       "fees": -29.62,
-      "pnl": -235.21
+      "trading_pnl": -386.26,
+      "fills_outside_block": 0
     },
     "flash exit": {
       "fills": 3,
-      "notional": 3265,
+      "taker_fills": 0,
+      "notional": 3264.75,
       "fees": -1.31,
-      "pnl": -231.07
+      "trading_pnl": -243.31,
+      "fills_outside_block": 0
     },
     "reaction": {
       "fills": 5,
-      "notional": 3764,
+      "taker_fills": 0,
+      "notional": 3764.14,
       "fees": -1.51,
-      "pnl": -14.58
+      "trading_pnl": -28.76,
+      "fills_outside_block": 0
     },
     "ride exit (resting at target)": {
       "fills": 1,
-      "notional": 26,
+      "taker_fills": 0,
+      "notional": 26.29,
       "fees": -0.01,
-      "pnl": -0.81
+      "trading_pnl": -1.34,
+      "fills_outside_block": 0
     },
     "starter": {
-      "fills": 3,
-      "notional": 976,
-      "fees": 0.59,
-      "pnl": 74.71
+      "fills": 2,
+      "taker_fills": 2,
+      "notional": 585.78,
+      "fees": 0.35,
+      "trading_pnl": 86.66,
+      "fills_outside_block": 1
+    },
+    "trailing stop": {
+      "fills": 77,
+      "taker_fills": 77,
+      "notional": 74244.53,
+      "fees": 44.55,
+      "trading_pnl": 203.61,
+      "fills_outside_block": 1
     },
     "flash entry": {
       "fills": 1,
-      "notional": 3246,
+      "taker_fills": 0,
+      "notional": 3245.76,
       "fees": -1.3,
-      "pnl": 252.67
-    },
-    "trailing stop": {
-      "fills": 78,
-      "notional": 74494,
-      "fees": 44.7,
-      "pnl": 286.72
+      "trading_pnl": 264.91,
+      "fills_outside_block": 0
     },
     "fade rebuy (time)": {
       "fills": 4,
-      "notional": 5718,
+      "taker_fills": 4,
+      "notional": 5717.77,
       "fees": 3.43,
-      "pnl": 588.4
+      "trading_pnl": 675.7,
+      "fills_outside_block": 0
     },
     "fade rebuy (resting)": {
       "fills": 1,
-      "notional": 6218,
+      "taker_fills": 0,
+      "notional": 6217.53,
       "fees": -2.49,
-      "pnl": 725.52
+      "trading_pnl": 821.55,
+      "fills_outside_block": 0
     },
     "tell": {
       "fills": 307,
-      "notional": 253914,
+      "taker_fills": 0,
+      "notional": 253914.08,
       "fees": -13.89,
-      "pnl": 1185.21
+      "trading_pnl": 1277.73,
+      "fills_outside_block": 0
     },
     "short stop": {
       "fills": 62,
-      "notional": 104201,
+      "taker_fills": 62,
+      "notional": 104201.04,
       "fees": 62.52,
-      "pnl": 1521.49
+      "trading_pnl": 1829.94,
+      "fills_outside_block": 0
     },
     "ride entry": {
       "fills": 38,
-      "notional": 65479,
+      "taker_fills": 38,
+      "notional": 65478.82,
       "fees": 39.29,
-      "pnl": 3193.29
+      "trading_pnl": 3391.56,
+      "fills_outside_block": 0
     },
     "news entry": {
-      "fills": 170,
-      "notional": 274080,
-      "fees": 239.93,
-      "pnl": 3560.49
+      "fills": 169,
+      "taker_fills": 160,
+      "notional": 268795.94,
+      "fees": 235.7,
+      "trading_pnl": 3541.11,
+      "fills_outside_block": 1
     }
   },
   "trader_2": {
-    "quote": {
-      "fills": 158,
-      "notional": 193525,
-      "fees": -96.76,
-      "pnl": -1735.84
-    },
     "news exit": {
-      "fills": 139,
-      "notional": 268862,
-      "fees": 220.09,
-      "pnl": -1568.66
+      "fills": 135,
+      "taker_fills": 129,
+      "notional": 259843.85,
+      "fees": 212.89,
+      "trading_pnl": -2014.33,
+      "fills_outside_block": 4
+    },
+    "quote": {
+      "fills": 152,
+      "taker_fills": 0,
+      "notional": 181472.43,
+      "fees": -90.74,
+      "trading_pnl": -1538.55,
+      "fills_outside_block": 6
     },
     "(none)": {
       "fills": 58,
-      "notional": 47140,
+      "taker_fills": 0,
+      "notional": 47140.23,
       "fees": 2.15,
-      "pnl": -1328.26
+      "trading_pnl": -1313.01,
+      "fills_outside_block": 0
     },
     "tell exit": {
-      "fills": 364,
-      "notional": 254700,
-      "fees": 1.66,
-      "pnl": -659.84
+      "fills": 363,
+      "taker_fills": 0,
+      "notional": 253725.73,
+      "fees": 2.05,
+      "trading_pnl": -584.89,
+      "fills_outside_block": 1
     },
     "flash exit": {
       "fills": 3,
-      "notional": 2904,
+      "taker_fills": 0,
+      "notional": 2904.16,
       "fees": -1.45,
-      "pnl": -100.87
+      "trading_pnl": -100.87,
+      "fills_outside_block": 0
     },
     "reaction": {
       "fills": 7,
-      "notional": 8590,
+      "taker_fills": 0,
+      "notional": 8589.95,
       "fees": -4.29,
-      "pnl": 19.94
+      "trading_pnl": -15.46,
+      "fills_outside_block": 0
     },
     "tell": {
-      "fills": 303,
-      "notional": 257329,
-      "fees": 0.38,
-      "pnl": 78.74
+      "fills": 302,
+      "taker_fills": 0,
+      "notional": 257129.28,
+      "fees": 0.48,
+      "trading_pnl": 11.68,
+      "fills_outside_block": 1
     },
     "starter": {
-      "fills": 1,
-      "notional": 1014,
-      "fees": 0.71,
-      "pnl": 112.94
+      "fills": 0,
+      "taker_fills": 0,
+      "notional": 0.0,
+      "fees": 0.0,
+      "trading_pnl": 141.25,
+      "fills_outside_block": 1
     },
     "flash entry": {
       "fills": 4,
-      "notional": 5384,
+      "taker_fills": 0,
+      "notional": 5383.56,
       "fees": -2.69,
-      "pnl": 156.85
+      "trading_pnl": 156.85,
+      "fills_outside_block": 0
     },
     "stop-loss": {
-      "fills": 26,
-      "notional": 50913,
-      "fees": 35.64,
-      "pnl": 2227.3
+      "fills": 24,
+      "taker_fills": 24,
+      "notional": 43058.76,
+      "fees": 30.14,
+      "trading_pnl": 2202.61,
+      "fills_outside_block": 2
     },
     "news entry": {
-      "fills": 164,
-      "notional": 274267,
-      "fees": 239.22,
-      "pnl": 3367.47
+      "fills": 162,
+      "taker_fills": 152,
+      "notional": 268982.86,
+      "fees": 234.99,
+      "trading_pnl": 3847.27,
+      "fills_outside_block": 2
     }
   }
 }

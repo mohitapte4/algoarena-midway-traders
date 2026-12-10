@@ -1,6 +1,6 @@
 """The finale block's risk-adjusted score for each of our seats.
 
-    PYTHONPATH=engine:. python scripts/finale_risk_score.py <tape.jsonl.gz> [out.json]
+    PYTHONPATH=engine:. python scripts/finale_risk_score.py <repo> <out.json> <tape.jsonl.gz>
 
 The leaderboard snapshots every team's net worth every SEASON_SNAPSHOT_TICKS
 ticks and scores the path with exchange.scoring.score_equity. We don't have
@@ -19,10 +19,8 @@ from datetime import datetime, timedelta
 
 from exchange import scoring
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-# From just after the 13:10:17 open (each venue grants its shares there; before
-# it a seat shows a 100,000 placeholder) to 16:00, before the next session opens.
-BLOCK = ("2026-12-03T13:10:30-06:00", "2026-12-03T16:00:00-06:00")
+import finale_window as fw
+
 SEATS = ("broker", "trader_1", "trader_2")
 
 
@@ -37,10 +35,10 @@ def ticks_per_second(tape: str) -> float:
     return (last[1] - first[1]) / (last[0] - first[0])
 
 
-def venue_paths(seat: str) -> dict[str, list[tuple[datetime, float]]]:
+def venue_paths(repo: pathlib.Path, seat: str) -> dict[str, list[tuple[datetime, float]]]:
     """Net worth by venue. The traders' records call it net_worth, the
     broker's equity."""
-    (path,) = (ROOT / "logs").glob(f"midway_traders_{seat}_20261203_*.jsonl")
+    (path,) = fw.journals(repo, seat)
     out: dict[str, list] = {}
     for line in open(path, encoding="utf-8"):
         r = json.loads(line)
@@ -48,6 +46,18 @@ def venue_paths(seat: str) -> dict[str, list[tuple[datetime, float]]]:
         if value:
             out.setdefault(r["venue"], []).append((datetime.fromisoformat(r["ts"]), float(value)))
     return out
+
+
+def monitor_pnl(repo: pathlib.Path, seat: str) -> float:
+    """What the monitor showed at the end of the journal: each venue's last
+    `pnl` (net worth against the first open the seat saw), summed. It counts
+    shares granted at later opens, such as the team venues' 16:00:26 open."""
+    (path,) = fw.journals(repo, seat)
+    last = {}
+    for r in fw.records(path):
+        if r["kind"] == "state" and r.get("pnl") is not None:
+            last[r["venue"]] = float(r["pnl"])
+    return sum(last.values())
 
 
 def sample(path, times):
@@ -61,22 +71,22 @@ def sample(path, times):
 
 
 def main() -> None:
-    tape = sys.argv[1]
-    out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "results/finale/finale_risk_score.json"
+    repo, out, tape = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]), sys.argv[3]
     rate = ticks_per_second(tape)
     step = timedelta(seconds=scoring._SNAPSHOT_TICKS / rate)
-    start, end = (datetime.fromisoformat(x) for x in BLOCK)
-    report = {"block": BLOCK, "ticks_per_second": round(rate, 4),
+    start, end = fw.START, fw.END
+    report = {"block": [start.isoformat(), end.isoformat()], "ticks_per_second": round(rate, 4),
               "snapshot_every_s": round(step.total_seconds(), 1), "seats": {}}
     times = []
     while start + step * len(times) <= end:
         times.append(start + step * len(times))
     for seat in SEATS:
-        paths = venue_paths(seat)
+        paths = venue_paths(repo, seat)
         by_venue = [sample(p, times) for p in paths.values()]
-        assert all(v is not None for col in by_venue for v in col), f"{seat}: a venue has no record at 13:00"
+        assert all(v is not None for col in by_venue for v in col), f"{seat}: a venue has no record at the start"
         eq = [sum(col) for col in zip(*by_venue)]
         m = scoring.score_equity(eq)
+        shown = monitor_pnl(repo, seat)
         report["seats"][seat] = {
             "venues": sorted(paths),
             "snapshots": m["snapshots"],
@@ -85,7 +95,12 @@ def main() -> None:
             "vol_per_snapshot": round(m["vol"], 8),
             "max_drawdown": round(m["max_drawdown"], 6),
             "risk_adjusted": round(m["risk_adjusted"], 4),
+            "block_change": round(eq[-1] - eq[0], 2),
+            "monitor_pnl_at_end": round(shown, 2),
+            "monitor_pnl_outside_block": round(shown - (eq[-1] - eq[0]), 2),
         }
+    report["team"] = {k: round(sum(x[k] for x in report["seats"].values()), 2)
+                      for k in ("block_change", "monitor_pnl_at_end", "monitor_pnl_outside_block")}
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 
